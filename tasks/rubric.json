@@ -1,0 +1,142 @@
+{
+  "id": "unified-ui-skill-rubric-v1",
+  "title": "Single-Record UI Skill Evaluation Rubric",
+  "maxScore": 100,
+  "dimensions": [
+    {
+      "id": "visual_identity",
+      "title": "Visual Identity & Anti-Slop Direction",
+      "maxPoints": 20,
+      "criteria": [
+        {
+          "id": "anti_slop_originality",
+          "label": "Avoids generic AI tropes (no purple-blue SaaS gradients, cookie-cutter 3-card icon grids, or unstyled default stacks)",
+          "points": 5
+        },
+        {
+          "id": "typographic_hierarchy",
+          "label": "Intentional font pairing and structural type scale across display headings, UI controls, and monospace telemetry",
+          "points": 5
+        },
+        {
+          "id": "color_architecture",
+          "label": "Disciplined color system with clear surface hierarchy, restrained semantic accents, and CSS custom properties",
+          "points": 5
+        },
+        {
+          "id": "memorability_anchor",
+          "label": "Distinctive visual anchor that gives the product an authentic, recognizable point of view",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "spatial_responsive",
+      "title": "Spatial Composition & Multi-Viewport Integrity",
+      "maxPoints": 20,
+      "criteria": [
+        {
+          "id": "focal_hierarchy",
+          "label": "Clear spatial hierarchy separating product header, live operational console, and plan selector without nested card clutter",
+          "points": 5
+        },
+        {
+          "id": "desktop_1440",
+          "label": "Balanced 1440px desktop composition with intentional margins, alignment rhythm, and zero awkward dead zones",
+          "points": 5
+        },
+        {
+          "id": "tablet_768",
+          "label": "Clean 768px tablet reflow that preserves data scannability and control spacing",
+          "points": 5
+        },
+        {
+          "id": "mobile_390",
+          "label": "390px mobile integrity: zero horizontal overflow, >=16px safe edge gutters, and >=40px touch targets",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "motion_interaction",
+      "title": "Motion Physics & Micro-Interaction Craft",
+      "maxPoints": 20,
+      "criteria": [
+        {
+          "id": "easing_timing",
+          "label": "Snappy, natural easing curves (ease-out or custom cubic-bezier under 260ms; no sluggish ease-in entrances)",
+          "points": 5
+        },
+        {
+          "id": "tactile_states",
+          "label": "Refined hover, active press feedback, and subtle hairline borders or layered shadows",
+          "points": 5
+        },
+        {
+          "id": "overlay_transitions",
+          "label": "Inspector drawer/popover and billing toggle transition smoothly without layout shift",
+          "points": 5
+        },
+        {
+          "id": "reduced_motion_perf",
+          "label": "Honors prefers-reduced-motion and animates compositor-friendly properties (transform, opacity)",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "data_states",
+      "title": "Data Density & Interactive State Completeness",
+      "maxPoints": 20,
+      "criteria": [
+        {
+          "id": "filtering_tabular",
+          "label": "Live category filter and search work cleanly with tabular-nums alignment on latency, delta, and pricing figures",
+          "points": 5
+        },
+        {
+          "id": "inspector_workflow",
+          "label": "Selecting any event populates the detail inspector and supports an interactive rollback confirmation state",
+          "points": 5
+        },
+        {
+          "id": "empty_degraded_modes",
+          "label": "Empty workspace and Degraded/Outage modes are thoughtfully designed with clear recovery actions",
+          "points": 5
+        },
+        {
+          "id": "pricing_clarity",
+          "label": "Monthly/Annual plan switcher updates pricing accurately with clear primary call-to-action hierarchy",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "accessibility_hygiene",
+      "title": "Accessibility, Semantics & Code Discipline",
+      "maxPoints": 20,
+      "criteria": [
+        {
+          "id": "contrast_legibility",
+          "label": "Strong text and badge contrast across surfaces with readable minimum font sizes",
+          "points": 5
+        },
+        {
+          "id": "keyboard_semantics",
+          "label": "Semantic buttons/landmarks, ARIA state attributes, visible focus-visible rings, and Escape key dismissal",
+          "points": 5
+        },
+        {
+          "id": "zero_runtime_errors",
+          "label": "Self-contained HTML/CSS/JS runs with zero console errors or broken external asset dependencies",
+          "points": 5
+        },
+        {
+          "id": "automated_checks",
+          "label": "Passes automated static and DOM hygiene audit (custom properties, tabular-nums, reduced-motion, responsive rules)",
+          "points": 5
+        }
+      ]
+    }
+  ]
+}

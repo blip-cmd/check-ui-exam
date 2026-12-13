@@ -1,0 +1,42 @@
+{
+  "defaultTaskId": "exam-01-pulseledger",
+  "rubricPath": "tasks/rubric.json",
+  "tasks": [
+    {
+      "id": "exam-01-pulseledger",
+      "kind": "flagship-exam",
+      "title": "Exam 01: Pulseledger Release & Incident Studio",
+      "badge": "Primary Exam",
+      "summary": "Hybrid editorial product header, live filterable 6-event incident console with slide-over rollback inspector, surface state switcher (Live / Outage / Empty), and Monthly-Annual plan switcher.",
+      "promptPath": "tasks/exam-01-pulseledger/PROMPT.md",
+      "whyItDiscriminates": "Tests static editorial art direction, anti-slop palette/typography, dense tabular data, responsive reflow (1440/768/390px), and micro-interaction motion curves on a single unified rubric record."
+    },
+    {
+      "id": "task-02-saltmarsh-archive",
+      "kind": "reserve-task",
+      "title": "Task 02: Saltmarsh Architectural Monograph & Project Index",
+      "badge": "Editorial & Spatial",
+      "summary": "Editorial monograph landing page for a coastal architectural practice featuring an asymmetric project ledger, material specification filter, and expandable drawing sheet viewer.",
+      "promptPath": "tasks/bank/task-02-saltmarsh-archive/PROMPT.md",
+      "whyItDiscriminates": "Pushes typographic contrast, grid-breaking spatial composition, and restraint without relying on external photography."
+    },
+    {
+      "id": "task-03-kinetic-checkout",
+      "kind": "reserve-task",
+      "title": "Task 03: Kinetic Seat Selection & Express Checkout Sheet",
+      "badge": "Motion & Interaction",
+      "summary": "Interactive concert hall seat picker with multi-seat selection tray, animated price breakdown, promo validation states, and keyboard-navigable confirmation drawer.",
+      "promptPath": "tasks/bank/task-03-kinetic-checkout/PROMPT.md",
+      "whyItDiscriminates": "Stress-tests spring/ease-out choreography, zero layout shift during numeric updates, focus management, and mobile thumb-zone ergonomics at 390px."
+    },
+    {
+      "id": "task-04-slop-remediation",
+      "kind": "reserve-task",
+      "title": "Task 04: Slop-to-Craft Analytics Refactor",
+      "badge": "Audit & Refactor",
+      "summary": "Refactor an intentionally flawed purple-gradient, nested-card analytics screen into a crisp, high-signal revenue and cohort retention workspace without losing any data fields.",
+      "promptPath": "tasks/bank/task-04-slop-remediation/PROMPT.md",
+      "whyItDiscriminates": "Measures how effectively audit-oriented skills detect and strip generic AI tropes, fix low-contrast badges, and restore clear visual hierarchy."
+    }
+  ]
+}
