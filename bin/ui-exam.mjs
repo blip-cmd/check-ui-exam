@@ -287,23 +287,27 @@ function runInit(taskId, skillId) {
   }
 }
 
-const args = process.argv.slice(2);
-const cmd = args[0] || 'serve';
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 
-if (cmd === 'serve') {
-  const portIdx = args.indexOf('--port');
-  const port = portIdx !== -1 && args[portIdx + 1] ? Number(args[portIdx + 1]) : Number(process.env.PORT || 4173);
-  startServer(port);
-} else if (cmd === 'list') {
-  runList();
-} else if (cmd === 'audit') {
-  runAudit(args[1]);
-} else if (cmd === 'init-run') {
-  if (!args[1]) {
-    console.error('Usage: node bin/ui-exam.mjs init-run <task-id> [skill-id]');
-    process.exit(1);
+if (isDirectRun) {
+  const args = process.argv.slice(2);
+  const cmd = args[0] || 'serve';
+
+  if (cmd === 'serve') {
+    const portIdx = args.indexOf('--port');
+    const port = portIdx !== -1 && args[portIdx + 1] ? Number(args[portIdx + 1]) : Number(process.env.PORT || 4173);
+    startServer(port);
+  } else if (cmd === 'list') {
+    runList();
+  } else if (cmd === 'audit') {
+    runAudit(args[1]);
+  } else if (cmd === 'init-run') {
+    if (!args[1]) {
+      console.error('Usage: node bin/ui-exam.mjs init-run <task-id> [skill-id]');
+      process.exit(1);
+    }
+    runInit(args[1], args[2]);
+  } else {
+    console.log('Commands: serve [--port 4173] | list | audit [task-id] | init-run <task-id> [skill-id]');
   }
-  runInit(args[1], args[2]);
-} else {
-  console.log('Commands: serve [--port 4173] | list | audit [task-id] | init-run <task-id> [skill-id]');
 }

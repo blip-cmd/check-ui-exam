@@ -8,6 +8,7 @@
     "start": "node bin/ui-exam.mjs serve",
     "preview": "node bin/ui-exam.mjs serve",
     "audit": "node bin/ui-exam.mjs audit",
-    "list": "node bin/ui-exam.mjs list"
+    "list": "node bin/ui-exam.mjs list",
+    "test": "node --test tests/ui-exam.test.mjs"
   }
 }
