@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Skill Optical Bench | Controlled Model & Skill Previewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/viewer/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar" role="banner">
+      <div class="brand-cluster">
+        <div class="reticle-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <div class="eyebrow">Controlled Agent UI Skill Evaluation</div>
+          <h1 class="brand-title">UI Skill Optical Bench</h1>
+        </div>
+      </div>
+
+      <div class="control-cluster" role="toolbar" aria-label="Evaluation controls">
+        <label class="field-pill">
+          <span class="field-label">Task</span>
+          <select id="taskSelect" aria-label="Select exam task"></select>
+        </label>
+
+        <div class="segmented" id="modeSegmented" role="tablist" aria-label="Comparison view mode">
+          <button type="button" role="tab" data-mode="split" aria-selected="true" class="seg-btn active">Side-by-Side</button>
+          <button type="button" role="tab" data-mode="curtain" aria-selected="false" class="seg-btn">Curtain Diff</button>
+          <button type="button" role="tab" data-mode="matrix" aria-selected="false" class="seg-btn">5-Up Arena</button>
+          <button type="button" role="tab" data-mode="rubric" aria-selected="false" class="seg-btn">Single-Record Rubric</button>
+          <button type="button" role="tab" data-mode="brief" aria-selected="false" class="seg-btn">Exam Prompt &amp; Skills</button>
+        </div>
+
+        <div class="segmented" id="viewportSegmented" role="group" aria-label="Simulated viewport width">
+          <button type="button" data-vp="1440" class="seg-btn active">1440px</button>
+          <button type="button" data-vp="768" class="seg-btn">768px</button>
+          <button type="button" data-vp="390" class="seg-btn">390px</button>
+          <button type="button" data-vp="fluid" class="seg-btn">Fluid</button>
+        </div>
+
+        <button type="button" id="scaleToggleBtn" class="ghost-btn active" aria-pressed="true" title="Scale simulated viewport proportionally to fit pane">
+          Fit Scale: ON
+        </button>
+      </div>
+    </header>
+
+    <section class="compare-strip" id="compareStrip" aria-label="Active skill comparison">
+      <div class="slot-picker" id="slotAPickerWrap">
+        <span class="slot-tag slot-a">PANE A</span>
+        <select id="skillASelect" aria-label="Pane A skill"></select>
+        <span class="score-chip" id="skillAScoreChip"></span>
+        <a id="skillAOpenLink" class="icon-link" target="_blank" rel="noopener" title="Open Pane A build in full tab">Full tab</a>
+      </div>
+
+      <button type="button" id="swapBtn" class="swap-btn" title="Swap Pane A and Pane B">Swap A / B</button>
+
+      <div class="slot-picker" id="slotBPickerWrap">
+        <span class="slot-tag slot-b">PANE B</span>
+        <select id="skillBSelect" aria-label="Pane B skill"></select>
+        <span class="score-chip" id="skillBScoreChip"></span>
+        <a id="skillBOpenLink" class="icon-link" target="_blank" rel="noopener" title="Open Pane B build in full tab">Full tab</a>
+      </div>
+
+      <div class="quick-winner-bar" id="winnerSummaryBar"></div>
+    </section>
+
+    <main id="stageRoot" class="stage-root" role="main"></main>
+  </div>
+
+  <script type="module" src="/viewer/app.js"></script>
+</body>
+</html>
