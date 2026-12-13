@@ -1,0 +1,84 @@
+{
+  "skills": [
+    {
+      "id": "baseline",
+      "name": "No Skill (Raw Model Baseline)",
+      "shortName": "Baseline",
+      "website": null,
+      "repo": null,
+      "installCmd": "None (unskilled control run)",
+      "entryFiles": [],
+      "focus": "Control condition: identical model and exam prompt with zero external UI skill instructions."
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "shortName": "Impeccable",
+      "author": "Paul Bakaus",
+      "website": "https://impeccable.style/",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "installCmd": "npx impeccable install",
+      "entryFiles": [
+        "skills/impeccable/SKILL.md",
+        "skills/impeccable/reference/craft-floor.md",
+        "skills/impeccable/reference/craft.md",
+        "skills/impeccable/reference/layout.md",
+        "skills/impeccable/reference/typeset.md",
+        "skills/impeccable/reference/colorize.md",
+        "skills/impeccable/reference/animate.md",
+        "skills/impeccable/reference/critique-rubric.md"
+      ],
+      "focus": "Anti-slop guardrails, OKLCH color harmony, typographic intention, spatial rhythm, and critique/audit workflows."
+    },
+    {
+      "id": "ui-skills",
+      "name": "UI Skills",
+      "shortName": "UI Skills",
+      "author": "Julien Thibeaut (ibelick)",
+      "website": "https://www.ui-skills.com/",
+      "repo": "https://github.com/ibelick/skills",
+      "installCmd": "npx ui-skills start",
+      "entryFiles": [
+        "skills/ui-skills/SKILL.md",
+        "skills/ui-skills/baseline-ui/SKILL.md",
+        "skills/ui-skills/improve-ui/SKILL.md",
+        "skills/ui-skills/fixing-motion-performance/SKILL.md",
+        "skills/ui-skills/fixing-accessibility/SKILL.md"
+      ],
+      "focus": "Opinionated baseline UI constraints, hierarchy, tabular numerals, motion performance, and WCAG accessibility."
+    },
+    {
+      "id": "emilkowalski",
+      "name": "Emil Kowalski Design Eng",
+      "shortName": "Emil Skills",
+      "author": "Emil Kowalski",
+      "website": "https://aiforui.dev/skills",
+      "repo": "https://github.com/emilkowalski/skills",
+      "installCmd": "npx skills@latest add emilkowalski/skills",
+      "entryFiles": [
+        "skills/emilkowalski/SKILL.md",
+        "skills/emilkowalski/emil-design-eng/SKILL.md",
+        "skills/emilkowalski/animate/SKILL.md",
+        "skills/emilkowalski/animate/RECIPES.md",
+        "skills/emilkowalski/fix-layout-shift/SKILL.md",
+        "skills/emilkowalski/ui-cheatsheet.md",
+        "skills/emilkowalski/performance-cheatsheet.md"
+      ],
+      "focus": "Design-engineering polish, natural easing curves, sub-250ms transitions, tactile press states, and zero layout shift."
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "shortName": "Taste Skill",
+      "author": "Leonxlnx",
+      "website": "https://www.tasteskill.dev/",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "installCmd": "npx skills add Leonxlnx/taste-skill",
+      "entryFiles": [
+        "skills/taste-skill/SKILL.md",
+        "skills/taste-skill/references/"
+      ],
+      "focus": "Bespoke brand direction, anti-generic layout rules, purposeful data visuals, and 1440/768/390px responsive checks."
+    }
+  ]
+}

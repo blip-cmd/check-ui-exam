@@ -1,0 +1,13 @@
+{
+  "name": "check-ui-exam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Controlled visual evaluation and side-by-side preview studio for AI frontend design skills.",
+  "scripts": {
+    "start": "node bin/ui-exam.mjs serve",
+    "preview": "node bin/ui-exam.mjs serve",
+    "audit": "node bin/ui-exam.mjs audit",
+    "list": "node bin/ui-exam.mjs list"
+  }
+}
