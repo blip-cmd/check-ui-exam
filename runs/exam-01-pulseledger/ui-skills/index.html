@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pulseledger | Release Verification &amp; Incident Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Neutral Tailwind-aligned tokens */
+      --bg-page: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --bg-muted: #e4e4e7;
+      --border-default: #e4e4e7;
+      --border-strong: #d4d4d8;
+
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      /* Single primary accent per view */
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      /* Semantic status tokens */
+      --ok-text: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+
+      --warn-text: #a16207;
+      --warn-bg: #fefce8;
+      --warn-border: #fef08a;
+
+      --crit-text: #b91c1c;
+      --crit-bg: #fef2f2;
+      --crit-border: #fecaca;
+
+      --neutral-badge-text: #3f3f46;
+      --neutral-badge-bg: #f4f4f5;
+      --neutral-badge-border: #e4e4e7;
+
+      /* Fixed z-index scale */
+      --z-sticky: 10;
+      --z-backdrop: 30;
+      --z-drawer: 40;
+      --z-dialog: 50;
+
+      /* Tailwind default shadow scale */
+      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+      /* Typography */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--text-primary);
+      text-wrap: balance;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      z-index: var(--z-dialog);
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: var(--text-primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 4px 2px;
+      border-radius: 4px;
+      transition: color 150ms ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background-color: var(--crit-text);
+      color: #ffffff;
+      border-color: var(--crit-text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding-block: 32px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Hero + Operational Summary */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding-right: 8px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--ok-text);
+      flex-shrink: 0;
+    }
+
+    .status-dot.is-degraded {
+      background-color: var(--crit-text);
+    }
+
+    .status-dot.is-empty {
+      background-color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .hero-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Telemetry Summary Card */
+    .summary-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .summary-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-item {
+      padding: 12px;
+      border-radius: 8px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .kpi-delta {
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .delta-good { color: var(--ok-text); }
+    .delta-warn { color: var(--warn-text); }
+    .delta-bad { color: var(--crit-text); }
+    .delta-flat { color: var(--text-muted); }
+
+    .sparkline-box {
+      border-top: 1px solid var(--border-default);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sparkline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .sparkline-svg {
+      width: 100%;
+      height: 52px;
+      display: block;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Console Surface */
+    .console-shell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .outage-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: var(--crit-bg);
+      border-bottom: 1px solid var(--crit-border);
+      color: var(--crit-text);
+      font-size: 0.875rem;
+    }
+
+    .outage-banner[hidden] {
+      display: none;
+    }
+
+    .outage-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .outage-banner strong {
+      font-weight: 600;
+    }
+
+    .console-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-default);
+      background-color: var(--bg-page);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Filter Pills */
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: opacity 150ms ease-out;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .pill-count {
+      font-size: 0.75rem;
+      padding: 0 5px;
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .pill-btn[aria-pressed="true"] .pill-count {
+      background-color: #3f3f46;
+      color: #ffffff;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Search Input */
+    .search-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 6px 32px 6px 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    /* Events Table */
+    .table-wrap {
+      width: 100%;
+    }
+
+    table.events-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .events-table thead th {
+      padding: 10px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      white-space: nowrap;
+    }
+
+    .events-table tbody tr {
+      border-bottom: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+    }
+
+    .events-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .events-table tbody tr:hover {
+      background-color: var(--bg-page);
+    }
+
+    .events-table tbody tr.is-urgent {
+      background-color: var(--crit-bg);
+    }
+
+    .events-table tbody tr.is-urgent:hover {
+      background-color: #fee2e2;
+    }
+
+    .events-table td {
+      padding: 12px 16px;
+      vertical-align: middle;
+    }
+
+    .row-trigger {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+      color: var(--text-primary);
+    }
+
+    .row-trigger:hover .event-title {
+      color: var(--accent);
+    }
+
+    .event-id-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .event-title {
+      font-weight: 500;
+      color: var(--text-primary);
+      max-width: 100%;
+    }
+
+    .mobile-inline-meta {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-healthy {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .badge-warning {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .badge-investigating {
+      background-color: var(--crit-bg);
+      color: var(--crit-text);
+      border-color: var(--crit-border);
+    }
+
+    .badge-resolved {
+      background-color: var(--neutral-badge-bg);
+      color: var(--neutral-badge-text);
+      border-color: var(--neutral-badge-border);
+    }
+
+    .badge-category {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border-default);
+      border-radius: 5px;
+    }
+
+    .latency-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .latency-val {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .latency-delta {
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .inspect-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .inspect-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .empty-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      max-width: 42ch;
+    }
+
+    .console-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-default);
+      background-color: var(--bg-page);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .plan-card.is-featured {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .plan-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .plan-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .plan-unit {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-billing-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .check-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .plan-feedback {
+      font-size: 0.8125rem;
+      color: var(--ok-text);
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .plan-feedback[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      padding-block: 20px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* Drawer & Backdrop (Compositor-only motion) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-backdrop);
+      background-color: rgba(24, 24, 27, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease-out;
+    }
+
+    .backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-drawer);
+      width: min(500px, 100vw);
+      height: 100dvh;
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-default);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-right: env(safe-area-inset-right);
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 180ms ease-out, opacity 180ms ease-out;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .drawer-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .drawer-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-key {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .meta-val {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-section-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .diff-box {
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .diff-header {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-default);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .diff-code {
+      margin: 0;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    .diff-del {
+      display: block;
+      background-color: var(--crit-bg);
+      color: var(--crit-text);
+      padding-inline: 4px;
+      border-radius: 2px;
+    }
+
+    .diff-add {
+      display: block;
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      padding-inline: 4px;
+      border-radius: 2px;
+    }
+
+    /* Latency Trace Breakdown */
+    .trace-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trace-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trace-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+    }
+
+    .trace-name {
+      color: var(--text-secondary);
+    }
+
+    .trace-ms {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .trace-track {
+      height: 8px;
+      width: 100%;
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .trace-bar {
+      height: 100%;
+      border-radius: 4px;
+      background-color: var(--accent);
+    }
+
+    .trace-bar.is-hot {
+      background-color: var(--crit-text);
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-default);
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rollback-feedback {
+      font-size: 0.8125rem;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ok-border);
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .rollback-feedback[hidden] {
+      display: none;
+    }
+
+    .rollback-helper {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* AlertDialog (Destructive Rollback Confirmation) */
+    .alert-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-dialog);
+      background-color: rgba(24, 24, 27, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease-out;
+    }
+
+    .alert-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .alert-dialog {
+      width: min(440px, 100%);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: scale(0.97);
+      opacity: 0;
+      transition: transform 150ms ease-out, opacity 150ms ease-out;
+    }
+
+    .alert-backdrop.is-open .alert-dialog {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .alert-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .alert-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-size: 0.875rem;
+    }
+
+    .field-helper {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .alert-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Responsive Breakpoints: 768px (tablet) and 390px (mobile) */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .col-region {
+        display: none;
+      }
+
+      .mobile-inline-meta {
+        display: inline;
+      }
+
+      .console-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-left,
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .search-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 1.625rem;
+      }
+
+      .segmented {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .seg-btn {
+        padding: 6px 4px;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      /* Stack table rows cleanly on 390px mobile with zero horizontal overflow */
+      .events-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+
+      .events-table,
+      .events-table tbody,
+      .events-table tr,
+      .events-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .events-table tbody tr {
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 10px;
+        align-items: center;
+      }
+
+      .events-table td {
+        padding: 0;
+      }
+
+      .col-event {
+        grid-column: 1 / -1;
+      }
+
+      .col-category {
+        grid-column: 1;
+      }
+
+      .col-status {
+        grid-column: 2;
+        justify-self: end;
+      }
+
+      .col-latency {
+        grid-column: 1;
+      }
+
+      .col-time {
+        grid-column: 2;
+        justify-self: end;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .col-action {
+        grid-column: 1 / -1;
+        margin-top: 4px;
+      }
+
+      .inspect-btn {
+        width: 100%;
+        padding: 7px 10px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pulseledger home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 9.5H5L6.8 4.5L9.4 11.5L11.2 7.5H14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>Pulseledger</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#console-section">Live Console</a></li>
+          <li><a href="#pricing-section">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#pricing-section" class="btn btn-primary">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- 1. Product Header & Operational Summary -->
+    <section id="top" class="hero-grid" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span id="hero-status-dot" class="status-dot" aria-hidden="true"></span>
+          <span id="hero-status-text">Production telemetry connected</span>
+        </span>
+        <h1 id="hero-heading" class="hero-title">Verify every release on one operational timeline.</h1>
+        <p class="hero-desc">
+          Pulseledger pairs deploys, canary traffic shifts, and p99 latency spikes in a single ledger. Inspect the suspect commit diff and trigger a verified rollback in seconds.
+        </p>
+        <div class="hero-actions">
+          <a href="#console-section" class="btn btn-primary">Inspect live timeline</a>
+          <a href="#pricing-section" class="btn btn-secondary">Compare plans</a>
+        </div>
+      </div>
+
+      <aside class="summary-card" aria-labelledby="summary-heading">
+        <div class="summary-header">
+          <h2 id="summary-heading" class="summary-title">Operational Health Summary</h2>
+          <span id="summary-window" class="summary-meta tabular">Last 24h window</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <span class="kpi-label">Active services</span>
+            <div class="kpi-value-row">
+              <span id="kpi-services" class="kpi-value tabular">14 / 14</span>
+              <span id="kpi-services-delta" class="kpi-delta delta-good tabular">100% up</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <span class="kpi-label">24h deploys</span>
+            <div class="kpi-value-row">
+              <span id="kpi-deploys" class="kpi-value tabular">18</span>
+              <span id="kpi-deploys-delta" class="kpi-delta delta-flat tabular">2 canaries</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <span class="kpi-label">Fleet p99 latency</span>
+            <div class="kpi-value-row">
+              <span id="kpi-p99" class="kpi-value tabular">84 ms</span>
+              <span id="kpi-p99-delta" class="kpi-delta delta-good tabular">-11%</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <span class="kpi-label">Error budget left</span>
+            <div class="kpi-value-row">
+              <span id="kpi-budget" class="kpi-value tabular">99.4%</span>
+              <span id="kpi-budget-delta" class="kpi-delta delta-good tabular">30d SLO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sparkline-box">
+          <div class="sparkline-header">
+            <span>Fleet p99 latency trend (last 6 hours)</span>
+            <span id="sparkline-range" class="mono tabular">62 ms to 198 ms</span>
+          </div>
+          <svg id="telemetry-sparkline" class="sparkline-svg" viewBox="0 0 360 52" role="img" aria-label="Fleet p99 latency sparkline over the last 6 hours">
+            <line x1="0" y1="13" x2="360" y2="13" stroke="#e4e4e7" stroke-dasharray="3 3" stroke-width="1" />
+            <line x1="0" y1="39" x2="360" y2="39" stroke="#e4e4e7" stroke-dasharray="3 3" stroke-width="1" />
+            <polyline id="sparkline-path" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="4,38 36,36 68,35 100,32 132,37 164,29 196,24 228,31 260,34 292,35 324,33 356,34" />
+            <circle id="sparkline-peak" cx="196" cy="24" r="3.5" fill="#2563eb" />
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 2. Interactive Release & Incident Console -->
+    <section id="console-section" aria-labelledby="console-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="console-heading" class="section-title">Release &amp; Incident Console</h2>
+          <p class="section-sub">Select any production event to inspect its commit diff, latency trace, and verified rollback controls.</p>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Console surface state">
+          <button type="button" class="seg-btn" data-surface="live" aria-pressed="true">Live Stream</button>
+          <button type="button" class="seg-btn" data-surface="degraded" aria-pressed="false">Degraded Outage</button>
+          <button type="button" class="seg-btn" data-surface="empty" aria-pressed="false">Empty Workspace</button>
+        </div>
+      </div>
+
+      <div class="console-shell">
+        <div id="outage-banner" class="outage-banner" role="alert" hidden>
+          <div class="outage-banner-content">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;">
+              <path d="M10 3L18 17H2L10 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M10 8V11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="10" cy="14.2" r="0.9" fill="currentColor" />
+            </svg>
+            <div>
+              <strong>Active SEV-1 Outage:</strong> Stripe Webhook Queue Saturation (<span class="mono">inc-0892</span>) is breaching p99 SLO at <span class="tabular">612 ms (+240%)</span> in <span class="mono">us-east-1</span>. Inspect the event to execute a verified rollback.
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger" id="banner-inspect-btn">Inspect inc-0892</button>
+        </div>
+
+        <div class="console-toolbar">
+          <div class="toolbar-left">
+            <div class="filter-group" role="group" aria-label="Filter events by category">
+              <button type="button" class="pill-btn" data-category="All" aria-pressed="true">
+                <span>All</span>
+                <span class="pill-count tabular" data-count-for="All">6</span>
+              </button>
+              <button type="button" class="pill-btn" data-category="Incidents" aria-pressed="false">
+                <span>Incidents</span>
+                <span class="pill-count tabular" data-count-for="Incidents">2</span>
+              </button>
+              <button type="button" class="pill-btn" data-category="Deploys" aria-pressed="false">
+                <span>Deploys</span>
+                <span class="pill-count tabular" data-count-for="Deploys">2</span>
+              </button>
+              <button type="button" class="pill-btn" data-category="Canary" aria-pressed="false">
+                <span>Canary</span>
+                <span class="pill-count tabular" data-count-for="Canary">2</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="search-wrap">
+              <label for="event-search" class="sr-only">Search events by ID, title, region, or status</label>
+              <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <input
+                id="event-search"
+                type="search"
+                class="search-input"
+                placeholder="Search ID, service, region..."
+                aria-describedby="console-live-status"
+                autocomplete="off"
+              />
+              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search query" hidden>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="table-container" class="table-wrap">
+          <table class="events-table" aria-describedby="console-live-status">
+            <thead>
+              <tr>
+                <th scope="col">Event</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="col-region">Region</th>
+                <th scope="col">p99 Latency</th>
+                <th scope="col">Time</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="events-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty Workspace State -->
+        <div id="empty-workspace" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="M6.5 10H9L10.2 7.5L11.8 12.5L13 10H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="empty-title">No services connected yet</h3>
+          <p class="empty-desc">
+            Connect your first production service or webhook receiver to begin streaming deploys, canary shifts, and latency traces.
+          </p>
+          <button type="button" id="empty-cta-btn" class="btn btn-primary">Connect first service</button>
+        </div>
+
+        <!-- Empty Filter / Search Result State -->
+        <div id="empty-search" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="empty-title">No matching events</h3>
+          <p class="empty-desc">No timeline entries matched your current category filter and search query.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset filters</button>
+        </div>
+
+        <div class="console-footer">
+          <span id="console-live-status" role="status" aria-live="polite" class="tabular">Showing 6 of 6 production events</span>
+          <span>Click any row to open the inspector drawer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Pricing & Plan Switcher -->
+    <section id="pricing-section" aria-labelledby="pricing-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="pricing-heading" class="section-title">Simple plans for small engineering teams</h2>
+          <p class="section-sub">Start free on Hobby and upgrade when your team needs on-call routing and verified rollbacks.</p>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Billing interval">
+          <button type="button" class="seg-btn" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (Save 20%)</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan-card" aria-labelledby="plan-hobby-title">
+          <div class="plan-top">
+            <h3 id="plan-hobby-title" class="plan-name">Hobby</h3>
+          </div>
+          <p class="plan-desc">For side projects and solo founders verifying production deploys.</p>
+          <div>
+            <div class="plan-price-row">
+              <span class="plan-price tabular" data-price-plan="hobby">$0</span>
+              <span class="plan-unit">/ mo</span>
+            </div>
+            <p class="plan-billing-note" data-note-plan="hobby">Free forever, no card required</p>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Up to <strong class="tabular">500k</strong> events per month</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong class="tabular">2</strong> connected services</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong class="tabular">7-day</strong> timeline retention</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-secondary plan-select-btn" data-plan="Hobby">Start on Hobby</button>
+          <div class="plan-feedback" data-feedback-plan="Hobby" role="status" aria-live="polite" hidden></div>
+        </article>
+
+        <article class="plan-card is-featured" aria-labelledby="plan-team-title">
+          <div class="plan-top">
+            <h3 id="plan-team-title" class="plan-name">Team</h3>
+            <span class="plan-tag">Most popular</span>
+          </div>
+          <p class="plan-desc">For product engineering teams shipping daily with shared on-call rotations.</p>
+          <div>
+            <div class="plan-price-row">
+              <span class="plan-price tabular" data-price-plan="team">$48</span>
+              <span class="plan-unit">/ mo</span>
+            </div>
+            <p class="plan-billing-note" data-note-plan="team">Billed monthly</p>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Up to <strong class="tabular">10M</strong> events per month</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Unlimited services</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Slack &amp; PagerDuty routing</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>1-click verified rollback</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-primary plan-select-btn" data-plan="Team">Start Team trial</button>
+          <div class="plan-feedback" data-feedback-plan="Team" role="status" aria-live="polite" hidden></div>
+        </article>
+
+        <article class="plan-card" aria-labelledby="plan-scale-title">
+          <div class="plan-top">
+            <h3 id="plan-scale-title" class="plan-name">Scale</h3>
+          </div>
+          <p class="plan-desc">For growing organizations needing compliance controls and high throughput.</p>
+          <div>
+            <div class="plan-price-row">
+              <span class="plan-price tabular" data-price-plan="scale">$160</span>
+              <span class="plan-unit">/ mo</span>
+            </div>
+            <p class="plan-billing-note" data-note-plan="scale">Billed monthly</p>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong class="tabular">100M</strong> events per month</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>SAML SSO &amp; SCIM provisioning</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Audit log exports</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Dedicated retention policy</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-secondary plan-select-btn" data-plan="Scale">Contact sales</button>
+          <div class="plan-feedback" data-feedback-plan="Scale" role="status" aria-live="polite" hidden></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Pulseledger Release &amp; Incident Studio</span>
+      <span class="tabular">All telemetry regions operational: us-east-1, us-west-2, eu-west-1, eu-central-1, ap-south-1</span>
+    </div>
+  </footer>
+
+  <!-- Event Detail Inspector Drawer -->
+  <div id="drawer-backdrop" class="backdrop" aria-hidden="true"></div>
+  <aside
+    id="event-drawer"
+    class="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span id="drawer-id-row" class="event-id-line mono tabular"></span>
+        <h2 id="drawer-title" class="drawer-title">Event Inspector</h2>
+      </div>
+      <button type="button" id="drawer-close-btn" class="btn-icon" aria-label="Close event inspector">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawer-meta" class="meta-grid"></div>
+
+      <section class="drawer-section" aria-labelledby="diff-heading">
+        <h3 id="diff-heading" class="drawer-section-title">Suspect Commit &amp; Deploy Diff</h3>
+        <div class="diff-box">
+          <div class="diff-header">
+            <span id="diff-file" class="mono truncate"></span>
+            <span id="diff-commit" class="mono tabular"></span>
+          </div>
+          <pre id="diff-code" class="diff-code"></pre>
+        </div>
+      </section>
+
+      <section class="drawer-section" aria-labelledby="trace-heading">
+        <h3 id="trace-heading" class="drawer-section-title">Latency Trace Breakdown</h3>
+        <ul id="trace-list" class="trace-list"></ul>
+      </section>
+    </div>
+
+    <div class="drawer-footer">
+      <div id="rollback-feedback" class="rollback-feedback" role="status" aria-live="polite" hidden></div>
+      <button type="button" id="trigger-rollback-btn" class="btn btn-danger" aria-describedby="rollback-helper">
+        Trigger Verified Rollback
+      </button>
+      <p id="rollback-helper" class="rollback-helper">
+        Shifts traffic to the previous verified artifact after health-check validation.
+      </p>
+    </div>
+  </aside>
+
+  <!-- AlertDialog for Destructive / Irreversible Rollback Confirmation -->
+  <div id="alert-backdrop" class="alert-backdrop" aria-hidden="true">
+    <div
+      id="rollback-alert"
+      class="alert-dialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="alert-title"
+      aria-describedby="alert-desc"
+    >
+      <h3 id="alert-title" class="alert-title">Confirm verified rollback?</h3>
+      <p id="alert-desc" class="alert-desc">
+        This will immediately revert production traffic for the selected release to the last known healthy build.
+      </p>
+      <div class="field-group">
+        <label for="rollback-note" class="field-label">Incident note (optional)</label>
+        <input
+          id="rollback-note"
+          type="text"
+          class="field-input"
+          placeholder="e.g. Queue saturation after worker pool change"
+          aria-describedby="rollback-note-help"
+        />
+        <span id="rollback-note-help" class="field-helper">Recorded in the immutable audit ledger alongside your rollback.</span>
+      </div>
+      <div class="alert-actions">
+        <button type="button" id="alert-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="alert-confirm-btn" class="btn btn-danger">Confirm Rollback</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const INITIAL_EVENTS = [
+        {
+          id: "rel-2409",
+          title: "Checkout API v2.18.4",
+          category: "Deploys",
+          status: "Healthy",
+          region: "eu-west-1",
+          p99Ms: 84,
+          delta: "-11%",
+          deltaTone: "good",
+          timeAgo: "14m ago",
+          commit: "a91f4c2",
+          previousBuild: "v2.18.3",
+          file: "services/checkout/pool.ts",
+          diffDel: "- maxIdleConnections: 16,",
+          diffAdd: "+ maxIdleConnections: 32, keepAliveMs: 45000,",
+          traces: [
+            { stage: "Edge TLS & Routing", ms: 12 },
+            { stage: "API Gateway Auth", ms: 14 },
+            { stage: "Checkout Compute", ms: 34 },
+            { stage: "Primary DB Query", ms: 24 }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "inc-0892",
+          title: "Stripe Webhook Queue Saturation",
+          category: "Incidents",
+          status: "Investigating",
+          region: "us-east-1",
+          p99Ms: 612,
+          delta: "+240%",
+          deltaTone: "bad",
+          timeAgo: "23m ago",
+          commit: "7d3e9b1",
+          previousBuild: "v4.9.1",
+          file: "workers/billing/webhookConsumer.ts",
+          diffDel: "- batchConcurrency: 24, ackTimeoutMs: 5000,",
+          diffAdd: "+ batchConcurrency: 4, ackTimeoutMs: 30000,",
+          traces: [
+            { stage: "Edge TLS & Routing", ms: 16 },
+            { stage: "Webhook Signature Verify", ms: 22 },
+            { stage: "Queue Worker Wait", ms: 468, hot: true },
+            { stage: "Ledger Commit", ms: 106 }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "can-1104",
+          title: "Search Ranker Canary (15% traffic)",
+          category: "Canary",
+          status: "Warning",
+          region: "global",
+          p99Ms: 198,
+          delta: "+34%",
+          deltaTone: "warn",
+          timeAgo: "41m ago",
+          commit: "c42b810",
+          previousBuild: "ranker-v12.2",
+          file: "services/search/rerank.py",
+          diffDel: "- candidate_limit = 120",
+          diffAdd: "+ candidate_limit = 350",
+          traces: [
+            { stage: "Edge TLS & Routing", ms: 18 },
+            { stage: "Query Parser", ms: 14 },
+            { stage: "Vector Rerank Pass", ms: 132, hot: true },
+            { stage: "Hydration Cache", ms: 34 }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "rel-2408",
+          title: "Auth Token Signer Key Rotation",
+          category: "Deploys",
+          status: "Healthy",
+          region: "ap-south-1",
+          p99Ms: 62,
+          delta: "-4%",
+          deltaTone: "good",
+          timeAgo: "1h ago",
+          commit: "e88d10a",
+          previousBuild: "auth-v3.4.0",
+          file: "services/auth/jwksCache.go",
+          diffDel: "- refreshInterval := 15 * time.Second",
+          diffAdd: "+ refreshInterval := 60 * time.Second",
+          traces: [
+            { stage: "Edge TLS & Routing", ms: 11 },
+            { stage: "JWKS Lookup", ms: 9 },
+            { stage: "JWT Signer", ms: 24 },
+            { stage: "Session Store", ms: 18 }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "inc-0891",
+          title: "Edge Cache Purge Storm (Resolved)",
+          category: "Incidents",
+          status: "Resolved",
+          region: "eu-central-1",
+          p99Ms: 115,
+          delta: "0%",
+          deltaTone: "flat",
+          timeAgo: "3h ago",
+          commit: "5b19f02",
+          previousBuild: "edge-v1.14.8",
+          file: "infra/cdn/purgeRules.yaml",
+          diffDel: "- wildcardPurge: true",
+          diffAdd: "+ wildcardPurge: false # scoped by surrogate key",
+          traces: [
+            { stage: "Edge TLS & Routing", ms: 14 },
+            { stage: "Surrogate Key Check", ms: 19 },
+            { stage: "Origin Shield Fetch", ms: 58 },
+            { stage: "Response Compress", ms: 24 }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "can-1103",
+          title: "Billing Ledger Read-Replica Shift",
+          category: "Canary",
+          status: "Healthy",
+          region: "us-west-2",
+          p99Ms: 71,
+          delta: "-18%",
+          deltaTone: "good",
+          timeAgo: "5h ago",
+          commit: "91ac0e4",
+          previousBuild: "ledger-v6.2.1",
+          file: "services/ledger/router.ts",
+          diffDel: "- readWeightReplicaB: 0.25",
+          diffAdd: "+ readWeightReplicaB: 0.65",
+          traces: [
+            { stage: "Edge TLS & Routing", ms: 12 },
+            { stage: "API Gateway Auth", ms: 11 },
+            { stage: "Replica Router", ms: 16 },
+            { stage: "Read-Replica Query", ms: 32 }
+          ],
+          rolledBack: false
+        }
+      ];
+
+      const state = {
+        events: INITIAL_EVENTS.map(function (ev) { return Object.assign({}, ev); }),
+        category: "All",
+        search: "",
+        surface: "live",
+        billing: "monthly",
+        activeEventId: null,
+        drawerTriggerEl: null,
+        alertTriggerEl: null
+      };
+
+      // DOM refs
+      const tbody = document.getElementById("events-tbody");
+      const tableContainer = document.getElementById("table-container");
+      const emptyWorkspace = document.getElementById("empty-workspace");
+      const emptySearch = document.getElementById("empty-search");
+      const outageBanner = document.getElementById("outage-banner");
+      const liveStatus = document.getElementById("console-live-status");
+      const searchInput = document.getElementById("event-search");
+      const searchClear = document.getElementById("search-clear");
+
+      const drawer = document.getElementById("event-drawer");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      const drawerCloseBtn = document.getElementById("drawer-close-btn");
+      const drawerIdRow = document.getElementById("drawer-id-row");
+      const drawerTitle = document.getElementById("drawer-title");
+      const drawerMeta = document.getElementById("drawer-meta");
+      const diffFile = document.getElementById("diff-file");
+      const diffCommit = document.getElementById("diff-commit");
+      const diffCode = document.getElementById("diff-code");
+      const traceList = document.getElementById("trace-list");
+      const triggerRollbackBtn = document.getElementById("trigger-rollback-btn");
+      const rollbackFeedback = document.getElementById("rollback-feedback");
+      const rollbackHelper = document.getElementById("rollback-helper");
+
+      const alertBackdrop = document.getElementById("alert-backdrop");
+      const alertDialog = document.getElementById("rollback-alert");
+      const alertTitle = document.getElementById("alert-title");
+      const alertDesc = document.getElementById("alert-desc");
+      const rollbackNoteInput = document.getElementById("rollback-note");
+      const alertCancelBtn = document.getElementById("alert-cancel-btn");
+      const alertConfirmBtn = document.getElementById("alert-confirm-btn");
+
+      function getStatusBadgeClass(status) {
+        if (status === "Healthy" || status === "Rolled back") return "badge-healthy";
+        if (status === "Warning") return "badge-warning";
+        if (status === "Investigating") return "badge-investigating";
+        return "badge-resolved";
+      }
+
+      function getDeltaClass(tone) {
+        if (tone === "good") return "delta-good";
+        if (tone === "warn") return "delta-warn";
+        if (tone === "bad") return "delta-bad";
+        return "delta-flat";
+      }
+
+      function updateOperationalSummary() {
+        const dot = document.getElementById("hero-status-dot");
+        const statusText = document.getElementById("hero-status-text");
+        const kpiServices = document.getElementById("kpi-services");
+        const kpiServicesDelta = document.getElementById("kpi-services-delta");
+        const kpiDeploys = document.getElementById("kpi-deploys");
+        const kpiDeploysDelta = document.getElementById("kpi-deploys-delta");
+        const kpiP99 = document.getElementById("kpi-p99");
+        const kpiP99Delta = document.getElementById("kpi-p99-delta");
+        const kpiBudget = document.getElementById("kpi-budget");
+        const kpiBudgetDelta = document.getElementById("kpi-budget-delta");
+        const sparkRange = document.getElementById("sparkline-range");
+        const sparkPath = document.getElementById("sparkline-path");
+        const sparkPeak = document.getElementById("sparkline-peak");
+
+        dot.classList.remove("is-degraded", "is-empty");
+
+        const incEvent = state.events.find(function (e) { return e.id === "inc-0892"; });
+        const incResolved = incEvent && incEvent.rolledBack;
+
+        if (state.surface === "empty") {
+          dot.classList.add("is-empty");
+          statusText.textContent = "Awaiting first service connection";
+          kpiServices.textContent = "0 / 0";
+          kpiServicesDelta.textContent = "Not connected";
+          kpiServicesDelta.className = "kpi-delta delta-flat tabular";
+          kpiDeploys.textContent = "0";
+          kpiDeploysDelta.textContent = "No deploys";
+          kpiDeploysDelta.className = "kpi-delta delta-flat tabular";
+          kpiP99.textContent = "0 ms";
+          kpiP99Delta.textContent = "No data";
+          kpiP99Delta.className = "kpi-delta delta-flat tabular";
+          kpiBudget.textContent = "100.0%";
+          kpiBudgetDelta.textContent = "Idle";
+          kpiBudgetDelta.className = "kpi-delta delta-flat tabular";
+          sparkRange.textContent = "No samples";
+          sparkPath.setAttribute("points", "4,44 356,44");
+          sparkPath.setAttribute("stroke", "#a1a1aa");
+          sparkPeak.setAttribute("cx", "180");
+          sparkPeak.setAttribute("cy", "44");
+          sparkPeak.setAttribute("fill", "#a1a1aa");
+          return;
+        }
+
+        if (state.surface === "degraded" && !incResolved) {
+          dot.classList.add("is-degraded");
+          statusText.textContent = "Degraded outage in us-east-1";
+          kpiServices.textContent = "12 / 14";
+          kpiServicesDelta.textContent = "2 degraded";
+          kpiServicesDelta.className = "kpi-delta delta-bad tabular";
+          kpiDeploys.textContent = "18";
+          kpiDeploysDelta.textContent = "1 rollback ready";
+          kpiDeploysDelta.className = "kpi-delta delta-warn tabular";
+          kpiP99.textContent = "612 ms";
+          kpiP99Delta.textContent = "+240%";
+          kpiP99Delta.className = "kpi-delta delta-bad tabular";
+          kpiBudget.textContent = "61.2%";
+          kpiBudgetDelta.textContent = "Burning fast";
+          kpiBudgetDelta.className = "kpi-delta delta-bad tabular";
+          sparkRange.textContent = "78 ms to 612 ms";
+          sparkPath.setAttribute("points", "4,40 36,38 68,39 100,36 132,33 164,28 196,22 228,16 260,10 292,8 324,7 356,6");
+          sparkPath.setAttribute("stroke", "#b91c1c");
+          sparkPeak.setAttribute("cx", "356");
+          sparkPeak.setAttribute("cy", "6");
+          sparkPeak.setAttribute("fill", "#b91c1c");
+          return;
+        }
+
+        statusText.textContent = incResolved ? "All services recovered after rollback" : "Production telemetry connected";
+        kpiServices.textContent = "14 / 14";
+        kpiServicesDelta.textContent = "100% up";
+        kpiServicesDelta.className = "kpi-delta delta-good tabular";
+        kpiDeploys.textContent = "18";
+        kpiDeploysDelta.textContent = "2 canaries";
+        kpiDeploysDelta.className = "kpi-delta delta-flat tabular";
+        kpiP99.textContent = "84 ms";
+        kpiP99Delta.textContent = "-11%";
+        kpiP99Delta.className = "kpi-delta delta-good tabular";
+        kpiBudget.textContent = "99.4%";
+        kpiBudgetDelta.textContent = "30d SLO";
+        kpiBudgetDelta.className = "kpi-delta delta-good tabular";
+        sparkRange.textContent = "62 ms to 198 ms";
+        sparkPath.setAttribute("points", "4,38 36,36 68,35 100,32 132,37 164,29 196,24 228,31 260,34 292,35 324,33 356,34");
+        sparkPath.setAttribute("stroke", "#2563eb");
+        sparkPeak.setAttribute("cx", "196");
+        sparkPeak.setAttribute("cy", "24");
+        sparkPeak.setAttribute("fill", "#2563eb");
+      }
+
+      function getVisibleEvents() {
+        if (state.surface === "empty") return [];
+        let list = state.events.slice();
+
+        if (state.surface === "degraded") {
+          const priority = { Investigating: 0, Warning: 1, Resolved: 2, Healthy: 3, "Rolled back": 3 };
+          list.sort(function (a, b) {
+            return (priority[a.status] ?? 4) - (priority[b.status] ?? 4);
+          });
+        }
+
+        if (state.category !== "All") {
+          list = list.filter(function (ev) { return ev.category === state.category; });
+        }
+
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          list = list.filter(function (ev) {
+            return (
+              ev.id.toLowerCase().includes(q) ||
+              ev.title.toLowerCase().includes(q) ||
+              ev.region.toLowerCase().includes(q) ||
+              ev.status.toLowerCase().includes(q) ||
+              ev.category.toLowerCase().includes(q)
+            );
+          });
+        }
+
+        return list;
+      }
+
+      function updateCategoryCounts() {
+        const base = state.surface === "empty" ? [] : state.events;
+        const counts = {
+          All: base.length,
+          Incidents: base.filter(function (e) { return e.category === "Incidents"; }).length,
+          Deploys: base.filter(function (e) { return e.category === "Deploys"; }).length,
+          Canary: base.filter(function (e) { return e.category === "Canary"; }).length
+        };
+
+        Object.keys(counts).forEach(function (cat) {
+          const badge = document.querySelector('[data-count-for="' + cat + '"]');
+          if (badge) badge.textContent = String(counts[cat]);
+        });
+      }
+
+      function renderConsole() {
+        updateOperationalSummary();
+        updateCategoryCounts();
+
+        const incEvent = state.events.find(function (e) { return e.id === "inc-0892"; });
+        const showOutageBanner = state.surface === "degraded" && incEvent && !incEvent.rolledBack;
+        outageBanner.hidden = !showOutageBanner;
+
+        searchClear.hidden = state.search.length === 0;
+
+        if (state.surface === "empty") {
+          tableContainer.hidden = true;
+          emptySearch.hidden = true;
+          emptyWorkspace.hidden = false;
+          liveStatus.textContent = "Workspace empty. Connect a service to view events.";
+          return;
+        }
+
+        emptyWorkspace.hidden = true;
+        const visible = getVisibleEvents();
+
+        if (visible.length === 0) {
+          tableContainer.hidden = true;
+          emptySearch.hidden = false;
+          liveStatus.textContent = "Showing 0 of " + state.events.length + " production events.";
+          return;
+        }
+
+        emptySearch.hidden = true;
+        tableContainer.hidden = false;
+        tbody.innerHTML = "";
+
+        visible.forEach(function (ev) {
+          const tr = document.createElement("tr");
+          if (state.surface === "degraded" && (ev.status === "Investigating" || ev.status === "Warning")) {
+            tr.className = "is-urgent";
+          }
+
+          // Event cell with accessible native button trigger
+          const tdEvent = document.createElement("td");
+          tdEvent.className = "col-event";
+
+          const btnTrigger = document.createElement("button");
+          btnTrigger.type = "button";
+          btnTrigger.className = "row-trigger";
+          btnTrigger.setAttribute("aria-haspopup", "dialog");
+          btnTrigger.setAttribute("data-event-trigger", ev.id);
+
+          const idLine = document.createElement("span");
+          idLine.className = "event-id-line mono tabular";
+          idLine.innerHTML = ev.id + ' <span class="mobile-inline-meta">(' + ev.region + ")</span>";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "event-title truncate";
+          titleSpan.textContent = ev.title;
+
+          btnTrigger.appendChild(idLine);
+          btnTrigger.appendChild(titleSpan);
+          btnTrigger.addEventListener("click", function () {
+            openDrawer(ev.id, btnTrigger);
+          });
+          tdEvent.appendChild(btnTrigger);
+
+          // Category cell
+          const tdCategory = document.createElement("td");
+          tdCategory.className = "col-category";
+          const catBadge = document.createElement("span");
+          catBadge.className = "badge badge-category";
+          catBadge.textContent = ev.category;
+          tdCategory.appendChild(catBadge);
+
+          // Status cell
+          const tdStatus = document.createElement("td");
+          tdStatus.className = "col-status";
+          const statusBadge = document.createElement("span");
+          statusBadge.className = "badge " + getStatusBadgeClass(ev.status);
+          statusBadge.textContent = ev.status;
+          tdStatus.appendChild(statusBadge);
+
+          // Region cell
+          const tdRegion = document.createElement("td");
+          tdRegion.className = "col-region mono";
+          tdRegion.style.fontSize = "0.8125rem";
+          tdRegion.style.color = "var(--text-secondary)";
+          tdRegion.textContent = ev.region;
+
+          // Latency cell
+          const tdLatency = document.createElement("td");
+          tdLatency.className = "col-latency";
+          const latWrap = document.createElement("div");
+          latWrap.className = "latency-cell tabular";
+          const latVal = document.createElement("span");
+          latVal.className = "latency-val";
+          latVal.textContent = ev.p99Ms + " ms";
+          const latDelta = document.createElement("span");
+          latDelta.className = "latency-delta " + getDeltaClass(ev.deltaTone);
+          latDelta.textContent = "(" + ev.delta + ")";
+          latWrap.appendChild(latVal);
+          latWrap.appendChild(latDelta);
+          tdLatency.appendChild(latWrap);
+
+          // Time cell
+          const tdTime = document.createElement("td");
+          tdTime.className = "col-time tabular";
+          tdTime.style.color = "var(--text-secondary)";
+          tdTime.style.whiteSpace = "nowrap";
+          tdTime.textContent = ev.timeAgo;
+
+          // Action cell
+          const tdAction = document.createElement("td");
+          tdAction.className = "col-action";
+          const inspectBtn = document.createElement("button");
+          inspectBtn.type = "button";
+          inspectBtn.className = "inspect-btn";
+          inspectBtn.textContent = "Inspect";
+          inspectBtn.setAttribute("aria-label", "Inspect " + ev.id + " " + ev.title);
+          inspectBtn.addEventListener("click", function () {
+            openDrawer(ev.id, inspectBtn);
+          });
+          tdAction.appendChild(inspectBtn);
+
+          tr.appendChild(tdEvent);
+          tr.appendChild(tdCategory);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdRegion);
+          tr.appendChild(tdLatency);
+          tr.appendChild(tdTime);
+          tr.appendChild(tdAction);
+
+          tbody.appendChild(tr);
+        });
+
+        liveStatus.textContent = "Showing " + visible.length + " of " + state.events.length + " production events";
+      }
+
+      // Focus trap helper
+      function getFocusable(container) {
+        return Array.prototype.slice.call(
+          container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        );
+      }
+
+      function trapFocusKeydown(event, container) {
+        if (event.key !== "Tab") return;
+        const focusable = getFocusable(container);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      function renderDrawerContent(ev) {
+        drawerIdRow.textContent = ev.id + " | " + ev.category + " | " + ev.timeAgo;
+        drawerTitle.textContent = ev.title;
+
+        drawerMeta.innerHTML = "";
+        const metaPairs = [
+          { key: "Status", val: ev.status },
+          { key: "Region", val: ev.region },
+          { key: "p99 Latency", val: ev.p99Ms + " ms (" + ev.delta + ")" },
+          { key: "Rollback Target", val: ev.previousBuild }
+        ];
+
+        metaPairs.forEach(function (pair) {
+          const box = document.createElement("div");
+          box.className = "meta-box";
+          const k = document.createElement("span");
+          k.className = "meta-key";
+          k.textContent = pair.key;
+          const v = document.createElement("span");
+          v.className = "meta-val tabular";
+          v.textContent = pair.val;
+          box.appendChild(k);
+          box.appendChild(v);
+          drawerMeta.appendChild(box);
+        });
+
+        diffFile.textContent = ev.file;
+        diffCommit.textContent = "commit " + ev.commit;
+        diffCode.innerHTML = "";
+
+        const delSpan = document.createElement("span");
+        delSpan.className = "diff-del";
+        delSpan.textContent = ev.diffDel;
+        const addSpan = document.createElement("span");
+        addSpan.className = "diff-add";
+        addSpan.textContent = ev.diffAdd;
+        diffCode.appendChild(delSpan);
+        diffCode.appendChild(addSpan);
+
+        traceList.innerHTML = "";
+        const totalMs = ev.traces.reduce(function (acc, t) { return acc + t.ms; }, 0) || 1;
+        ev.traces.forEach(function (t) {
+          const li = document.createElement("li");
+          li.className = "trace-item";
+
+          const row = document.createElement("div");
+          row.className = "trace-row";
+          const name = document.createElement("span");
+          name.className = "trace-name";
+          name.textContent = t.stage;
+          const ms = document.createElement("span");
+          ms.className = "trace-ms tabular";
+          ms.textContent = t.ms + " ms";
+          row.appendChild(name);
+          row.appendChild(ms);
+
+          const track = document.createElement("div");
+          track.className = "trace-track";
+          const bar = document.createElement("div");
+          bar.className = "trace-bar" + (t.hot ? " is-hot" : "");
+          bar.style.width = Math.max(4, Math.round((t.ms / totalMs) * 100)) + "%";
+          track.appendChild(bar);
+
+          li.appendChild(row);
+          li.appendChild(track);
+          traceList.appendChild(li);
+        });
+
+        if (ev.rolledBack) {
+          triggerRollbackBtn.disabled = true;
+          triggerRollbackBtn.textContent = "Verified Rollback Applied";
+          rollbackHelper.textContent = "Traffic is already routed to " + ev.previousBuild + ". No further rollback is required.";
+          rollbackFeedback.hidden = false;
+          rollbackFeedback.textContent = "Rollback verified: traffic shifted to " + ev.previousBuild + " with p99 stabilized at " + ev.p99Ms + " ms." + (ev.rollbackNote ? " Note: " + ev.rollbackNote : "");
+        } else {
+          triggerRollbackBtn.disabled = false;
+          triggerRollbackBtn.textContent = "Trigger Verified Rollback";
+          rollbackHelper.textContent = "Shifts traffic to " + ev.previousBuild + " after health-check validation.";
+          rollbackFeedback.hidden = true;
+          rollbackFeedback.textContent = "";
+        }
+      }
+
+      function openDrawer(eventId, triggerEl) {
+        const ev = state.events.find(function (e) { return e.id === eventId; });
+        if (!ev) return;
+        state.activeEventId = eventId;
+        state.drawerTriggerEl = triggerEl || document.activeElement;
+
+        renderDrawerContent(ev);
+
+        drawerBackdrop.classList.add("is-open");
+        drawerBackdrop.setAttribute("aria-hidden", "false");
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+
+        drawerCloseBtn.focus();
+      }
+
+      function closeDrawer() {
+        if (!drawer.classList.contains("is-open")) return;
+        drawerBackdrop.classList.remove("is-open");
+        drawerBackdrop.setAttribute("aria-hidden", "true");
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        state.activeEventId = null;
+
+        if (state.drawerTriggerEl && typeof state.drawerTriggerEl.focus === "function") {
+          state.drawerTriggerEl.focus();
+        }
+        state.drawerTriggerEl = null;
+      }
+
+      function openAlertDialog(triggerEl) {
+        const ev = state.events.find(function (e) { return e.id === state.activeEventId; });
+        if (!ev || ev.rolledBack) return;
+
+        state.alertTriggerEl = triggerEl || document.activeElement;
+        alertTitle.textContent = "Rollback " + ev.id + " to " + ev.previousBuild + "?";
+        alertDesc.textContent = "This will immediately shift production traffic in " + ev.region + " back to " + ev.previousBuild + " and mark " + ev.title + " as rolled back.";
+        rollbackNoteInput.value = "";
+
+        alertBackdrop.classList.add("is-open");
+        alertBackdrop.setAttribute("aria-hidden", "false");
+        alertCancelBtn.focus();
+      }
+
+      function closeAlertDialog() {
+        if (!alertBackdrop.classList.contains("is-open")) return;
+        alertBackdrop.classList.remove("is-open");
+        alertBackdrop.setAttribute("aria-hidden", "true");
+
+        if (state.alertTriggerEl && typeof state.alertTriggerEl.focus === "function") {
+          state.alertTriggerEl.focus();
+        }
+        state.alertTriggerEl = null;
+      }
+
+      function executeVerifiedRollback() {
+        const ev = state.events.find(function (e) { return e.id === state.activeEventId; });
+        if (!ev) return;
+
+        const note = rollbackNoteInput.value.trim();
+        ev.rolledBack = true;
+        ev.rollbackNote = note;
+        ev.status = "Rolled back";
+        ev.p99Ms = Math.min(ev.p99Ms, 78);
+        ev.delta = "-14%";
+        ev.deltaTone = "good";
+        ev.traces = ev.traces.map(function (t) {
+          return {
+            stage: t.stage,
+            ms: t.hot ? Math.max(18, Math.round(t.ms * 0.14)) : t.ms,
+            hot: false
+          };
+        });
+
+        closeAlertDialog();
+        renderConsole();
+        renderDrawerContent(ev);
+        drawerCloseBtn.focus();
+      }
+
+      // Event Listeners: Category pills
+      document.querySelectorAll("[data-category]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.category = btn.getAttribute("data-category");
+          document.querySelectorAll("[data-category]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderConsole();
+        });
+      });
+
+      // Event Listeners: Surface state switcher
+      document.querySelectorAll("[data-surface]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.surface = btn.getAttribute("data-surface");
+          document.querySelectorAll("[data-surface]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderConsole();
+        });
+      });
+
+      // Search input
+      searchInput.addEventListener("input", function () {
+        state.search = searchInput.value;
+        renderConsole();
+      });
+
+      searchClear.addEventListener("click", function () {
+        state.search = "";
+        searchInput.value = "";
+        renderConsole();
+        searchInput.focus();
+      });
+
+      // Empty state CTAs
+      document.getElementById("empty-cta-btn").addEventListener("click", function () {
+        state.surface = "live";
+        document.querySelectorAll("[data-surface]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-surface") === "live"));
+        });
+        renderConsole();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", function () {
+        state.category = "All";
+        state.search = "";
+        searchInput.value = "";
+        document.querySelectorAll("[data-category]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-category") === "All"));
+        });
+        renderConsole();
+      });
+
+      // Outage banner inspect button
+      document.getElementById("banner-inspect-btn").addEventListener("click", function (e) {
+        openDrawer("inc-0892", e.currentTarget);
+      });
+
+      // Drawer & AlertDialog controls
+      drawerCloseBtn.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      triggerRollbackBtn.addEventListener("click", function (e) {
+        openAlertDialog(e.currentTarget);
+      });
+
+      alertCancelBtn.addEventListener("click", closeAlertDialog);
+      alertConfirmBtn.addEventListener("click", executeVerifiedRollback);
+      alertBackdrop.addEventListener("click", function (e) {
+        if (e.target === alertBackdrop) closeAlertDialog();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (alertBackdrop.classList.contains("is-open")) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeAlertDialog();
+            return;
+          }
+          trapFocusKeydown(e, alertDialog);
+          return;
+        }
+
+        if (drawer.classList.contains("is-open")) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeDrawer();
+            return;
+          }
+          trapFocusKeydown(e, drawer);
+        }
+      });
+
+      // Pricing billing toggle
+      const PRICES = {
+        monthly: {
+          hobby: { price: "$0", note: "Free forever, no card required" },
+          team: { price: "$48", note: "Billed monthly" },
+          scale: { price: "$160", note: "Billed monthly" }
+        },
+        annual: {
+          hobby: { price: "$0", note: "Free forever, no card required" },
+          team: { price: "$38", note: "$456 billed annually (save 20%)" },
+          scale: { price: "$128", note: "$1,536 billed annually (save 20%)" }
+        }
+      };
+
+      document.querySelectorAll("[data-billing]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.billing = btn.getAttribute("data-billing");
+          document.querySelectorAll("[data-billing]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+
+          const tierSet = PRICES[state.billing];
+          ["hobby", "team", "scale"].forEach(function (tier) {
+            const priceEl = document.querySelector('[data-price-plan="' + tier + '"]');
+            const noteEl = document.querySelector('[data-note-plan="' + tier + '"]');
+            if (priceEl) priceEl.textContent = tierSet[tier].price;
+            if (noteEl) noteEl.textContent = tierSet[tier].note;
+          });
+        });
+      });
+
+      // Plan selection feedback
+      document.querySelectorAll(".plan-select-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const plan = btn.getAttribute("data-plan");
+          const cycle = state.billing === "annual" ? "annual billing" : "monthly billing";
+          document.querySelectorAll(".plan-feedback").forEach(function (fb) {
+            fb.hidden = true;
+            fb.textContent = "";
+          });
+          const target = document.querySelector('[data-feedback-plan="' + plan + '"]');
+          if (target) {
+            target.hidden = false;
+            target.textContent = plan + " selected (" + cycle + "). Workspace setup is ready in your browser.";
+          }
+        });
+      });
+
+      // Initial render
+      renderConsole();
+    })();
+  </script>
+</body>
+</html>

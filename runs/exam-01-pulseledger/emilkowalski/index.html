@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulseledger | Release Verification & Incident Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Surface & Ink Palette */
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f6;
+      --surface-hover: #f7f7f9;
+      --ink: #111113;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+
+      /* Semi-transparent Hairlines & Layered Shadows */
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.02);
+      --shadow-elevated: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.05);
+      --shadow-popover: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-pill: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+      /* Accent & Semantic Colors */
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --accent-ink: #ffffff;
+      --brand: #2563eb;
+      --brand-soft: rgba(37, 99, 235, 0.08);
+
+      --ok: #15803d;
+      --ok-bg: rgba(21, 128, 61, 0.09);
+      --ok-dot: #16a34a;
+
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.1);
+      --warn-dot: #d97706;
+
+      --danger: #b91c1c;
+      --danger-bg: rgba(185, 28, 28, 0.09);
+      --danger-border: rgba(185, 28, 28, 0.22);
+      --danger-dot: #dc2626;
+
+      /* Custom Easing Curves */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+      /* Layout & Radii */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: clip;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Container */
+    .wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 250, 250, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 56px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        color: var(--ink);
+        background-color: rgba(0, 0, 0, 0.04);
+      }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      box-shadow: var(--shadow-pill);
+      white-space: nowrap;
+      transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .live-pill[data-state="outage"] {
+      color: var(--danger);
+      background: rgba(254, 242, 242, 0.9);
+      box-shadow: 0 0 0 1px var(--danger-border), 0 1px 2px rgba(185, 28, 28, 0.08);
+    }
+
+    .live-pill[data-state="empty"] {
+      color: var(--ink-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--ok-dot);
+    }
+
+    .live-pill[data-state="outage"] .status-dot {
+      background: var(--danger-dot);
+    }
+
+    .live-pill[data-state="empty"] .status-dot {
+      background: #a1a1aa;
+    }
+
+    /* Pressable Buttons (Emil Kowalski :active scale(0.97)) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-pill);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--surface-hover);
+        box-shadow: 0 0 0 1px var(--border-strong), 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(185, 28, 28, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-danger:hover:not(:disabled) {
+        background: #991b1b;
+      }
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 10px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ghost:hover:not(:disabled) {
+        background: rgba(0, 0, 0, 0.05);
+        color: var(--ink);
+      }
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12.5px;
+    }
+
+    /* Hero & Product Framing */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 65ch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-badge {
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-pill);
+      font-size: 11px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Operational Health Summary Strip */
+    .health-section {
+      padding-bottom: 24px;
+    }
+
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 108px;
+      position: relative;
+      transition: box-shadow 180ms var(--ease-out);
+    }
+
+    .kpi-card[data-alert="true"] {
+      box-shadow: 0 0 0 1px var(--danger-border), 0 2px 10px rgba(185, 28, 28, 0.06);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .kpi-delta {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .kpi-delta.good {
+      color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .kpi-delta.warn {
+      color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    .kpi-delta.bad {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .kpi-delta.neutral {
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--ink);
+      transition: filter 160ms ease, opacity 160ms ease;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .sparkline-wrap {
+      height: 30px;
+      width: 100%;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .budget-bar-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .budget-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ok-dot);
+      transform-origin: left center;
+      transition: transform 240ms var(--ease-out), background-color 200ms ease;
+    }
+
+    .budget-bar-fill[data-level="bad"] {
+      background: var(--danger-dot);
+    }
+
+    .budget-bar-fill[data-level="empty"] {
+      background: #d4d4d8;
+    }
+
+    .deploy-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+      margin-top: 8px;
+    }
+
+    .deploy-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: rgba(24, 24, 27, 0.14);
+      transform-origin: bottom center;
+      transition: transform 220ms var(--ease-out), background-color 180ms ease;
+    }
+
+    .deploy-bar.active {
+      background: var(--ink);
+    }
+
+    /* Info Tooltip Button (Skip delay on subsequent hovers) */
+    .info-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .info-trigger:hover {
+        color: var(--ink);
+        background: rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    .tooltip-popup {
+      position: fixed;
+      z-index: 70;
+      max-width: 240px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fafafa;
+      font-size: 12px;
+      line-height: 1.4;
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: scale(0.95);
+      transform-origin: var(--transform-origin, bottom center);
+      transition: opacity 125ms var(--ease-out), transform 125ms var(--ease-out);
+    }
+
+    .tooltip-popup[data-open="true"] {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .tooltip-popup[data-instant="true"] {
+      transition-duration: 0ms;
+    }
+
+    /* Interactive Console Section */
+    .console-section {
+      padding-bottom: 56px;
+    }
+
+    .console-shell {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .console-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .console-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .console-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .console-count-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      white-space: nowrap;
+    }
+
+    /* Segmented Control (Surface State Switcher & Billing Toggle) */
+    .segmented {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    }
+
+    .segmented-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 6px;
+      background: var(--surface);
+      box-shadow: var(--shadow-pill);
+      pointer-events: none;
+      transition: transform 200ms var(--ease-in-out);
+      will-change: transform;
+    }
+
+    .segmented-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease, transform 160ms var(--ease-out);
+    }
+
+    .segmented-btn:active {
+      transform: scale(0.97);
+    }
+
+    .segmented-btn[aria-pressed="true"] {
+      color: var(--ink);
+    }
+
+    /* Outage Alert Banner */
+    .outage-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      background: rgba(254, 242, 242, 0.9);
+      border-bottom: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13px;
+    }
+
+    .outage-banner[data-visible="true"] {
+      display: flex;
+    }
+
+    .outage-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .outage-badge {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--danger);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* Filter Toolbar */
+    .console-toolbar {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(250, 250, 250, 0.6);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px var(--border-hairline);
+      transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .filter-pill:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-pill:hover {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--border-strong);
+      }
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .pill-count {
+      display: inline-block;
+      min-width: 16px;
+      text-align: center;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--ink-secondary);
+    }
+
+    .filter-pill[aria-pressed="true"] .pill-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 54px 0 32px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      box-shadow: inset 0 0 0 1px var(--border-hairline), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 150ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1.5px var(--brand), 0 0 0 3px var(--brand-soft);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border-radius: 4px;
+      padding: 1px 6px;
+      box-shadow: inset 0 0 0 1px var(--border-hairline);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: 4px;
+      width: 22px;
+      height: 22px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease;
+    }
+
+    .search-clear[data-visible="true"] {
+      display: inline-flex;
+    }
+
+    .search-clear:active {
+      transform: scale(0.95);
+    }
+
+    /* Timeline List Container (Fixed min-height prevents layout shift) */
+    .timeline-body {
+      min-height: 372px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-head {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1.8fr) 118px 112px 136px 86px;
+      gap: 12px;
+      padding: 9px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface);
+    }
+
+    .timeline-head .col-right {
+      text-align: right;
+    }
+
+    .event-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .event-row-item {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .event-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .event-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1.8fr) 118px 112px 136px 86px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 18px;
+      position: relative;
+      transition: background-color 140ms ease, transform 160ms var(--ease-out);
+    }
+
+    .event-row:active {
+      transform: scale(0.996);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .event-row:hover {
+        background-color: var(--surface-hover);
+      }
+    }
+
+    .event-row[data-selected="true"] {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .event-row[data-urgent="true"] {
+      background-color: rgba(254, 242, 242, 0.55);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .event-row[data-urgent="true"]:hover {
+        background-color: rgba(254, 242, 242, 0.9);
+      }
+    }
+
+    .event-id {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .event-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .event-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .event-cat-inline {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      width: fit-content;
+    }
+
+    .status-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-badge[data-status="Healthy"],
+    .status-badge[data-status="Resolved"],
+    .status-badge[data-status="Rolled Back"] {
+      color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .status-badge[data-status="Healthy"] .dot,
+    .status-badge[data-status="Resolved"] .dot,
+    .status-badge[data-status="Rolled Back"] .dot {
+      background: var(--ok-dot);
+    }
+
+    .status-badge[data-status="Warning"] {
+      color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    .status-badge[data-status="Warning"] .dot {
+      background: var(--warn-dot);
+    }
+
+    .status-badge[data-status="Investigating"] {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .status-badge[data-status="Investigating"] .dot {
+      background: var(--danger-dot);
+    }
+
+    .event-region {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .event-p99 {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .p99-ms {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .p99-delta {
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .p99-delta.down {
+      color: var(--ok);
+    }
+
+    .p99-delta.up {
+      color: var(--danger);
+    }
+
+    .p99-delta.warn {
+      color: var(--warn);
+    }
+
+    .p99-delta.flat {
+      color: var(--ink-muted);
+    }
+
+    .event-time {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Empty States (Zero-result search & Empty Workspace onboarding) */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      box-shadow: var(--shadow-pill);
+      display: grid;
+      place-items: center;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .empty-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .empty-desc {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    .empty-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: 16px 0 72px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .billing-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .save-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .plan-card.featured {
+      box-shadow: 0 0 0 1.5px var(--ink), 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .plan-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .plan-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      min-height: 38px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .plan-price {
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      display: inline-block;
+      min-width: 78px;
+      transition: filter 160ms ease, opacity 160ms ease;
+    }
+
+    .plan-price.swapping,
+    .kpi-value.swapping,
+    .btn-label.swapping {
+      filter: blur(2px);
+      opacity: 0.6;
+    }
+
+    .plan-unit {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .plan-billing-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      height: 18px;
+      margin-bottom: 18px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .check-icon {
+      color: var(--ink);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .plan-cta {
+      width: 100%;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 24px 0 36px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Event Detail Inspector Drawer / Sheet */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(17, 17, 19, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    .drawer-backdrop[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-backdrop[data-instant="true"] {
+      transition-duration: 0ms;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 60;
+      width: min(490px, calc(100vw - 20px));
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(100% + 20px));
+      visibility: hidden;
+      transition: transform 180ms var(--ease-out), visibility 0ms linear 180ms;
+      will-change: transform;
+    }
+
+    .drawer-panel[data-open="true"] {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform 240ms var(--ease-drawer), visibility 0ms linear 0ms;
+    }
+
+    .drawer-panel[data-instant="true"] {
+      transition-duration: 0ms;
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+    }
+
+    .drawer-close:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .drawer-close:hover {
+        background: var(--surface-subtle);
+        color: var(--ink);
+      }
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-cell {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      box-shadow: inset 0 0 0 1px var(--border-hairline);
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .inspector-block-title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .diff-box {
+      border-radius: 9px;
+      background: #141417;
+      color: #e4e4e7;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .diff-file {
+      color: #a1a1aa;
+      font-size: 11.5px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .diff-line {
+      display: block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: pre;
+    }
+
+    .diff-line.del {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .diff-line.add {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .trace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--bg);
+      box-shadow: inset 0 0 0 1px var(--border-hairline);
+    }
+
+    .trace-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .trace-span-name {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trace-bar-track {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .trace-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ink);
+      transform-origin: left center;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .trace-bar-fill.hot {
+      background: var(--danger-dot);
+    }
+
+    .trace-bar-fill.warn {
+      background: var(--warn-dot);
+    }
+
+    .trace-ms {
+      text-align: right;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rollback-confirm-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--border-hairline);
+    }
+
+    .drawer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-actions .btn {
+      flex: 1;
+    }
+
+    .rollback-verified-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* Sonner-style Toast Stack */
+    .toast-region {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(340px, calc(100vw - 36px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(100%) scale(0.97);
+      transition: transform 400ms ease, opacity 320ms ease;
+    }
+
+    .toast[data-mounted="true"] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast[data-leaving="true"] {
+      opacity: 0;
+      transform: translateY(40%) scale(0.97);
+      transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+      background: var(--ok-dot);
+    }
+
+    .toast-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .toast-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Tablet (<= 900px, covers 768px cleanly) */
+    @media (max-width: 900px) {
+      .health-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline-head,
+      .event-row {
+        grid-template-columns: 84px minmax(0, 1.6fr) 110px 96px 124px 68px;
+        gap: 8px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .plan-card {
+        padding: 18px;
+      }
+
+      .plan-price {
+        font-size: 28px;
+      }
+    }
+
+    /* Mobile (<= 640px, covers 390px cleanly) */
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 16px;
+      }
+
+      .nav-links,
+      .live-pill {
+        display: none;
+      }
+
+      .hero {
+        padding: 28px 0 20px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        flex: 1;
+      }
+
+      .health-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .kpi-card {
+        padding: 13px;
+        min-height: 100px;
+      }
+
+      .kpi-value {
+        font-size: 20px;
+      }
+
+      .console-header {
+        padding: 12px 14px;
+      }
+
+      .segmented {
+        width: 100%;
+      }
+
+      .segmented-btn {
+        padding: 6px 6px;
+        font-size: 11.5px;
+      }
+
+      .console-toolbar {
+        padding: 10px 14px;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .outage-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 11px 14px;
+      }
+
+      .timeline-head {
+        display: none;
+      }
+
+      .event-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "main status"
+          "meta p99";
+        gap: 6px 10px;
+        padding: 13px 14px;
+      }
+
+      .event-id,
+      .event-region,
+      .event-time {
+        display: none;
+      }
+
+      .event-main {
+        grid-area: main;
+      }
+
+      .event-status-cell {
+        grid-area: status;
+        justify-self: end;
+      }
+
+      .event-p99 {
+        grid-area: p99;
+      }
+
+      .event-mobile-meta {
+        display: flex !important;
+        grid-area: meta;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      /* Mobile Bottom Sheet (Vaul-style) */
+      .drawer-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 88vh;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+      }
+
+      .drawer-panel[data-open="true"] {
+        transform: translateY(0);
+      }
+
+      .drawer-footer {
+        border-radius: 0;
+      }
+    }
+
+    .event-mobile-meta {
+      display: none;
+    }
+
+    /* Reduced Motion: preserve opacity/color feedback, remove spatial movement */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn:active:not(:disabled),
+      .segmented-btn:active,
+      .filter-pill:active,
+      .event-row:active,
+      .drawer-close:active {
+        transform: none;
+      }
+
+      .drawer-panel {
+        transform: none !important;
+        opacity: 0;
+        transition: opacity 150ms ease, visibility 0ms linear 150ms;
+      }
+
+      .drawer-panel[data-open="true"] {
+        opacity: 1;
+        transition: opacity 150ms ease, visibility 0ms linear 0ms;
+      }
+
+      .tooltip-popup {
+        transform: none;
+        transition: opacity 125ms ease;
+      }
+
+      .toast {
+        transform: none;
+        transition: opacity 180ms ease;
+      }
+
+      .segmented-indicator {
+        transition-duration: 0ms;
+      }
+
+      .plan-price.swapping,
+      .kpi-value.swapping,
+      .btn-label.swapping {
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M1.5 9h3l2-5 3 8 2-3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>Pulseledger</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#console">Timeline</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div id="globalStatusPill" class="live-pill" data-state="live" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="globalStatusText">18 services active</span>
+        </div>
+        <a href="#pricing" class="btn btn-primary btn-sm">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Product Framing -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">Release &amp; Incident Studio</span>
+            <span>Built for small engineering teams</span>
+          </div>
+          <h1>Verify every release. Roll back in seconds.</h1>
+          <p class="hero-desc">
+            Pulseledger unifies deploys, canary shifts, latency spikes, and rollbacks on one operational timeline. Inspect the causal diff and execute a verified rollback before error budgets burn.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Start free on Hobby</a>
+          <a href="#console" class="btn btn-secondary">Inspect live console</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Operational Health Summary -->
+    <section class="health-section" aria-label="Operational health summary">
+      <div class="wrap">
+        <div class="health-grid">
+          <div class="kpi-card" id="kpiServicesCard">
+            <div class="kpi-top">
+              <span class="kpi-label">Active Services</span>
+              <span id="kpiServicesDelta" class="kpi-delta good tabular">100% reporting</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiServicesVal" class="kpi-value tabular">18</span>
+            </div>
+            <div id="kpiServicesSub" class="kpi-sub">5 regions connected</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">24h Deploys</span>
+              <span id="kpiDeploysDelta" class="kpi-delta neutral tabular">+6 vs avg</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiDeploysVal" class="kpi-value tabular">42</span>
+            </div>
+            <div class="deploy-bars" id="deployBars" aria-hidden="true">
+              <span class="deploy-bar" style="height: 45%"></span>
+              <span class="deploy-bar" style="height: 62%"></span>
+              <span class="deploy-bar" style="height: 38%"></span>
+              <span class="deploy-bar" style="height: 75%"></span>
+              <span class="deploy-bar" style="height: 54%"></span>
+              <span class="deploy-bar" style="height: 88%"></span>
+              <span class="deploy-bar active" style="height: 100%"></span>
+              <span class="deploy-bar active" style="height: 70%"></span>
+            </div>
+          </div>
+
+          <div class="kpi-card" id="kpiLatencyCard">
+            <div class="kpi-top">
+              <span class="kpi-label">
+                Current p99 Latency
+                <button type="button" class="info-trigger" data-tooltip="99th percentile response time across edge and API gateways over the last 15 minutes." aria-label="About p99 latency">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3" />
+                    <path d="M8 7.2V11M8 5.2h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </span>
+              <span id="kpiLatencyDelta" class="kpi-delta good tabular">-11%</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiLatencyVal" class="kpi-value tabular">84 ms</span>
+            </div>
+            <svg id="p99Sparkline" class="sparkline-wrap" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkFillNormal" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#18181b" stop-opacity="0.14" />
+                  <stop offset="35%" stop-color="#18181b" stop-opacity="0.06" />
+                  <stop offset="70%" stop-color="#18181b" stop-opacity="0.015" />
+                  <stop offset="100%" stop-color="#18181b" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="sparkFillOutage" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dc2626" stop-opacity="0.22" />
+                  <stop offset="40%" stop-color="#dc2626" stop-opacity="0.09" />
+                  <stop offset="75%" stop-color="#dc2626" stop-opacity="0.02" />
+                  <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path id="sparkArea" d="M0 24 L28 22 L56 25 L84 19 L112 20 L140 16 L168 21 L196 18 L220 22 L220 34 L0 34 Z" fill="url(#sparkFillNormal)" />
+              <path id="sparkLine" d="M0 24 L28 22 L56 25 L84 19 L112 20 L140 16 L168 21 L196 18 L220 22" fill="none" stroke="#18181b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="kpi-card" id="kpiBudgetCard">
+            <div class="kpi-top">
+              <span class="kpi-label">
+                Error Budget
+                <button type="button" class="info-trigger" data-tooltip="Remaining 30-day SLO error budget across all production services (99.95% target)." aria-label="About error budget">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3" />
+                    <path d="M8 7.2V11M8 5.2h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </span>
+              <span id="kpiBudgetDelta" class="kpi-delta good tabular">Healthy</span>
+            </div>
+            <div class="kpi-value-row">
+              <span id="kpiBudgetVal" class="kpi-value tabular">99.4%</span>
+            </div>
+            <div class="budget-bar-track" aria-hidden="true">
+              <div id="budgetBarFill" class="budget-bar-fill" style="transform: scaleX(0.994)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Release & Incident Console -->
+    <section id="console" class="console-section" aria-label="Release and incident console">
+      <div class="wrap">
+        <div class="console-shell">
+          <div class="console-header">
+            <div class="console-title-group">
+              <h2 class="console-title">Operational Timeline</h2>
+              <span id="visibleCountLabel" class="console-count-label tabular">6 events</span>
+            </div>
+
+            <div class="segmented" id="surfaceSwitcher" role="group" aria-label="Console surface state">
+              <span class="segmented-indicator" id="surfaceIndicator" aria-hidden="true"></span>
+              <button type="button" class="segmented-btn" data-surface="live" aria-pressed="true">Live Stream</button>
+              <button type="button" class="segmented-btn" data-surface="outage" aria-pressed="false">Degraded Outage</button>
+              <button type="button" class="segmented-btn" data-surface="empty" aria-pressed="false">Empty Workspace</button>
+            </div>
+          </div>
+
+          <div id="outageBanner" class="outage-banner" data-visible="false" role="alert">
+            <div class="outage-banner-left">
+              <span class="outage-badge">P1 Outage</span>
+              <span><strong>us-east-1</strong> Stripe Webhook Queue Saturation (+240% p99). Verified rollback ready.</span>
+            </div>
+            <button type="button" id="inspectOutageBtn" class="btn btn-danger btn-sm">Inspect inc-0892</button>
+          </div>
+
+          <div class="console-toolbar">
+            <div class="filter-pills" id="categoryPills" role="group" aria-label="Filter by category">
+              <button type="button" class="filter-pill" data-category="All" aria-pressed="true">
+                All <span class="pill-count tabular" data-count-for="All">6</span>
+              </button>
+              <button type="button" class="filter-pill" data-category="Incidents" aria-pressed="false">
+                Incidents <span class="pill-count tabular" data-count-for="Incidents">2</span>
+              </button>
+              <button type="button" class="filter-pill" data-category="Deploys" aria-pressed="false">
+                Deploys <span class="pill-count tabular" data-count-for="Deploys">2</span>
+              </button>
+              <button type="button" class="filter-pill" data-category="Canary" aria-pressed="false">
+                Canary <span class="pill-count tabular" data-count-for="Canary">2</span>
+              </button>
+            </div>
+
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search ID, service, region..."
+                aria-label="Search timeline events"
+                autocomplete="off"
+              />
+              <span id="searchKbd" class="search-kbd mono" aria-hidden="true">/</span>
+              <button type="button" id="searchClear" class="search-clear" data-visible="false" aria-label="Clear search">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="timeline-body">
+            <div class="timeline-head" id="timelineHead" aria-hidden="true">
+              <span>Event ID</span>
+              <span>Release / Incident</span>
+              <span>Status</span>
+              <span>Region</span>
+              <span class="col-right">p99 Latency</span>
+              <span class="col-right">Age</span>
+            </div>
+
+            <ul id="eventList" class="event-list" aria-label="Production events"></ul>
+
+            <div id="emptyStateContainer" class="empty-state" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Plan Switcher -->
+    <section id="pricing" class="pricing-section" aria-label="Pricing plans">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Straightforward pricing for teams that ship daily</h2>
+            <p>Start free on Hobby with full timeline verification. Upgrade when your team needs PagerDuty routing and 1-click rollbacks.</p>
+          </div>
+
+          <div class="billing-control">
+            <div class="segmented" id="billingSwitcher" role="group" aria-label="Billing interval">
+              <span class="segmented-indicator" id="billingIndicator" aria-hidden="true"></span>
+              <button type="button" class="segmented-btn" data-billing="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" class="segmented-btn" data-billing="annual" aria-pressed="false">
+                Annual <span class="save-tag">Save 20%</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Hobby -->
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name">Hobby</h3>
+              </div>
+              <p class="plan-desc">For side projects and early prototypes verifying production deploys.</p>
+              <div class="plan-price-row">
+                <span class="plan-price tabular" data-plan-price="hobby">$0</span>
+                <span class="plan-unit">/ mo</span>
+              </div>
+              <div class="plan-billing-note" data-plan-note="hobby">Free forever, no card required</div>
+              <ul class="plan-features">
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Up to 500k events / mo</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>2 connected services</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>7-day timeline retention</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary plan-cta" data-select-plan="Hobby">Start on Hobby</button>
+          </article>
+
+          <!-- Team -->
+          <article class="plan-card featured">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name">Team</h3>
+                <span class="plan-badge">Most popular</span>
+              </div>
+              <p class="plan-desc">For product engineering teams shipping multiple times a day.</p>
+              <div class="plan-price-row">
+                <span class="plan-price tabular" data-plan-price="team">$48</span>
+                <span class="plan-unit">/ mo</span>
+              </div>
+              <div class="plan-billing-note" data-plan-note="team">Billed monthly</div>
+              <ul class="plan-features">
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Up to 10M events / mo</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Unlimited services</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Slack &amp; PagerDuty routing</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>1-click verified rollback</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary plan-cta" data-select-plan="Team">Start 14-day Team trial</button>
+          </article>
+
+          <!-- Scale -->
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name">Scale</h3>
+              </div>
+              <p class="plan-desc">For high-throughput organizations with strict compliance controls.</p>
+              <div class="plan-price-row">
+                <span class="plan-price tabular" data-plan-price="scale">$160</span>
+                <span class="plan-unit">/ mo</span>
+              </div>
+              <div class="plan-billing-note" data-plan-note="scale">Billed monthly</div>
+              <ul class="plan-features">
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>100M events / mo included</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>SAML SSO &amp; SCIM provisioning</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Audit exports &amp; webhook signing</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Dedicated 365-day retention</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary plan-cta" data-select-plan="Scale">Contact sales for Scale</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Pulseledger Inc. Operational release verification for small teams.</span>
+      <span class="mono">Shortcuts: / search, Esc close inspector</span>
+    </div>
+  </footer>
+
+  <!-- Event Detail Inspector Drawer / Sheet -->
+  <div id="drawerBackdrop" class="drawer-backdrop" data-open="false" aria-hidden="true"></div>
+  <aside
+    id="eventDrawer"
+    class="drawer-panel"
+    data-open="false"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-id-row">
+          <span id="drawerId" class="mono event-id"></span>
+          <span id="drawerStatusBadge" class="status-badge"><span class="dot"></span><span id="drawerStatusText"></span></span>
+        </div>
+        <h3 id="drawerTitle" class="drawer-title"></h3>
+      </div>
+      <button type="button" id="drawerCloseBtn" class="drawer-close" aria-label="Close inspector">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8m0-8l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-content" id="drawerContent"></div>
+
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Origin-Aware Tooltip Popup -->
+  <div id="tooltipPopup" class="tooltip-popup" role="tooltip" data-open="false" data-instant="false"></div>
+
+  <!-- Sonner-style Toast Region -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const pluralRules = new Intl.PluralRules("en-US");
+      function pluralize(count, singular, plural) {
+        return `${count} ${pluralRules.select(count) === "one" ? singular : plural}`;
+      }
+
+      /* Preloaded 6 realistic production events */
+      const INITIAL_EVENTS = [
+        {
+          id: "rel-2409",
+          name: "Checkout API v2.18.4",
+          category: "Deploys",
+          status: "Healthy",
+          region: "eu-west-1",
+          p99Ms: 84,
+          p99Delta: "-11%",
+          deltaTone: "down",
+          age: "14m ago",
+          service: "checkout-api",
+          sha: "8f3a19c",
+          prevSha: "7d1b04e",
+          author: "m.okonkwo",
+          diffFile: "services/checkout/pool.ts",
+          diffLines: [
+            { type: "ctx", text: "  const pool = createPgPool({" },
+            { type: "del", text: "-   idleTimeoutMillis: 15000," },
+            { type: "add", text: "+   idleTimeoutMillis: 45000," },
+            { type: "add", text: "+   keepAlive: true" },
+            { type: "ctx", text: "  });" }
+          ],
+          traces: [
+            { span: "Edge TLS + WAF", ms: 14, pct: 17, tone: "ok" },
+            { span: "Gateway Router", ms: 11, pct: 13, tone: "ok" },
+            { span: "Checkout Handler", ms: 37, pct: 44, tone: "ok" },
+            { span: "Postgres Primary", ms: 22, pct: 26, tone: "ok" }
+          ]
+        },
+        {
+          id: "inc-0892",
+          name: "Stripe Webhook Queue Saturation",
+          category: "Incidents",
+          status: "Investigating",
+          region: "us-east-1",
+          p99Ms: 612,
+          p99Delta: "+240%",
+          deltaTone: "up",
+          age: "23m ago",
+          service: "billing-webhooks",
+          sha: "c42e81b",
+          prevSha: "a91f02d",
+          author: "d.lindholm",
+          diffFile: "services/billing/webhook-worker.ts",
+          diffLines: [
+            { type: "ctx", text: "  export const WORKER_CONFIG = {" },
+            { type: "del", text: "-   concurrency: 24, batchAck: true" },
+            { type: "add", text: "+   concurrency: 4, batchAck: false" },
+            { type: "ctx", text: "  };" }
+          ],
+          traces: [
+            { span: "Edge TLS + WAF", ms: 18, pct: 6, tone: "ok" },
+            { span: "Webhook Ingress", ms: 46, pct: 14, tone: "warn" },
+            { span: "Queue Lock Wait", ms: 438, pct: 88, tone: "hot" },
+            { span: "Ledger Write", ms: 110, pct: 32, tone: "warn" }
+          ]
+        },
+        {
+          id: "can-1104",
+          name: "Search Ranker Canary (15% traffic)",
+          category: "Canary",
+          status: "Warning",
+          region: "global",
+          p99Ms: 198,
+          p99Delta: "+34%",
+          deltaTone: "warn",
+          age: "41m ago",
+          service: "search-ranker",
+          sha: "5b9d72a",
+          prevSha: "3e8c40f",
+          author: "r.patel",
+          diffFile: "services/search/rerank.go",
+          diffLines: [
+            { type: "ctx", text: "  func rerankTopK(hits []Hit) []Hit {" },
+            { type: "del", text: "-   return bm25Score(hits, 40)" },
+            { type: "add", text: "+   return hybridRerank(hits, 120)" },
+            { type: "ctx", text: "  }" }
+          ],
+          traces: [
+            { span: "Anycast Edge", ms: 16, pct: 10, tone: "ok" },
+            { span: "Query Parser", ms: 21, pct: 14, tone: "ok" },
+            { span: "Hybrid Reranker", ms: 132, pct: 74, tone: "warn" },
+            { span: "Facet Hydrator", ms: 29, pct: 18, tone: "ok" }
+          ]
+        },
+        {
+          id: "rel-2408",
+          name: "Auth Token Signer Key Rotation",
+          category: "Deploys",
+          status: "Healthy",
+          region: "ap-south-1",
+          p99Ms: 62,
+          p99Delta: "-4%",
+          deltaTone: "down",
+          age: "1h ago",
+          service: "auth-signer",
+          sha: "1a7f90d",
+          prevSha: "0f4c12b",
+          author: "s.nakamura",
+          diffFile: "services/auth/jwks.ts",
+          diffLines: [
+            { type: "ctx", text: "  const activeKeys = loadKeyring({" },
+            { type: "del", text: "-   kid: 'ed25519-2026-09'" },
+            { type: "add", text: "+   kid: 'ed25519-2026-12', graceHours: 24" },
+            { type: "ctx", text: "  });" }
+          ],
+          traces: [
+            { span: "Edge TLS + WAF", ms: 12, pct: 20, tone: "ok" },
+            { span: "JWKS Cache Hit", ms: 8, pct: 13, tone: "ok" },
+            { span: "Ed25519 Sign", ms: 26, pct: 42, tone: "ok" },
+            { span: "Session Audit", ms: 16, pct: 25, tone: "ok" }
+          ]
+        },
+        {
+          id: "inc-0891",
+          name: "Edge Cache Purge Storm (Resolved)",
+          category: "Incidents",
+          status: "Resolved",
+          region: "eu-central-1",
+          p99Ms: 115,
+          p99Delta: "0%",
+          deltaTone: "flat",
+          age: "3h ago",
+          service: "cdn-purger",
+          sha: "9c0d44e",
+          prevSha: "8b2e11a",
+          author: "k.kowalski",
+          diffFile: "infra/edge/purge-throttle.ts",
+          diffLines: [
+            { type: "ctx", text: "  const limiter = new TokenBucket({" },
+            { type: "del", text: "-   burst: 5000, refillPerSec: 1200" },
+            { type: "add", text: "+   burst: 400, refillPerSec: 120" },
+            { type: "ctx", text: "  });" }
+          ],
+          traces: [
+            { span: "Edge Ingress", ms: 15, pct: 14, tone: "ok" },
+            { span: "Tag Resolver", ms: 34, pct: 30, tone: "ok" },
+            { span: "Origin Shield", ms: 48, pct: 42, tone: "ok" },
+            { span: "Cache Invalidate", ms: 18, pct: 16, tone: "ok" }
+          ]
+        },
+        {
+          id: "can-1103",
+          name: "Billing Ledger Read-Replica Shift",
+          category: "Canary",
+          status: "Healthy",
+          region: "us-west-2",
+          p99Ms: 71,
+          p99Delta: "-18%",
+          deltaTone: "down",
+          age: "5h ago",
+          service: "ledger-reader",
+          sha: "4e1c88b",
+          prevSha: "2d7a05c",
+          author: "a.mensah",
+          diffFile: "services/ledger/replica-router.ts",
+          diffLines: [
+            { type: "ctx", text: "  export function pickReplica(region: string) {" },
+            { type: "del", text: "-   return replicas.primaryFallback;" },
+            { type: "add", text: "+   return replicas.localReadOnly(region);" },
+            { type: "ctx", text: "  }" }
+          ],
+          traces: [
+            { span: "Edge TLS + WAF", ms: 11, pct: 16, tone: "ok" },
+            { span: "Replica Router", ms: 9, pct: 13, tone: "ok" },
+            { span: "Read-Only Pool", ms: 36, pct: 50, tone: "ok" },
+            { span: "Serializer", ms: 15, pct: 21, tone: "ok" }
+          ]
+        }
+      ];
+
+      /* Application State */
+      const state = {
+        events: INITIAL_EVENTS.map((e) => ({ ...e, rolledBack: false })),
+        surface: "live", // 'live' | 'outage' | 'empty'
+        category: "All",
+        query: "",
+        billing: "monthly", // 'monthly' | 'annual'
+        selectedEventId: null,
+        rollbackStage: "idle", // 'idle' | 'confirm' | 'running' | 'done'
+        lastTriggerEl: null
+      };
+
+      /* DOM References */
+      const el = {
+        globalStatusPill: document.getElementById("globalStatusPill"),
+        globalStatusText: document.getElementById("globalStatusText"),
+        kpiServicesCard: document.getElementById("kpiServicesCard"),
+        kpiServicesVal: document.getElementById("kpiServicesVal"),
+        kpiServicesDelta: document.getElementById("kpiServicesDelta"),
+        kpiServicesSub: document.getElementById("kpiServicesSub"),
+        kpiDeploysVal: document.getElementById("kpiDeploysVal"),
+        kpiDeploysDelta: document.getElementById("kpiDeploysDelta"),
+        kpiLatencyCard: document.getElementById("kpiLatencyCard"),
+        kpiLatencyVal: document.getElementById("kpiLatencyVal"),
+        kpiLatencyDelta: document.getElementById("kpiLatencyDelta"),
+        sparkArea: document.getElementById("sparkArea"),
+        sparkLine: document.getElementById("sparkLine"),
+        kpiBudgetCard: document.getElementById("kpiBudgetCard"),
+        kpiBudgetVal: document.getElementById("kpiBudgetVal"),
+        kpiBudgetDelta: document.getElementById("kpiBudgetDelta"),
+        budgetBarFill: document.getElementById("budgetBarFill"),
+        visibleCountLabel: document.getElementById("visibleCountLabel"),
+        surfaceSwitcher: document.getElementById("surfaceSwitcher"),
+        surfaceIndicator: document.getElementById("surfaceIndicator"),
+        outageBanner: document.getElementById("outageBanner"),
+        inspectOutageBtn: document.getElementById("inspectOutageBtn"),
+        categoryPills: document.getElementById("categoryPills"),
+        searchInput: document.getElementById("searchInput"),
+        searchKbd: document.getElementById("searchKbd"),
+        searchClear: document.getElementById("searchClear"),
+        timelineHead: document.getElementById("timelineHead"),
+        eventList: document.getElementById("eventList"),
+        emptyStateContainer: document.getElementById("emptyStateContainer"),
+        billingSwitcher: document.getElementById("billingSwitcher"),
+        billingIndicator: document.getElementById("billingIndicator"),
+        drawerBackdrop: document.getElementById("drawerBackdrop"),
+        eventDrawer: document.getElementById("eventDrawer"),
+        drawerId: document.getElementById("drawerId"),
+        drawerStatusBadge: document.getElementById("drawerStatusBadge"),
+        drawerStatusText: document.getElementById("drawerStatusText"),
+        drawerTitle: document.getElementById("drawerTitle"),
+        drawerCloseBtn: document.getElementById("drawerCloseBtn"),
+        drawerContent: document.getElementById("drawerContent"),
+        drawerFooter: document.getElementById("drawerFooter"),
+        tooltipPopup: document.getElementById("tooltipPopup"),
+        toastRegion: document.getElementById("toastRegion")
+      };
+
+      /* Helper: Position sliding indicator inside segmented control */
+      function positionSegmentedIndicator(container, indicator) {
+        const activeBtn = container.querySelector('[aria-pressed="true"]');
+        if (!activeBtn) return;
+        const containerRect = container.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        const offsetX = btnRect.left - containerRect.left - 3;
+        indicator.style.width = `${btnRect.width}px`;
+        indicator.style.transform = `translateX(${offsetX}px)`;
+      }
+
+      /* Helper: Smooth subtle blur crossfade for metric / price swaps */
+      function swapTextWithBlur(node, nextText) {
+        if (node.textContent === nextText) return;
+        node.classList.add("swapping");
+        setTimeout(() => {
+          node.textContent = nextText;
+          node.classList.remove("swapping");
+        }, 90);
+      }
+
+      /* Toast System (Sonner-style interruptible CSS transitions) */
+      function showToast(title, desc) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = `
+          <span class="toast-dot" aria-hidden="true"></span>
+          <div class="toast-body">
+            <div class="toast-title"></div>
+            <div class="toast-desc"></div>
+          </div>
+        `;
+        toast.querySelector(".toast-title").textContent = title;
+        toast.querySelector(".toast-desc").textContent = desc;
+        el.toastRegion.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            toast.setAttribute("data-mounted", "true");
+          });
+        });
+
+        let remaining = 3800;
+        let start = Date.now();
+        let timer = null;
+
+        function dismiss() {
+          toast.setAttribute("data-leaving", "true");
+          setTimeout(() => toast.remove(), 240);
+        }
+
+        function startTimer() {
+          start = Date.now();
+          timer = setTimeout(dismiss, remaining);
+        }
+
+        function pauseTimer() {
+          clearTimeout(timer);
+          remaining -= Date.now() - start;
+        }
+
+        toast.addEventListener("mouseenter", pauseTimer);
+        toast.addEventListener("mouseleave", startTimer);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) pauseTimer();
+          else if (remaining > 0) startTimer();
+        });
+
+        startTimer();
+      }
+
+      /* Operational Health Summary Renderer */
+      function renderHealthSummary() {
+        const incEvent = state.events.find((e) => e.id === "inc-0892");
+        const isIncResolved = incEvent && incEvent.rolledBack;
+
+        if (state.surface === "empty") {
+          el.globalStatusPill.setAttribute("data-state", "empty");
+          el.globalStatusText.textContent = "Awaiting first deploy";
+          el.kpiServicesCard.setAttribute("data-alert", "false");
+          el.kpiLatencyCard.setAttribute("data-alert", "false");
+          el.kpiBudgetCard.setAttribute("data-alert", "false");
+
+          swapTextWithBlur(el.kpiServicesVal, "0");
+          el.kpiServicesDelta.className = "kpi-delta neutral tabular";
+          el.kpiServicesDelta.textContent = "Not connected";
+          el.kpiServicesSub.textContent = "Connect GitHub or CI webhook";
+
+          swapTextWithBlur(el.kpiDeploysVal, "0");
+          el.kpiDeploysDelta.className = "kpi-delta neutral tabular";
+          el.kpiDeploysDelta.textContent = "No history";
+
+          swapTextWithBlur(el.kpiLatencyVal, "0 ms");
+          el.kpiLatencyDelta.className = "kpi-delta neutral tabular";
+          el.kpiLatencyDelta.textContent = "0%";
+          el.sparkArea.setAttribute("d", "M0 28 L220 28 L220 34 L0 34 Z");
+          el.sparkArea.setAttribute("fill", "url(#sparkFillNormal)");
+          el.sparkLine.setAttribute("d", "M0 28 L220 28");
+          el.sparkLine.setAttribute("stroke", "#a1a1aa");
+
+          swapTextWithBlur(el.kpiBudgetVal, "100.0%");
+          el.kpiBudgetDelta.className = "kpi-delta neutral tabular";
+          el.kpiBudgetDelta.textContent = "Baseline";
+          el.budgetBarFill.setAttribute("data-level", "empty");
+          el.budgetBarFill.style.transform = "scaleX(1)";
+          return;
+        }
+
+        if (state.surface === "outage" && !isIncResolved) {
+          el.globalStatusPill.setAttribute("data-state", "outage");
+          el.globalStatusText.textContent = "Degraded: us-east-1";
+          el.kpiServicesCard.setAttribute("data-alert", "false");
+          el.kpiLatencyCard.setAttribute("data-alert", "true");
+          el.kpiBudgetCard.setAttribute("data-alert", "true");
+
+          swapTextWithBlur(el.kpiServicesVal, "18");
+          el.kpiServicesDelta.className = "kpi-delta bad tabular";
+          el.kpiServicesDelta.textContent = "1 degraded";
+          el.kpiServicesSub.textContent = "us-east-1 webhook queue saturated";
+
+          swapTextWithBlur(el.kpiDeploysVal, "42");
+          el.kpiDeploysDelta.className = "kpi-delta warn tabular";
+          el.kpiDeploysDelta.textContent = "1 suspect SHA";
+
+          swapTextWithBlur(el.kpiLatencyVal, "612 ms");
+          el.kpiLatencyDelta.className = "kpi-delta bad tabular";
+          el.kpiLatencyDelta.textContent = "+240%";
+          el.sparkArea.setAttribute("d", "M0 25 L28 24 L56 26 L84 22 L112 20 L140 13 L168 6 L196 4 L220 5 L220 34 L0 34 Z");
+          el.sparkArea.setAttribute("fill", "url(#sparkFillOutage)");
+          el.sparkLine.setAttribute("d", "M0 25 L28 24 L56 26 L84 22 L112 20 L140 13 L168 6 L196 4 L220 5");
+          el.sparkLine.setAttribute("stroke", "#dc2626");
+
+          swapTextWithBlur(el.kpiBudgetVal, "61.2%");
+          el.kpiBudgetDelta.className = "kpi-delta bad tabular";
+          el.kpiBudgetDelta.textContent = "Burning fast";
+          el.budgetBarFill.setAttribute("data-level", "bad");
+          el.budgetBarFill.style.transform = "scaleX(0.612)";
+          return;
+        }
+
+        /* Live Stream (or Outage recovered via rollback) */
+        el.globalStatusPill.setAttribute("data-state", "live");
+        el.globalStatusText.textContent = isIncResolved ? "18 services recovered" : "18 services active";
+        el.kpiServicesCard.setAttribute("data-alert", "false");
+        el.kpiLatencyCard.setAttribute("data-alert", "false");
+        el.kpiBudgetCard.setAttribute("data-alert", "false");
+
+        swapTextWithBlur(el.kpiServicesVal, "18");
+        el.kpiServicesDelta.className = "kpi-delta good tabular";
+        el.kpiServicesDelta.textContent = "100% reporting";
+        el.kpiServicesSub.textContent = "5 regions connected";
+
+        swapTextWithBlur(el.kpiDeploysVal, "42");
+        el.kpiDeploysDelta.className = "kpi-delta neutral tabular";
+        el.kpiDeploysDelta.textContent = "+6 vs avg";
+
+        swapTextWithBlur(el.kpiLatencyVal, isIncResolved ? "79 ms" : "84 ms");
+        el.kpiLatencyDelta.className = "kpi-delta good tabular";
+        el.kpiLatencyDelta.textContent = isIncResolved ? "-16%" : "-11%";
+        el.sparkArea.setAttribute("d", "M0 24 L28 22 L56 25 L84 19 L112 20 L140 16 L168 21 L196 18 L220 22 L220 34 L0 34 Z");
+        el.sparkArea.setAttribute("fill", "url(#sparkFillNormal)");
+        el.sparkLine.setAttribute("d", "M0 24 L28 22 L56 25 L84 19 L112 20 L140 16 L168 21 L196 18 L220 22");
+        el.sparkLine.setAttribute("stroke", "#18181b");
+
+        swapTextWithBlur(el.kpiBudgetVal, isIncResolved ? "99.7%" : "99.4%");
+        el.kpiBudgetDelta.className = "kpi-delta good tabular";
+        el.kpiBudgetDelta.textContent = "Healthy";
+        el.budgetBarFill.setAttribute("data-level", "good");
+        el.budgetBarFill.style.transform = isIncResolved ? "scaleX(0.997)" : "scaleX(0.994)";
+      }
+
+      /* Filter & Render Timeline */
+      function getFilteredEvents() {
+        if (state.surface === "empty") return [];
+        const q = state.query.trim().toLowerCase();
+        let list = state.events.filter((ev) => {
+          const catOk = state.category === "All" || ev.category === state.category;
+          if (!catOk) return false;
+          if (!q) return true;
+          return (
+            ev.id.toLowerCase().includes(q) ||
+            ev.name.toLowerCase().includes(q) ||
+            ev.region.toLowerCase().includes(q) ||
+            ev.status.toLowerCase().includes(q) ||
+            ev.category.toLowerCase().includes(q)
+          );
+        });
+
+        /* In Degraded Outage mode, surface urgent incidents first */
+        if (state.surface === "outage") {
+          const priority = { Investigating: 0, Warning: 1, Deploys: 2, Resolved: 3, Healthy: 4, "Rolled Back": 5 };
+          list = [...list].sort((a, b) => (priority[a.status] ?? 4) - (priority[b.status] ?? 4));
+        }
+
+        return list;
+      }
+
+      function updateCategoryCounts() {
+        const base = state.surface === "empty" ? [] : state.events;
+        const counts = {
+          All: base.length,
+          Incidents: base.filter((e) => e.category === "Incidents").length,
+          Deploys: base.filter((e) => e.category === "Deploys").length,
+          Canary: base.filter((e) => e.category === "Canary").length
+        };
+        Object.entries(counts).forEach(([cat, count]) => {
+          const badge = el.categoryPills.querySelector(`[data-count-for="${cat}"]`);
+          if (badge) badge.textContent = String(count);
+        });
+      }
+
+      function renderTimeline() {
+        updateCategoryCounts();
+        const incEvent = state.events.find((e) => e.id === "inc-0892");
+        const showOutageBanner = state.surface === "outage" && incEvent && !incEvent.rolledBack;
+        el.outageBanner.setAttribute("data-visible", showOutageBanner ? "true" : "false");
+
+        const filtered = getFilteredEvents();
+        el.visibleCountLabel.textContent = pluralize(filtered.length, "event", "events");
+
+        if (state.surface === "empty") {
+          el.timelineHead.style.display = "none";
+          el.eventList.innerHTML = "";
+          el.emptyStateContainer.hidden = false;
+          el.emptyStateContainer.innerHTML = `
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M3 10h3.5l2-5 3 10 2-5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="empty-title">No production events yet</h3>
+            <p class="empty-desc">Connect your GitHub repository or CI webhook to stream deploys, canary traffic shifts, and latency anomalies onto this timeline.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="loadSampleBtn">Load sample stream</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyWebhookBtn">Copy webhook endpoint</button>
+            </div>
+          `;
+          document.getElementById("loadSampleBtn").addEventListener("click", () => setSurface("live"));
+          document.getElementById("copyWebhookBtn").addEventListener("click", () => {
+            showToast("Webhook URL copied", "https://ingest.pulseledger.dev/v1/events");
+          });
+          return;
+        }
+
+        if (filtered.length === 0) {
+          el.timelineHead.style.display = "";
+          el.eventList.innerHTML = "";
+          el.emptyStateContainer.hidden = false;
+          el.emptyStateContainer.innerHTML = `
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5" />
+                <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="empty-title">No matching events</h3>
+            <p class="empty-desc">No events matched your current filter and search query.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset filters</button>
+            </div>
+          `;
+          document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+            state.category = "All";
+            state.query = "";
+            el.searchInput.value = "";
+            syncSearchControls();
+            syncCategoryPills();
+            renderTimeline();
+          });
+          return;
+        }
+
+        el.timelineHead.style.display = "";
+        el.emptyStateContainer.hidden = true;
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((ev) => {
+          const li = document.createElement("li");
+          li.className = "event-row-item";
+
+          const isUrgent = state.surface === "outage" && (ev.status === "Investigating" || ev.status === "Warning");
+          const isSelected = state.selectedEventId === ev.id;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "event-row";
+          btn.dataset.eventId = ev.id;
+          btn.dataset.urgent = isUrgent ? "true" : "false";
+          btn.dataset.selected = isSelected ? "true" : "false";
+          btn.setAttribute("aria-label", `${ev.name}, ${ev.status}, ${ev.p99Ms} ms in ${ev.region}`);
+
+          btn.innerHTML = `
+            <span class="event-id mono">${ev.id}</span>
+            <span class="event-main">
+              <span class="event-name"></span>
+              <span class="event-cat-inline">${ev.category}</span>
+            </span>
+            <span class="event-status-cell">
+              <span class="status-badge" data-status="${ev.status}">
+                <span class="dot" aria-hidden="true"></span>
+                <span>${ev.status}</span>
+              </span>
+            </span>
+            <span class="event-region mono">${ev.region}</span>
+            <span class="event-mobile-meta mono">
+              <span>${ev.id}</span>
+              <span>${ev.region}</span>
+              <span>${ev.age}</span>
+            </span>
+            <span class="event-p99 tabular">
+              <span class="p99-ms">${ev.p99Ms} ms</span>
+              <span class="p99-delta ${ev.deltaTone}">${ev.p99Delta}</span>
+            </span>
+            <span class="event-time tabular">${ev.age}</span>
+          `;
+          btn.querySelector(".event-name").textContent = ev.name;
+
+          btn.addEventListener("click", () => openInspector(ev.id, btn));
+          li.appendChild(btn);
+          frag.appendChild(li);
+        });
+
+        el.eventList.innerHTML = "";
+        el.eventList.appendChild(frag);
+      }
+
+      /* Event Detail Inspector Drawer */
+      function openInspector(eventId, triggerEl) {
+        const ev = state.events.find((e) => e.id === eventId);
+        if (!ev) return;
+
+        state.selectedEventId = eventId;
+        state.rollbackStage = ev.rolledBack ? "done" : "idle";
+        state.lastTriggerEl = triggerEl || document.activeElement;
+
+        el.eventDrawer.setAttribute("data-instant", "false");
+        el.drawerBackdrop.setAttribute("data-instant", "false");
+
+        renderInspectorContent(ev);
+        renderTimeline();
+
+        el.drawerBackdrop.setAttribute("data-open", "true");
+        el.drawerBackdrop.setAttribute("aria-hidden", "false");
+        el.eventDrawer.setAttribute("data-open", "true");
+        el.eventDrawer.setAttribute("aria-hidden", "false");
+
+        requestAnimationFrame(() => {
+          el.drawerCloseBtn.focus();
+        });
+      }
+
+      function closeInspector({ instant = false } = {}) {
+        if (el.eventDrawer.getAttribute("data-open") !== "true") return;
+
+        el.eventDrawer.setAttribute("data-instant", instant ? "true" : "false");
+        el.drawerBackdrop.setAttribute("data-instant", instant ? "true" : "false");
+
+        el.eventDrawer.setAttribute("data-open", "false");
+        el.eventDrawer.setAttribute("aria-hidden", "true");
+        el.drawerBackdrop.setAttribute("data-open", "false");
+        el.drawerBackdrop.setAttribute("aria-hidden", "true");
+
+        const restoreEl = state.lastTriggerEl;
+        state.selectedEventId = null;
+        state.rollbackStage = "idle";
+        renderTimeline();
+
+        if (restoreEl && typeof restoreEl.focus === "function" && document.body.contains(restoreEl)) {
+          restoreEl.focus();
+        }
+      }
+
+      function renderInspectorContent(ev) {
+        el.drawerId.textContent = ev.id;
+        el.drawerTitle.textContent = ev.name;
+        el.drawerStatusBadge.setAttribute("data-status", ev.status);
+        el.drawerStatusText.textContent = ev.status;
+
+        const diffHtml = ev.diffLines
+          .map((line) => `<span class="diff-line ${line.type}">${escapeHtml(line.text)}</span>`)
+          .join("");
+
+        const traceHtml = ev.traces
+          .map(
+            (t) => `
+              <div class="trace-row">
+                <span class="trace-span-name">${escapeHtml(t.span)}</span>
+                <div class="trace-bar-track">
+                  <div class="trace-bar-fill ${t.tone}" style="transform: scaleX(${Math.min(1, t.pct / 100)})"></div>
+                </div>
+                <span class="trace-ms tabular">${t.ms} ms</span>
+              </div>
+            `
+          )
+          .join("");
+
+        el.drawerContent.innerHTML = `
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <div class="meta-label">Service &amp; Region</div>
+              <div class="meta-val mono">${escapeHtml(ev.service)} (${escapeHtml(ev.region)})</div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-label">p99 Latency</div>
+              <div class="meta-val tabular">${ev.p99Ms} ms <span class="p99-delta ${ev.deltaTone}">(${ev.p99Delta})</span></div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-label">Commit SHA</div>
+              <div class="meta-val mono">${ev.sha} (prev ${ev.prevSha})</div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-label">Author &amp; Age</div>
+              <div class="meta-val">${escapeHtml(ev.author)}, ${ev.age}</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="inspector-block-title">
+              <span>Suspect Deploy Diff</span>
+              <span class="mono" style="font-weight: 400; color: var(--ink-muted)">${ev.sha}</span>
+            </h4>
+            <div class="diff-box mono">
+              <div class="diff-file">
+                <span>${escapeHtml(ev.diffFile)}</span>
+                <span>diff --git</span>
+              </div>
+              ${diffHtml}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="inspector-block-title">
+              <span>Latency Trace Breakdown</span>
+              <span class="tabular" style="font-weight: 400; color: var(--ink-muted)">Total ${ev.p99Ms} ms</span>
+            </h4>
+            <div class="trace-list">
+              ${traceHtml}
+            </div>
+          </div>
+        `;
+
+        renderInspectorFooter(ev);
+      }
+
+      function renderInspectorFooter(ev) {
+        if (ev.rolledBack || state.rollbackStage === "done") {
+          el.drawerFooter.innerHTML = `
+            <div class="rollback-verified-banner">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M5.2 8.2l2 2 3.8-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Verified rollback active on <strong class="mono">${ev.prevSha}</strong>. Latency stabilized.</span>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.rollbackStage === "confirm") {
+          el.drawerFooter.innerHTML = `
+            <div class="rollback-confirm-note">
+              Revert <strong>${escapeHtml(ev.service)}</strong> in <span class="mono">${escapeHtml(ev.region)}</span> from <span class="mono">${ev.sha}</span> back to verified build <span class="mono">${ev.prevSha}</span>?
+            </div>
+            <div class="drawer-actions">
+              <button type="button" class="btn btn-secondary" id="cancelRollbackBtn">Cancel</button>
+              <button type="button" class="btn btn-danger" id="confirmRollbackBtn">Confirm Verified Rollback</button>
+            </div>
+          `;
+          document.getElementById("cancelRollbackBtn").addEventListener("click", () => {
+            state.rollbackStage = "idle";
+            renderInspectorFooter(ev);
+          });
+          document.getElementById("confirmRollbackBtn").addEventListener("click", () => executeRollback(ev));
+          return;
+        }
+
+        if (state.rollbackStage === "running") {
+          el.drawerFooter.innerHTML = `
+            <div class="drawer-actions">
+              <button type="button" class="btn btn-primary" disabled>
+                <span class="btn-label">Verifying target build ${ev.prevSha}...</span>
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const btnClass = ev.status === "Investigating" ? "btn-danger" : "btn-primary";
+        el.drawerFooter.innerHTML = `
+          <div class="drawer-actions">
+            <button type="button" class="btn ${btnClass}" id="triggerRollbackBtn">
+              <span class="btn-label">Trigger Verified Rollback</span>
+            </button>
+          </div>
+        `;
+        document.getElementById("triggerRollbackBtn").addEventListener("click", () => {
+          state.rollbackStage = "confirm";
+          renderInspectorFooter(ev);
+        });
+      }
+
+      function executeRollback(ev) {
+        state.rollbackStage = "running";
+        renderInspectorFooter(ev);
+
+        setTimeout(() => {
+          ev.rolledBack = true;
+          ev.status = "Rolled Back";
+          if (ev.p99Ms > 120) {
+            ev.p99Ms = 82;
+            ev.p99Delta = "-14%";
+            ev.deltaTone = "down";
+            ev.traces = ev.traces.map((t) => ({
+              ...t,
+              ms: Math.max(12, Math.round(t.ms * 0.2)),
+              pct: Math.min(35, Math.max(12, Math.round(t.pct * 0.35))),
+              tone: "ok"
+            }));
+          }
+          state.rollbackStage = "done";
+          renderInspectorContent(ev);
+          renderHealthSummary();
+          renderTimeline();
+          showToast(
+            `Rollback verified for ${ev.id}`,
+            `${ev.service} restored to ${ev.prevSha} (${ev.p99Ms} ms p99).`
+          );
+        }, 420);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* Surface State Switcher */
+      function setSurface(nextSurface) {
+        state.surface = nextSurface;
+        el.surfaceSwitcher.querySelectorAll(".segmented-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.surface === nextSurface ? "true" : "false");
+        });
+        positionSegmentedIndicator(el.surfaceSwitcher, el.surfaceIndicator);
+        renderHealthSummary();
+        renderTimeline();
+      }
+
+      el.surfaceSwitcher.addEventListener("click", (e) => {
+        const btn = e.target.closest(".segmented-btn");
+        if (!btn) return;
+        setSurface(btn.dataset.surface);
+      });
+
+      el.inspectOutageBtn.addEventListener("click", () => {
+        openInspector("inc-0892", el.inspectOutageBtn);
+      });
+
+      /* Category Pills */
+      function syncCategoryPills() {
+        el.categoryPills.querySelectorAll(".filter-pill").forEach((pill) => {
+          pill.setAttribute("aria-pressed", pill.dataset.category === state.category ? "true" : "false");
+        });
+      }
+
+      el.categoryPills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        state.category = pill.dataset.category;
+        syncCategoryPills();
+        renderTimeline();
+      });
+
+      /* Search Input */
+      function syncSearchControls() {
+        const hasVal = el.searchInput.value.length > 0;
+        el.searchClear.setAttribute("data-visible", hasVal ? "true" : "false");
+        el.searchKbd.style.display = hasVal ? "none" : "";
+      }
+
+      el.searchInput.addEventListener("input", () => {
+        state.query = el.searchInput.value;
+        syncSearchControls();
+        renderTimeline();
+      });
+
+      el.searchClear.addEventListener("click", () => {
+        state.query = "";
+        el.searchInput.value = "";
+        syncSearchControls();
+        renderTimeline();
+        el.searchInput.focus();
+      });
+
+      /* Pricing Billing Toggle (Zero layout shift + blur crossfade) */
+      const PRICES = {
+        monthly: { hobby: "$0", team: "$48", scale: "$160", note: "Billed monthly" },
+        annual: { hobby: "$0", team: "$38", scale: "$128", note: "Billed annually (20% off)" }
+      };
+
+      function setBilling(mode) {
+        state.billing = mode;
+        el.billingSwitcher.querySelectorAll(".segmented-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.billing === mode ? "true" : "false");
+        });
+        positionSegmentedIndicator(el.billingSwitcher, el.billingIndicator);
+
+        const cfg = PRICES[mode];
+        ["hobby", "team", "scale"].forEach((tier) => {
+          const priceNode = document.querySelector(`[data-plan-price="${tier}"]`);
+          const noteNode = document.querySelector(`[data-plan-note="${tier}"]`);
+          if (priceNode) swapTextWithBlur(priceNode, cfg[tier]);
+          if (noteNode && tier !== "hobby") {
+            noteNode.textContent = cfg.note;
+          }
+        });
+      }
+
+      el.billingSwitcher.addEventListener("click", (e) => {
+        const btn = e.target.closest(".segmented-btn");
+        if (!btn) return;
+        setBilling(btn.dataset.billing);
+      });
+
+      document.querySelectorAll("[data-select-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plan = btn.dataset.selectPlan;
+          const cadence = plan === "Hobby" ? "Free forever" : state.billing === "annual" ? "Annual billing (20% off)" : "Monthly billing";
+          showToast(`${plan} plan selected`, `${cadence}. Workspace provisioning is ready.`);
+        });
+      });
+
+      /* Drawer Dismissal (Mouse smooth, Keyboard Escape instant) */
+      el.drawerCloseBtn.addEventListener("click", () => closeInspector({ instant: false }));
+      el.drawerBackdrop.addEventListener("click", () => closeInspector({ instant: false }));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (el.eventDrawer.getAttribute("data-open") === "true") {
+            e.preventDefault();
+            closeInspector({ instant: true });
+          } else if (document.activeElement === el.searchInput && el.searchInput.value) {
+            state.query = "";
+            el.searchInput.value = "";
+            syncSearchControls();
+            renderTimeline();
+          }
+        } else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          const tag = document.activeElement?.tagName;
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            el.searchInput.focus();
+          }
+        }
+      });
+
+      /* Origin-Aware Tooltips with Warm-Group Instant Handoff */
+      let tooltipOpenTimer = null;
+      let tooltipWarmTimer = null;
+      let isTooltipWarm = false;
+
+      function showTooltip(trigger) {
+        const text = trigger.dataset.tooltip;
+        if (!text) return;
+        el.tooltipPopup.textContent = text;
+        el.tooltipPopup.setAttribute("data-instant", isTooltipWarm ? "true" : "false");
+
+        const rect = trigger.getBoundingClientRect();
+        el.tooltipPopup.style.left = "0px";
+        el.tooltipPopup.style.top = "0px";
+        const tipRect = el.tooltipPopup.getBoundingClientRect();
+
+        const left = Math.max(12, Math.min(window.innerWidth - tipRect.width - 12, rect.left + rect.width / 2 - tipRect.width / 2));
+        const top = Math.max(12, rect.top - tipRect.height - 8);
+        const originX = rect.left + rect.width / 2 - left;
+
+        el.tooltipPopup.style.left = `${left}px`;
+        el.tooltipPopup.style.top = `${top}px`;
+        el.tooltipPopup.style.setProperty("--transform-origin", `${originX}px bottom`);
+        el.tooltipPopup.setAttribute("data-open", "true");
+        isTooltipWarm = true;
+      }
+
+      function hideTooltip() {
+        clearTimeout(tooltipOpenTimer);
+        el.tooltipPopup.setAttribute("data-open", "false");
+        clearTimeout(tooltipWarmTimer);
+        tooltipWarmTimer = setTimeout(() => {
+          isTooltipWarm = false;
+        }, 400);
+      }
+
+      document.querySelectorAll("[data-tooltip]").forEach((trigger) => {
+        trigger.addEventListener("mouseenter", () => {
+          clearTimeout(tooltipWarmTimer);
+          clearTimeout(tooltipOpenTimer);
+          if (isTooltipWarm) {
+            showTooltip(trigger);
+          } else {
+            tooltipOpenTimer = setTimeout(() => showTooltip(trigger), 240);
+          }
+        });
+        trigger.addEventListener("mouseleave", hideTooltip);
+        trigger.addEventListener("focus", () => showTooltip(trigger));
+        trigger.addEventListener("blur", hideTooltip);
+      });
+
+      /* Keep segmented indicators aligned on resize */
+      window.addEventListener("resize", () => {
+        positionSegmentedIndicator(el.surfaceSwitcher, el.surfaceIndicator);
+        positionSegmentedIndicator(el.billingSwitcher, el.billingIndicator);
+      });
+
+      /* Initial Render */
+      renderHealthSummary();
+      renderTimeline();
+      requestAnimationFrame(() => {
+        positionSegmentedIndicator(el.surfaceSwitcher, el.surfaceIndicator);
+        positionSegmentedIndicator(el.billingSwitcher, el.billingIndicator);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulseledger | Release Verification &amp; Incident Studio</title>
+  <style>
+    :root {
+      --bg-page: #f6f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f0f2f6;
+      --bg-code: #0f172a;
+      --border-subtle: #e2e6ee;
+      --border-strong: #cbd2df;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok-text: #047857;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --warn-text: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --crit-text: #b91c1c;
+      --crit-bg: #fef2f2;
+      --crit-border: #fecaca;
+      --resolved-text: #334155;
+      --resolved-bg: #f1f5f9;
+      --resolved-border: #cbd5e1;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.18);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+    }
+
+    /* Hero & Operational Summary */
+    .hero-section {
+      padding: 40px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      flex-shrink: 0;
+    }
+
+    .live-dot.degraded {
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .hero-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Operational Summary Card */
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .summary-card.is-degraded {
+      border-color: var(--crit-border);
+      box-shadow: 0 4px 20px rgba(220, 38, 38, 0.08);
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .summary-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .summary-status-pill.degraded {
+      background: var(--crit-bg);
+      color: var(--crit-text);
+      border-color: var(--crit-border);
+    }
+
+    .summary-status-pill.empty {
+      background: var(--resolved-bg);
+      color: var(--resolved-text);
+      border-color: var(--resolved-border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .kpi-delta.good { color: var(--ok-text); }
+    .kpi-delta.warn { color: var(--warn-text); }
+    .kpi-delta.bad { color: var(--crit-text); }
+    .kpi-delta.neutral { color: var(--text-muted); }
+
+    .telemetry-box {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px 10px;
+      background: #fcfdff;
+    }
+
+    .telemetry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .telemetry-head strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .telemetry-svg {
+      display: block;
+      width: 100%;
+      height: 76px;
+    }
+
+    /* Console Section */
+    .console-section {
+      padding: 12px 0 56px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .console-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .console-shell.is-degraded {
+      border-color: #fca5a5;
+    }
+
+    /* Console Toolbar */
+    .console-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #fafbfc;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Filter Pills */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .filter-pill[aria-pressed="true"] .pill-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* Search Input */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 280px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Surface State Switcher */
+    .state-switcher {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .state-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .state-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .state-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .state-btn[data-state="degraded"][aria-pressed="true"] {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* Outage Alert Banner */
+    .outage-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--crit-bg);
+      border-bottom: 1px solid var(--crit-border);
+      color: var(--crit-text);
+    }
+
+    .outage-banner.visible {
+      display: flex;
+    }
+
+    .outage-banner-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+
+    .outage-banner-text strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .outage-banner-text span {
+      color: #7f1d1d;
+    }
+
+    /* Event Table / List */
+    .event-list-header {
+      display: grid;
+      grid-template-columns: 108px minmax(200px, 2.2fr) 110px 130px 115px 130px 84px;
+      gap: 12px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #ffffff;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 108px minmax(200px, 2.2fr) 110px 130px 115px 130px 84px;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      color: var(--text-primary);
+    }
+
+    .event-row:last-child {
+      border-bottom: none;
+    }
+
+    .event-row:hover {
+      background: #f8fafc;
+    }
+
+    .event-row.is-urgent {
+      background: #fff8f8;
+      border-left: 3px solid #dc2626;
+      padding-left: 15px;
+    }
+
+    .event-row.is-urgent:hover {
+      background: #fef2f2;
+    }
+
+    .event-id {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .event-title-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .event-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .event-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-healthy {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .status-healthy .status-dot { background: #10b981; }
+
+    .status-investigating {
+      background: var(--crit-bg);
+      color: var(--crit-text);
+      border-color: var(--crit-border);
+    }
+    .status-investigating .status-dot { background: #ef4444; }
+
+    .status-warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+    .status-warning .status-dot { background: #f59e0b; }
+
+    .status-resolved {
+      background: var(--resolved-bg);
+      color: var(--resolved-text);
+      border-color: var(--resolved-border);
+    }
+    .status-resolved .status-dot { background: #64748b; }
+
+    .event-region {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .event-latency {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .latency-val {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .latency-delta {
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .delta-good { color: var(--ok-text); }
+    .delta-warn { color: var(--warn-text); }
+    .delta-bad { color: var(--crit-text); }
+    .delta-neutral { color: var(--text-muted); }
+
+    .event-time {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Empty States */
+    .empty-state {
+      padding: 52px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 46ch;
+    }
+
+    .code-snippet {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-code);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: 24px 0 72px;
+    }
+
+    .pricing-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+    }
+
+    .billing-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .billing-btn[aria-pressed="true"] {
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .save-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .billing-btn[aria-pressed="true"] .save-badge {
+      background: #10b981;
+      color: #052e16;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.1);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .plan-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .plan-desc {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .plan-price {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-family: var(--font-mono);
+    }
+
+    .plan-unit {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .plan-billing-note {
+      margin: -10px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check-icon {
+      color: var(--ok-text);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .plan-feedback {
+      margin: 16px 0 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-feedback.visible {
+      display: flex;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 24px 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Event Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .inspector-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(520px, 100vw);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inspector-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .drawer-close {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-close:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-cell {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-val {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .inspector-block h4 {
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .diff-box {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .diff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border-bottom: 1px solid #334155;
+      font-size: 0.74rem;
+    }
+
+    .diff-lines {
+      padding: 10px 0;
+      overflow-x: auto;
+    }
+
+    .diff-line {
+      padding: 2px 12px;
+      white-space: pre;
+    }
+
+    .diff-line.del {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .diff-line.add {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .diff-line.ctx {
+      color: #94a3b8;
+    }
+
+    /* Trace Bars */
+    .trace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .trace-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trace-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    .trace-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .trace-ms {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .trace-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .trace-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .trace-fill.warn { background: #f59e0b; }
+    .trace-fill.crit { background: #ef4444; }
+    .trace-fill.ok { background: #10b981; }
+
+    /* Rollback Card */
+    .rollback-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #fafbfc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rollback-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .rollback-confirm-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #78350f;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rollback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rollback-result {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .event-list-header {
+        grid-template-columns: 92px minmax(160px, 2fr) 96px 118px 98px 116px 70px;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+
+      .event-row {
+        grid-template-columns: 92px minmax(160px, 2fr) 96px 118px 98px 116px 70px;
+        gap: 8px;
+        padding: 12px 14px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .console-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-left,
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .search-wrap {
+        max-width: none;
+      }
+
+      .event-list-header {
+        display: none;
+      }
+
+      .event-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "id time"
+          "title title"
+          "badges latency";
+        gap: 8px 12px;
+        padding: 14px 16px;
+      }
+
+      .event-id { grid-area: id; }
+      .event-time { grid-area: time; text-align: right; }
+      .event-title-cell { grid-area: title; }
+      .event-latency { grid-area: latency; justify-content: flex-end; }
+
+      .event-mobile-meta {
+        grid-area: badges;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .event-row .desktop-only-cell {
+        display: none;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .event-mobile-meta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-section {
+        padding: 24px 0 20px;
+      }
+
+      .header-actions .btn-secondary {
+        display: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .kpi-value {
+        font-size: 1.08rem;
+      }
+
+      .state-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .state-btn {
+        padding: 6px 4px;
+        font-size: 0.72rem;
+        text-align: center;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .billing-toggle {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+      }
+
+      .billing-btn {
+        justify-content: center;
+        padding: 8px 8px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pulseledger Home">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#0f172a"/>
+          <path d="M5 15.5H9.5L12 9L15.5 19L18.2 13H23" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="23" cy="13" r="2" fill="#34d399"/>
+        </svg>
+        <span>Pulseledger</span>
+        <span class="brand-badge">Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#console">Live Console</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#console" class="btn btn-secondary btn-sm">Inspect Timeline</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">Start Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Operational Health Summary -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot" id="heroLiveDot" aria-hidden="true"></span>
+            <span id="heroEyebrowText">Production telemetry connected across 5 regions</span>
+          </div>
+          <h1 class="hero-title" id="hero-heading">
+            Correlate every deploy, canary shift, and latency spike on one timeline.
+          </h1>
+          <p class="hero-desc">
+            Pulseledger connects directly to your production services so small engineering teams can isolate causal release diffs and trigger verified rollbacks in seconds.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#pricing" class="btn btn-accent">Start Free on Hobby Tier</a>
+            <a href="#console" class="btn btn-secondary">Try Interactive Console</a>
+          </div>
+          <ul class="hero-meta-list">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Zero-agent webhook ingest
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Sub-minute rollback verification
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              No credit card required
+            </li>
+          </ul>
+        </div>
+
+        <aside class="summary-card" id="summaryCard" aria-label="Operational Health Summary">
+          <div class="summary-header">
+            <h2 class="summary-title">Operational Health Summary</h2>
+            <span class="summary-status-pill" id="summaryStatusPill">All Systems Nominal</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Active Services</span>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpiServices">12 / 12</span>
+                <span class="kpi-delta good" id="kpiServicesDelta">100%</span>
+              </div>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">24h Deploys</span>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpiDeploys">28</span>
+                <span class="kpi-delta neutral" id="kpiDeploysDelta">96% pass</span>
+              </div>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Current p99 Latency</span>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpiLatency">94 ms</span>
+                <span class="kpi-delta good" id="kpiLatencyDelta">-8%</span>
+              </div>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Error Budget Left</span>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpiBudget">99.4%</span>
+                <span class="kpi-delta good" id="kpiBudgetDelta">30d window</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-box">
+            <div class="telemetry-head">
+              <strong>Global p99 Latency Trend (6h)</strong>
+              <span id="telemetryCaption">Baseline: 105 ms threshold</span>
+            </div>
+            <svg class="telemetry-svg" id="telemetrySvg" viewBox="0 0 420 76" preserveAspectRatio="none" role="img" aria-label="Six hour p99 latency telemetry sparkline">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
+                </linearGradient>
+                <linearGradient id="sparkFillCrit" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dc2626" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#dc2626" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="20" x2="420" y2="20" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+              <line x1="0" y1="48" x2="420" y2="48" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+              <path id="sparkArea" d="M0,58 L42,54 L84,56 L126,48 L168,52 L210,44 L252,32 L294,49 L336,42 L378,46 L420,40 L420,76 L0,76 Z" fill="url(#sparkFill)"/>
+              <path id="sparkLine" d="M0,58 L42,54 L84,56 L126,48 L168,52 L210,44 L252,32 L294,49 L336,42 L378,46 L420,40" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle id="sparkPeak" cx="252" cy="32" r="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+              <circle id="sparkLatest" cx="420" cy="40" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Release & Incident Console -->
+    <section class="console-section" id="console" aria-labelledby="console-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="console-heading">Release &amp; Incident Console</h2>
+            <p class="section-sub">Select any production event to inspect its causal commit diff, latency trace, and verified rollback controls.</p>
+          </div>
+        </div>
+
+        <div class="console-shell" id="consoleShell">
+          <!-- Toolbar -->
+          <div class="console-toolbar">
+            <div class="toolbar-left">
+              <div class="filter-group" role="group" aria-label="Filter events by category">
+                <button type="button" class="filter-pill" data-category="All" aria-pressed="true">
+                  All <span class="pill-count" id="count-All">6</span>
+                </button>
+                <button type="button" class="filter-pill" data-category="Incidents" aria-pressed="false">
+                  Incidents <span class="pill-count" id="count-Incidents">2</span>
+                </button>
+                <button type="button" class="filter-pill" data-category="Deploys" aria-pressed="false">
+                  Deploys <span class="pill-count" id="count-Deploys">2</span>
+                </button>
+                <button type="button" class="filter-pill" data-category="Canary" aria-pressed="false">
+                  Canary <span class="pill-count" id="count-Canary">2</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="search-wrap">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <input
+                  type="search"
+                  id="eventSearch"
+                  class="search-input"
+                  placeholder="Search events, IDs, regions..."
+                  aria-label="Search production events"
+                >
+                <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">&times;</button>
+              </div>
+
+              <div class="state-switcher" role="group" aria-label="Console surface state">
+                <button type="button" class="state-btn" data-state="live" aria-pressed="true">Live Stream</button>
+                <button type="button" class="state-btn" data-state="degraded" aria-pressed="false">Degraded Outage</button>
+                <button type="button" class="state-btn" data-state="empty" aria-pressed="false">Empty Workspace</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Degraded Outage Banner -->
+          <div class="outage-banner" id="outageBanner" role="alert">
+            <div class="outage-banner-text">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+                <path d="M10 2.5L18.2 16.8H1.8L10 2.5Z" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M10 8V11.8" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="10" cy="14.4" r="1" fill="#dc2626"/>
+              </svg>
+              <div>
+                <strong>SEV-1 Active Degradation in us-east-1</strong>
+                <span>Stripe Webhook Queue Saturation (inc-0892) is pushing checkout p99 to 612 ms (+240%). Immediate rollback recommended.</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="inspectIncidentBtn">Inspect inc-0892</button>
+          </div>
+
+          <!-- List Header -->
+          <div class="event-list-header" id="eventListHeader" aria-hidden="true">
+            <span>Event ID</span>
+            <span>Production Event</span>
+            <span>Category</span>
+            <span>Status</span>
+            <span>Region</span>
+            <span>p99 Latency</span>
+            <span style="text-align:right;">Time</span>
+          </div>
+
+          <!-- Dynamic Event Rows / Empty State -->
+          <div class="event-list" id="eventList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Plan Switcher -->
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="pricing-header">
+          <div>
+            <h2 class="section-title" id="pricing-heading">Simple, predictable plans</h2>
+            <p class="section-sub">Start free with your core services and upgrade as your release velocity scales.</p>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" class="billing-btn" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="billing-btn" data-billing="annual" aria-pressed="false">
+              Annual <span class="save-badge">Save 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Hobby -->
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name">Hobby</h3>
+              </div>
+              <p class="plan-desc">For side projects and early prototypes.</p>
+            </div>
+            <div>
+              <div class="plan-price-block">
+                <span class="plan-price" data-monthly="$0" data-annual="$0">$0</span>
+                <span class="plan-unit">/ mo</span>
+              </div>
+              <p class="plan-billing-note" data-monthly="Free forever, no credit card needed" data-annual="Free forever, no credit card needed">Free forever, no credit card needed</p>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Up to 500k events per month
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                2 connected services
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                7-day timeline retention
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary plan-select-btn" data-plan="Hobby">Start on Hobby</button>
+          </article>
+
+          <!-- Team -->
+          <article class="plan-card featured">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name">Team</h3>
+                <span class="plan-tag">Most Popular</span>
+              </div>
+              <p class="plan-desc">For small engineering teams shipping daily.</p>
+            </div>
+            <div>
+              <div class="plan-price-block">
+                <span class="plan-price" data-monthly="$48" data-annual="$38">$48</span>
+                <span class="plan-unit">/ mo</span>
+              </div>
+              <p class="plan-billing-note" data-monthly="Billed monthly per workspace" data-annual="$456 billed annually (save $120/yr)">Billed monthly per workspace</p>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Up to 10M events per month
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Unlimited production services
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Slack &amp; PagerDuty alert routing
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                1-click verified rollback automation
+              </li>
+            </ul>
+            <button type="button" class="btn btn-accent plan-select-btn" data-plan="Team">Choose Team Plan</button>
+          </article>
+
+          <!-- Scale -->
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name">Scale</h3>
+              </div>
+              <p class="plan-desc">For multi-region orgs with compliance needs.</p>
+            </div>
+            <div>
+              <div class="plan-price-block">
+                <span class="plan-price" data-monthly="$160" data-annual="$128">$160</span>
+                <span class="plan-unit">/ mo</span>
+              </div>
+              <p class="plan-billing-note" data-monthly="Billed monthly per workspace" data-annual="$1,536 billed annually (save $384/yr)">Billed monthly per workspace</p>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                100M events per month
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                SAML SSO &amp; role-based access
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Automated audit exports
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Dedicated telemetry retention
+              </li>
+            </ul>
+            <button type="button" class="btn btn-primary plan-select-btn" data-plan="Scale">Choose Scale Plan</button>
+          </article>
+        </div>
+
+        <div class="plan-feedback" id="planFeedback" role="status" aria-live="polite">
+          <span id="planFeedbackText"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="dismissPlanFeedback">Dismiss</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Pulseledger Release &amp; Incident Studio. Built for high-velocity engineering teams.</span>
+      <span>Status: Operational | SLA 99.99%</span>
+    </div>
+  </footer>
+
+  <!-- Event Detail Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside
+    class="inspector-drawer"
+    id="inspectorDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker" id="drawerKicker"></div>
+        <h3 class="drawer-title" id="drawerTitle">Event Inspector</h3>
+      </div>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close event inspector">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const initialEvents = [
+        {
+          id: "rel-2409",
+          title: "Checkout API v2.18.4",
+          category: "Deploys",
+          status: "Healthy",
+          region: "eu-west-1",
+          p99: "84 ms",
+          delta: "-11%",
+          deltaTone: "good",
+          time: "14m ago",
+          commit: "a94c18f",
+          author: "m.lin",
+          previousRev: "v2.18.3 (7c2e11a)",
+          diffFile: "services/checkout/pool.go",
+          diffLines: [
+            { type: "ctx", text: "  func NewCheckoutPool(cfg Config) *Pool {" },
+            { type: "del", text: "-   maxIdle := cfg.Workers * 2" },
+            { type: "add", text: "+   maxIdle := cfg.Workers * 4" },
+            { type: "add", text: "+   cfg.EnablePreparedStmtCache = true" },
+            { type: "ctx", text: "    return dialPool(cfg, maxIdle)" }
+          ],
+          traces: [
+            { name: "Edge TLS & Routing", ms: 12, pct: 14, tone: "ok" },
+            { name: "Checkout Handler", ms: 26, pct: 31, tone: "ok" },
+            { name: "Postgres Primary Read", ms: 34, pct: 40, tone: "ok" },
+            { name: "JSON Serialization", ms: 12, pct: 15, tone: "ok" }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "inc-0892",
+          title: "Stripe Webhook Queue Saturation",
+          category: "Incidents",
+          status: "Investigating",
+          region: "us-east-1",
+          p99: "612 ms",
+          delta: "+240%",
+          deltaTone: "bad",
+          time: "23m ago",
+          commit: "f31b802",
+          author: "d.okonkwo",
+          previousRev: "v2.18.2 (91a4de0)",
+          diffFile: "workers/billing/webhook_consumer.ts",
+          diffLines: [
+            { type: "ctx", text: "  export const consumerConfig = {" },
+            { type: "del", text: "-   batchSize: 50, retryBackoffMs: 1200," },
+            { type: "add", text: "+   batchSize: 5, retryBackoffMs: 50," },
+            { type: "add", text: "+   syncLedgerVerification: true," },
+            { type: "ctx", text: "  };" }
+          ],
+          traces: [
+            { name: "Webhook Ingress", ms: 28, pct: 5, tone: "ok" },
+            { name: "Queue Lock Contention", ms: 384, pct: 63, tone: "crit" },
+            { name: "Ledger Sync Verification", ms: 162, pct: 26, tone: "warn" },
+            { name: "Response Flush", ms: 38, pct: 6, tone: "ok" }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "can-1104",
+          title: "Search Ranker Canary (15% traffic)",
+          category: "Canary",
+          status: "Warning",
+          region: "global",
+          p99: "198 ms",
+          delta: "+34%",
+          deltaTone: "warn",
+          time: "41m ago",
+          commit: "c82e411",
+          author: "r.patel",
+          previousRev: "ranker-v4.9 (10ab92c)",
+          diffFile: "ml/ranker/rerank_pipeline.py",
+          diffLines: [
+            { type: "ctx", text: "  def score_candidates(query, docs):" },
+            { type: "del", text: "-     top_k = docs[:60]" },
+            { type: "add", text: "+     top_k = docs[:180]" },
+            { type: "add", text: "+     return cross_encoder.score(query, top_k)" },
+            { type: "ctx", text: "  # canary weight: 0.15" }
+          ],
+          traces: [
+            { name: "Query Tokenizer", ms: 16, pct: 8, tone: "ok" },
+            { name: "Vector Index Lookup", ms: 48, pct: 24, tone: "ok" },
+            { name: "Cross-Encoder Rerank", ms: 118, pct: 60, tone: "warn" },
+            { name: "Result Merge", ms: 16, pct: 8, tone: "ok" }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "rel-2408",
+          title: "Auth Token Signer Key Rotation",
+          category: "Deploys",
+          status: "Healthy",
+          region: "ap-south-1",
+          p99: "62 ms",
+          delta: "-4%",
+          deltaTone: "good",
+          time: "1h ago",
+          commit: "5d09aa4",
+          author: "s.chen",
+          previousRev: "auth-v1.14.0 (22fe81b)",
+          diffFile: "services/auth/jwks_rotator.go",
+          diffLines: [
+            { type: "ctx", text: "  func activeSigningKeys() []KeyID {" },
+            { type: "del", text: "-   return []KeyID{Key2026Q1}" },
+            { type: "add", text: "+   return []KeyID{Key2026Q2, Key2026Q1}" },
+            { type: "ctx", text: "  }" }
+          ],
+          traces: [
+            { name: "Edge Verification", ms: 9, pct: 15, tone: "ok" },
+            { name: "JWKS Cache Lookup", ms: 14, pct: 23, tone: "ok" },
+            { name: "Ed25519 Signature", ms: 29, pct: 46, tone: "ok" },
+            { name: "Session Write", ms: 10, pct: 16, tone: "ok" }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "inc-0891",
+          title: "Edge Cache Purge Storm (Resolved)",
+          category: "Incidents",
+          status: "Resolved",
+          region: "eu-central-1",
+          p99: "115 ms",
+          delta: "0%",
+          deltaTone: "neutral",
+          time: "3h ago",
+          commit: "8e71b30",
+          author: "j.keller",
+          previousRev: "edge-v3.4.1 (4b19d22)",
+          diffFile: "edge/cdn/invalidation_worker.rs",
+          diffLines: [
+            { type: "ctx", text: "  pub fn schedule_purge(tags: Vec<String>) {" },
+            { type: "del", text: "-     broadcast_all_pops(tags);" },
+            { type: "add", text: "+     coalesce_and_rate_limit(tags, 250);" },
+            { type: "ctx", text: "  }" }
+          ],
+          traces: [
+            { name: "CDN PoP Lookup", ms: 22, pct: 19, tone: "ok" },
+            { name: "Origin Shield Fetch", ms: 54, pct: 47, tone: "ok" },
+            { name: "Cache Revalidation", ms: 28, pct: 24, tone: "ok" },
+            { name: "Client Transfer", ms: 11, pct: 10, tone: "ok" }
+          ],
+          rolledBack: false
+        },
+        {
+          id: "can-1103",
+          title: "Billing Ledger Read-Replica Shift",
+          category: "Canary",
+          status: "Healthy",
+          region: "us-west-2",
+          p99: "71 ms",
+          delta: "-18%",
+          deltaTone: "good",
+          time: "5h ago",
+          commit: "3a44c91",
+          author: "t.alvarez",
+          previousRev: "ledger-v5.2 (0c88a12)",
+          diffFile: "infra/db/replica_router.yaml",
+          diffLines: [
+            { type: "ctx", text: "  read_routing:" },
+            { type: "del", text: "-   us_west_replica_weight: 0.25" },
+            { type: "add", text: "+   us_west_replica_weight: 0.75" },
+            { type: "add", text: "+   max_replication_lag_ms: 40" }
+          ],
+          traces: [
+            { name: "API Gateway", ms: 10, pct: 14, tone: "ok" },
+            { name: "Replica Pool Router", ms: 15, pct: 21, tone: "ok" },
+            { name: "Read Replica Query", ms: 37, pct: 52, tone: "ok" },
+            { name: "DTO Transform", ms: 9, pct: 13, tone: "ok" }
+          ],
+          rolledBack: false
+        }
+      ];
+
+      const state = {
+        events: initialEvents.map((e) => ({ ...e })),
+        category: "All",
+        search: "",
+        surfaceState: "live", // "live" | "degraded" | "empty"
+        billing: "monthly",   // "monthly" | "annual"
+        selectedEventId: null,
+        rollbackStage: "idle", // "idle" | "confirm" | "verifying" | "done"
+        lastTriggerEl: null
+      };
+
+      // DOM References
+      const eventListEl = document.getElementById("eventList");
+      const eventListHeaderEl = document.getElementById("eventListHeader");
+      const consoleShellEl = document.getElementById("consoleShell");
+      const outageBannerEl = document.getElementById("outageBanner");
+      const searchInputEl = document.getElementById("eventSearch");
+      const searchClearEl = document.getElementById("searchClear");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
+      const stateButtons = Array.from(document.querySelectorAll(".state-btn"));
+      const billingButtons = Array.from(document.querySelectorAll(".billing-btn"));
+      const planSelectButtons = Array.from(document.querySelectorAll(".plan-select-btn"));
+      const planFeedbackEl = document.getElementById("planFeedback");
+      const planFeedbackTextEl = document.getElementById("planFeedbackText");
+      const dismissPlanFeedbackEl = document.getElementById("dismissPlanFeedback");
+      const inspectIncidentBtn = document.getElementById("inspectIncidentBtn");
+
+      // Summary DOM
+      const summaryCardEl = document.getElementById("summaryCard");
+      const summaryStatusPillEl = document.getElementById("summaryStatusPill");
+      const heroLiveDotEl = document.getElementById("heroLiveDot");
+      const heroEyebrowTextEl = document.getElementById("heroEyebrowText");
+      const kpiServicesEl = document.getElementById("kpiServices");
+      const kpiServicesDeltaEl = document.getElementById("kpiServicesDelta");
+      const kpiDeploysEl = document.getElementById("kpiDeploys");
+      const kpiDeploysDeltaEl = document.getElementById("kpiDeploysDelta");
+      const kpiLatencyEl = document.getElementById("kpiLatency");
+      const kpiLatencyDeltaEl = document.getElementById("kpiLatencyDelta");
+      const kpiBudgetEl = document.getElementById("kpiBudget");
+      const kpiBudgetDeltaEl = document.getElementById("kpiBudgetDelta");
+      const telemetryCaptionEl = document.getElementById("telemetryCaption");
+      const sparkAreaEl = document.getElementById("sparkArea");
+      const sparkLineEl = document.getElementById("sparkLine");
+      const sparkPeakEl = document.getElementById("sparkPeak");
+      const sparkLatestEl = document.getElementById("sparkLatest");
+
+      // Drawer DOM
+      const drawerBackdropEl = document.getElementById("drawerBackdrop");
+      const inspectorDrawerEl = document.getElementById("inspectorDrawer");
+      const drawerKickerEl = document.getElementById("drawerKicker");
+      const drawerTitleEl = document.getElementById("drawerTitle");
+      const drawerBodyEl = document.getElementById("drawerBody");
+      const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+
+      function statusClass(status) {
+        const s = status.toLowerCase();
+        if (s === "healthy") return "status-healthy";
+        if (s === "investigating") return "status-investigating";
+        if (s === "warning") return "status-warning";
+        return "status-resolved";
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateSummarySurface() {
+        summaryCardEl.classList.toggle("is-degraded", state.surfaceState === "degraded");
+        consoleShellEl.classList.toggle("is-degraded", state.surfaceState === "degraded");
+        outageBannerEl.classList.toggle("visible", state.surfaceState === "degraded");
+        heroLiveDotEl.classList.toggle("degraded", state.surfaceState === "degraded");
+
+        if (state.surfaceState === "degraded") {
+          heroEyebrowTextEl.textContent = "Active SEV-1 incident detected in us-east-1";
+          summaryStatusPillEl.textContent = "Degraded Performance";
+          summaryStatusPillEl.className = "summary-status-pill degraded";
+          kpiServicesEl.textContent = "10 / 12";
+          kpiServicesDeltaEl.textContent = "2 impaired";
+          kpiServicesDeltaEl.className = "kpi-delta bad";
+          kpiDeploysEl.textContent = "28";
+          kpiDeploysDeltaEl.textContent = "1 rollback pending";
+          kpiDeploysDeltaEl.className = "kpi-delta warn";
+          kpiLatencyEl.textContent = "612 ms";
+          kpiLatencyDeltaEl.textContent = "+240%";
+          kpiLatencyDeltaEl.className = "kpi-delta bad";
+          kpiBudgetEl.textContent = "74.2%";
+          kpiBudgetDeltaEl.textContent = "burning fast";
+          kpiBudgetDeltaEl.className = "kpi-delta bad";
+          telemetryCaptionEl.textContent = "Alert: p99 breached 250 ms SLO";
+          sparkAreaEl.setAttribute("d", "M0,56 L42,54 L84,52 L126,50 L168,46 L210,40 L252,28 L294,18 L336,12 L378,10 L420,8 L420,76 L0,76 Z");
+          sparkAreaEl.setAttribute("fill", "url(#sparkFillCrit)");
+          sparkLineEl.setAttribute("d", "M0,56 L42,54 L84,52 L126,50 L168,46 L210,40 L252,28 L294,18 L336,12 L378,10 L420,8");
+          sparkLineEl.setAttribute("stroke", "#dc2626");
+          sparkPeakEl.setAttribute("cx", "336");
+          sparkPeakEl.setAttribute("cy", "12");
+          sparkPeakEl.setAttribute("fill", "#dc2626");
+          sparkLatestEl.setAttribute("cx", "420");
+          sparkLatestEl.setAttribute("cy", "8");
+          sparkLatestEl.setAttribute("fill", "#dc2626");
+        } else if (state.surfaceState === "empty") {
+          heroEyebrowTextEl.textContent = "Workspace ready for first service connection";
+          summaryStatusPillEl.textContent = "Awaiting Telemetry";
+          summaryStatusPillEl.className = "summary-status-pill empty";
+          kpiServicesEl.textContent = "0 / 0";
+          kpiServicesDeltaEl.textContent = "not connected";
+          kpiServicesDeltaEl.className = "kpi-delta neutral";
+          kpiDeploysEl.textContent = "0";
+          kpiDeploysDeltaEl.textContent = "no deploys yet";
+          kpiDeploysDeltaEl.className = "kpi-delta neutral";
+          kpiLatencyEl.textContent = "0 ms";
+          kpiLatencyDeltaEl.textContent = "idle";
+          kpiLatencyDeltaEl.className = "kpi-delta neutral";
+          kpiBudgetEl.textContent = "100%";
+          kpiBudgetDeltaEl.textContent = "30d window";
+          kpiBudgetDeltaEl.className = "kpi-delta neutral";
+          telemetryCaptionEl.textContent = "Connect a webhook to stream p99";
+          sparkAreaEl.setAttribute("d", "M0,62 L420,62 L420,76 L0,76 Z");
+          sparkAreaEl.setAttribute("fill", "url(#sparkFill)");
+          sparkLineEl.setAttribute("d", "M0,62 L420,62");
+          sparkLineEl.setAttribute("stroke", "#94a3b8");
+          sparkPeakEl.setAttribute("cx", "210");
+          sparkPeakEl.setAttribute("cy", "62");
+          sparkPeakEl.setAttribute("fill", "#94a3b8");
+          sparkLatestEl.setAttribute("cx", "420");
+          sparkLatestEl.setAttribute("cy", "62");
+          sparkLatestEl.setAttribute("fill", "#94a3b8");
+        } else {
+          heroEyebrowTextEl.textContent = "Production telemetry connected across 5 regions";
+          summaryStatusPillEl.textContent = "All Systems Nominal";
+          summaryStatusPillEl.className = "summary-status-pill";
+          kpiServicesEl.textContent = "12 / 12";
+          kpiServicesDeltaEl.textContent = "100%";
+          kpiServicesDeltaEl.className = "kpi-delta good";
+          kpiDeploysEl.textContent = "28";
+          kpiDeploysDeltaEl.textContent = "96% pass";
+          kpiDeploysDeltaEl.className = "kpi-delta neutral";
+          kpiLatencyEl.textContent = "94 ms";
+          kpiLatencyDeltaEl.textContent = "-8%";
+          kpiLatencyDeltaEl.className = "kpi-delta good";
+          kpiBudgetEl.textContent = "99.4%";
+          kpiBudgetDeltaEl.textContent = "30d window";
+          kpiBudgetDeltaEl.className = "kpi-delta good";
+          telemetryCaptionEl.textContent = "Baseline: 105 ms threshold";
+          sparkAreaEl.setAttribute("d", "M0,58 L42,54 L84,56 L126,48 L168,52 L210,44 L252,32 L294,49 L336,42 L378,46 L420,40 L420,76 L0,76 Z");
+          sparkAreaEl.setAttribute("fill", "url(#sparkFill)");
+          sparkLineEl.setAttribute("d", "M0,58 L42,54 L84,56 L126,48 L168,52 L210,44 L252,32 L294,49 L336,42 L378,46 L420,40");
+          sparkLineEl.setAttribute("stroke", "#2563eb");
+          sparkPeakEl.setAttribute("cx", "252");
+          sparkPeakEl.setAttribute("cy", "32");
+          sparkPeakEl.setAttribute("fill", "#f59e0b");
+          sparkLatestEl.setAttribute("cx", "420");
+          sparkLatestEl.setAttribute("cy", "40");
+          sparkLatestEl.setAttribute("fill", "#2563eb");
+        }
+      }
+
+      function updateFilterCounts() {
+        const activeEvents = state.surfaceState === "empty" ? [] : state.events;
+        const counts = { All: activeEvents.length, Incidents: 0, Deploys: 0, Canary: 0 };
+        activeEvents.forEach((ev) => {
+          if (counts[ev.category] !== undefined) {
+            counts[ev.category] += 1;
+          }
+        });
+        Object.keys(counts).forEach((cat) => {
+          const el = document.getElementById("count-" + cat);
+          if (el) el.textContent = String(counts[cat]);
+        });
+      }
+
+      function getFilteredEvents() {
+        if (state.surfaceState === "empty") return [];
+        const q = state.search.trim().toLowerCase();
+        let list = state.events.filter((ev) => {
+          const matchesCat = state.category === "All" || ev.category === state.category;
+          const matchesSearch =
+            !q ||
+            ev.id.toLowerCase().includes(q) ||
+            ev.title.toLowerCase().includes(q) ||
+            ev.category.toLowerCase().includes(q) ||
+            ev.status.toLowerCase().includes(q) ||
+            ev.region.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (state.surfaceState === "degraded") {
+          const priority = { Investigating: 0, Warning: 1, Healthy: 2, Resolved: 3 };
+          list = list.slice().sort((a, b) => (priority[a.status] ?? 4) - (priority[b.status] ?? 4));
+        }
+
+        return list;
+      }
+
+      function renderEvents() {
+        updateFilterCounts();
+        updateSummarySurface();
+
+        if (state.surfaceState === "empty") {
+          eventListHeaderEl.style.display = "none";
+          eventListEl.innerHTML = `
+            <div class="empty-state">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <rect width="56" height="56" rx="14" fill="#eff6ff"/>
+                <path d="M14 31H21L25 20L30 36L34 27H42" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="42" cy="27" r="2.5" fill="#10b981"/>
+              </svg>
+              <h3>No production events streamed yet</h3>
+              <p>Connect your CI pipeline or deploy webhook to stream deploys, canary shifts, and p99 latency traces into Pulseledger.</p>
+              <div class="code-snippet"><code>npx pulseledger init --region us-east-1</code></div>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-accent btn-sm" id="loadSampleEventsBtn">Load Live Production Stream</button>
+                <a href="#pricing" class="btn btn-secondary btn-sm">Compare Workspace Plans</a>
+              </div>
+            </div>
+          `;
+          const loadBtn = document.getElementById("loadSampleEventsBtn");
+          if (loadBtn) {
+            loadBtn.addEventListener("click", () => setSurfaceState("live"));
+          }
+          return;
+        }
+
+        const filtered = getFilteredEvents();
+        eventListHeaderEl.style.display = "";
+
+        if (filtered.length === 0) {
+          eventListEl.innerHTML = `
+            <div class="empty-state">
+              <h3>No matching events found</h3>
+              <p>Try clearing your search query or switching back to the All category filter.</p>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+              </div>
+            </div>
+          `;
+          const resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.category = "All";
+              state.search = "";
+              searchInputEl.value = "";
+              searchClearEl.classList.remove("visible");
+              syncFilterButtons();
+              renderEvents();
+            });
+          }
+          return;
+        }
+
+        eventListEl.innerHTML = filtered
+          .map((ev) => {
+            const isUrgent =
+              state.surfaceState === "degraded" &&
+              (ev.status === "Investigating" || ev.status === "Warning");
+            const sClass = statusClass(ev.status);
+            const dClass = "delta-" + ev.deltaTone;
+            return `
+              <button
+                type="button"
+                class="event-row${isUrgent ? " is-urgent" : ""}"
+                data-event-id="${escapeHtml(ev.id)}"
+                aria-label="Inspect ${escapeHtml(ev.title)}, status ${escapeHtml(ev.status)}, p99 ${escapeHtml(ev.p99)}"
+              >
+                <span class="event-id">${escapeHtml(ev.id)}</span>
+                <span class="event-title-cell">
+                  <span class="event-title">${escapeHtml(ev.title)}</span>
+                  <span class="event-sub">commit ${escapeHtml(ev.commit)} by ${escapeHtml(ev.author)}</span>
+                </span>
+                <span class="desktop-only-cell"><span class="cat-tag">${escapeHtml(ev.category)}</span></span>
+                <span class="desktop-only-cell">
+                  <span class="status-badge ${sClass}"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(ev.status)}</span>
+                </span>
+                <span class="desktop-only-cell event-region">${escapeHtml(ev.region)}</span>
+                <span class="event-mobile-meta">
+                  <span class="status-badge ${sClass}"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(ev.status)}</span>
+                  <span class="cat-tag">${escapeHtml(ev.category)}</span>
+                  <span class="event-region">${escapeHtml(ev.region)}</span>
+                </span>
+                <span class="event-latency">
+                  <span class="latency-val">${escapeHtml(ev.p99)}</span>
+                  <span class="latency-delta ${dClass}">(${escapeHtml(ev.delta)})</span>
+                </span>
+                <span class="event-time">${escapeHtml(ev.time)}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        Array.from(eventListEl.querySelectorAll(".event-row")).forEach((rowBtn) => {
+          rowBtn.addEventListener("click", () => {
+            openInspector(rowBtn.dataset.eventId, rowBtn);
+          });
+        });
+      }
+
+      function renderInspectorBody(ev) {
+        const sClass = statusClass(ev.status);
+        drawerKickerEl.innerHTML = `
+          <span class="event-id">${escapeHtml(ev.id)}</span>
+          <span class="cat-tag">${escapeHtml(ev.category)}</span>
+          <span class="status-badge ${sClass}"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(ev.status)}</span>
+        `;
+        drawerTitleEl.textContent = ev.title;
+
+        const diffHtml = ev.diffLines
+          .map((line) => `<div class="diff-line ${line.type}">${escapeHtml(line.text)}</div>`)
+          .join("");
+
+        const traceHtml = ev.traces
+          .map(
+            (t) => `
+              <div class="trace-item">
+                <div class="trace-meta">
+                  <span class="trace-name">${escapeHtml(t.name)}</span>
+                  <span class="trace-ms">${t.ms} ms (${t.pct}%)</span>
+                </div>
+                <div class="trace-track">
+                  <div class="trace-fill ${t.tone}" style="width: ${t.pct}%"></div>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+
+        let rollbackHtml = "";
+        if (ev.rolledBack || state.rollbackStage === "done") {
+          rollbackHtml = `
+            <div class="rollback-result" role="status">
+              Verified rollback completed to <strong>${escapeHtml(ev.previousRev)}</strong>. Post-rollback p99 stabilized and health checks passed across ${escapeHtml(ev.region)}.
+            </div>
+          `;
+        } else if (state.rollbackStage === "verifying") {
+          rollbackHtml = `
+            <div class="rollback-confirm-box" role="status">
+              <strong>Executing verified rollback to ${escapeHtml(ev.previousRev)}...</strong>
+              <span>Draining traffic and validating p99 latency checks in ${escapeHtml(ev.region)}.</span>
+            </div>
+          `;
+        } else if (state.rollbackStage === "confirm") {
+          rollbackHtml = `
+            <div class="rollback-confirm-box">
+              <strong>Confirm Rollback to ${escapeHtml(ev.previousRev)}?</strong>
+              <span>This will revert commit <code>${escapeHtml(ev.commit)}</code> in <code>${escapeHtml(ev.region)}</code> and run automated p99 verification checks.</span>
+              <div class="rollback-actions">
+                <button type="button" class="btn btn-danger btn-sm" id="confirmRollbackBtn">Confirm Verified Rollback</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="cancelRollbackBtn">Cancel</button>
+              </div>
+            </div>
+          `;
+        } else {
+          rollbackHtml = `
+            <p>Revert <code>${escapeHtml(ev.commit)}</code> back to last known healthy revision <code>${escapeHtml(ev.previousRev)}</code> with automated post-deploy latency verification.</p>
+            <div class="rollback-actions">
+              <button type="button" class="btn btn-danger" id="triggerRollbackBtn">Trigger Verified Rollback</button>
+            </div>
+          `;
+        }
+
+        drawerBodyEl.innerHTML = `
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <span class="meta-label">Region</span>
+              <span class="meta-val">${escapeHtml(ev.region)}</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">p99 Latency</span>
+              <span class="meta-val">${escapeHtml(ev.p99)} (${escapeHtml(ev.delta)})</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Commit / Author</span>
+              <span class="meta-val">${escapeHtml(ev.commit)} / ${escapeHtml(ev.author)}</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Detected</span>
+              <span class="meta-val">${escapeHtml(ev.time)}</span>
+            </div>
+          </div>
+
+          <section class="inspector-block">
+            <h4>Suspect Commit &amp; Deploy Diff</h4>
+            <div class="diff-box">
+              <div class="diff-head">
+                <span>${escapeHtml(ev.diffFile)}</span>
+                <span>sha ${escapeHtml(ev.commit)}</span>
+              </div>
+              <div class="diff-lines">${diffHtml}</div>
+            </div>
+          </section>
+
+          <section class="inspector-block">
+            <h4>Latency Trace Breakdown</h4>
+            <div class="trace-list">${traceHtml}</div>
+          </section>
+
+          <section class="inspector-block">
+            <h4>Remediation</h4>
+            <div class="rollback-card" id="rollbackCard">${rollbackHtml}</div>
+          </section>
+        `;
+
+        const triggerBtn = document.getElementById("triggerRollbackBtn");
+        if (triggerBtn) {
+          triggerBtn.addEventListener("click", () => {
+            state.rollbackStage = "confirm";
+            renderInspectorBody(ev);
+            const confirmBtn = document.getElementById("confirmRollbackBtn");
+            if (confirmBtn) confirmBtn.focus();
+          });
+        }
+
+        const cancelBtn = document.getElementById("cancelRollbackBtn");
+        if (cancelBtn) {
+          cancelBtn.addEventListener("click", () => {
+            state.rollbackStage = "idle";
+            renderInspectorBody(ev);
+            const nextTrigger = document.getElementById("triggerRollbackBtn");
+            if (nextTrigger) nextTrigger.focus();
+          });
+        }
+
+        const confirmBtn = document.getElementById("confirmRollbackBtn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", () => {
+            state.rollbackStage = "verifying";
+            renderInspectorBody(ev);
+            window.setTimeout(() => {
+              ev.rolledBack = true;
+              ev.status = "Resolved";
+              ev.delta = "0%";
+              ev.deltaTone = "good";
+              state.rollbackStage = "done";
+              renderEvents();
+              if (state.selectedEventId === ev.id) {
+                renderInspectorBody(ev);
+              }
+            }, 650);
+          });
+        }
+      }
+
+      function openInspector(eventId, triggerEl) {
+        const ev = state.events.find((item) => item.id === eventId);
+        if (!ev) return;
+        state.selectedEventId = eventId;
+        state.rollbackStage = ev.rolledBack ? "done" : "idle";
+        state.lastTriggerEl = triggerEl || document.activeElement;
+
+        renderInspectorBody(ev);
+        drawerBackdropEl.classList.add("open");
+        drawerBackdropEl.setAttribute("aria-hidden", "false");
+        inspectorDrawerEl.classList.add("open");
+        inspectorDrawerEl.setAttribute("aria-hidden", "false");
+        drawerCloseBtn.focus();
+      }
+
+      function closeInspector() {
+        if (!inspectorDrawerEl.classList.contains("open")) return;
+        drawerBackdropEl.classList.remove("open");
+        drawerBackdropEl.setAttribute("aria-hidden", "true");
+        inspectorDrawerEl.classList.remove("open");
+        inspectorDrawerEl.setAttribute("aria-hidden", "true");
+        state.selectedEventId = null;
+
+        if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === "function" && document.contains(state.lastTriggerEl)) {
+          state.lastTriggerEl.focus();
+        }
+      }
+
+      function syncFilterButtons() {
+        filterButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.category === state.category));
+        });
+      }
+
+      function setSurfaceState(nextState) {
+        state.surfaceState = nextState;
+        stateButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.state === nextState));
+        });
+        renderEvents();
+      }
+
+      function setBilling(mode) {
+        state.billing = mode;
+        billingButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.billing === mode));
+        });
+        document.querySelectorAll(".plan-price").forEach((el) => {
+          el.textContent = mode === "annual" ? el.dataset.annual : el.dataset.monthly;
+        });
+        document.querySelectorAll(".plan-billing-note").forEach((el) => {
+          el.textContent = mode === "annual" ? el.dataset.annual : el.dataset.monthly;
+        });
+      }
+
+      // Event Listeners
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.category;
+          syncFilterButtons();
+          renderEvents();
+        });
+      });
+
+      searchInputEl.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        searchClearEl.classList.toggle("visible", state.search.length > 0);
+        renderEvents();
+      });
+
+      searchClearEl.addEventListener("click", () => {
+        state.search = "";
+        searchInputEl.value = "";
+        searchClearEl.classList.remove("visible");
+        searchInputEl.focus();
+        renderEvents();
+      });
+
+      stateButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setSurfaceState(btn.dataset.state);
+        });
+      });
+
+      inspectIncidentBtn.addEventListener("click", () => {
+        openInspector("inc-0892", inspectIncidentBtn);
+      });
+
+      drawerCloseBtn.addEventListener("click", closeInspector);
+      drawerBackdropEl.addEventListener("click", closeInspector);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && inspectorDrawerEl.classList.contains("open")) {
+          e.preventDefault();
+          closeInspector();
+        }
+      });
+
+      billingButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setBilling(btn.dataset.billing);
+        });
+      });
+
+      planSelectButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plan = btn.dataset.plan;
+          const period = state.billing === "annual" ? "annual billing (20% off)" : "monthly billing";
+          planFeedbackTextEl.textContent =
+            plan === "Hobby"
+              ? "Hobby workspace ready. Free tier selected with up to 500k events/mo and 2 connected services."
+              : plan + " plan selected on " + period + ". Your 14-day workspace trial is ready to provision.";
+          planFeedbackEl.classList.add("visible");
+        });
+      });
+
+      dismissPlanFeedbackEl.addEventListener("click", () => {
+        planFeedbackEl.classList.remove("visible");
+      });
+
+      // Initial render
+      renderEvents();
+    })();
+  </script>
+</body>
+</html>

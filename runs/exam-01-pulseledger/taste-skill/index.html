@@ -1,0 +1,2984 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Pulseledger | Release Verification and Incident Timeline</title>
+  <meta name="description" content="Pulseledger connects production services to track deploys, canary shifts, p99 latency anomalies, and verified rollbacks on one operational timeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f8;
+      --surface-hover: #f3f6fa;
+      --dark-bg: #0b0f17;
+      --dark-surface: #131926;
+      --dark-border: rgba(255, 255, 255, 0.1);
+      --dark-ink: #f3f5f9;
+      --dark-muted: #98a4b8;
+
+      --ink: #0d1117;
+      --ink-secondary: #475467;
+      --ink-muted: #667085;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-line: #3b82f6;
+
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+
+      --crit: #b91c1c;
+      --crit-bg: #fef2f2;
+      --crit-border: #fecaca;
+
+      --resolved: #334155;
+      --resolved-bg: #f1f5f9;
+      --resolved-border: #cbd5e1;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --nav-h: 68px;
+      --wrap-max: 1248px;
+      --gutter: 48px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 0;
+      scroll-behavior: auto;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Equal left and right content edges */
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header Navigation */
+    header.nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: var(--nav-h);
+      background: rgba(248, 249, 251, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand__mark {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav__link {
+      position: relative;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding-block: 4px;
+      transition: color 180ms ease;
+    }
+
+    .nav__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .nav__link:hover,
+    .nav__link:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav__link:hover::after,
+    .nav__link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons: step on hover, press on click */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn--primary:hover {
+      background: #1f2937;
+    }
+
+    .btn--accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn--accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn--secondary:hover {
+      background: var(--surface-hover);
+      border-color: #94a3b8;
+    }
+
+    .btn--danger {
+      background: var(--crit);
+      color: #ffffff;
+    }
+
+    .btn--danger:hover {
+      background: #991b1b;
+    }
+
+    .btn--sm {
+      height: 34px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Entrance animation (runs once on load) */
+    [data-enter] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    body.is-ready [data-enter] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.is-ready [data-enter="2"] {
+      transition-delay: 80ms;
+    }
+
+    body.is-ready [data-enter="3"] {
+      transition-delay: 150ms;
+    }
+
+    /* Sections */
+    main > section {
+      position: relative;
+      padding-block: 112px 88px;
+    }
+
+    section.hero {
+      min-height: 100svh;
+      padding-top: 120px;
+      padding-bottom: 64px;
+      display: flex;
+      align-items: flex-start;
+      background: var(--bg);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .hero__notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(32px, 3.6vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 16ch;
+    }
+
+    .hero__lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 50ch;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero__fact-val {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero__fact-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Live Operational Health App Frame */
+    .app-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(13, 17, 23, 0.04), 0 10px 28px rgba(13, 17, 23, 0.04);
+    }
+
+    .app-frame__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .app-frame__title {
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-frame__meta {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+
+    .health-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .health-kpi {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .health-kpi:last-child {
+      border-right: none;
+    }
+
+    .health-kpi__label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .health-kpi__val {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .health-kpi__delta {
+      font-size: 12px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .delta--ok { color: var(--ok); }
+    .delta--warn { color: var(--warn); }
+    .delta--crit { color: var(--crit); }
+    .delta--flat { color: var(--ink-muted); }
+
+    .telemetry-panel {
+      padding: 18px 18px 20px;
+    }
+
+    .telemetry-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .telemetry-panel__label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .telemetry-panel__range {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .budget-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .budget-bar__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: var(--ink-secondary);
+    }
+
+    .budget-track {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .budget-seg--ok {
+      background: var(--ok);
+      height: 100%;
+    }
+
+    .budget-seg--warn {
+      background: var(--warn);
+      height: 100%;
+    }
+
+    .budget-seg--crit {
+      background: var(--crit);
+      height: 100%;
+    }
+
+    /* Section Headings */
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 66ch;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 2.6vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
+    /* Section 2: Interactive Console */
+    section.console-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      min-height: 100svh;
+    }
+
+    .console-shell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .console-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .pill:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .pill__count {
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .console-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 0 1 240px;
+      min-width: 180px;
+    }
+
+    .search-box__icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-box__input {
+      width: 100%;
+      height: 34px;
+      padding: 0 30px 0 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--ink);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .search-box__input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .search-box__clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .search-box__clear.is-visible {
+      display: inline-flex;
+    }
+
+    .search-box__clear:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    /* Segmented State Switcher */
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .segmented__btn {
+      height: 28px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .segmented__btn:hover {
+      color: var(--ink);
+    }
+
+    .segmented__btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(13, 17, 23, 0.08);
+    }
+
+    /* Outage Alert Banner inside Console */
+    .outage-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--crit-bg);
+      border-bottom: 1px solid var(--crit-border);
+      color: var(--crit);
+      font-size: 14px;
+    }
+
+    .outage-banner.is-visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .outage-banner__main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .outage-banner__pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crit);
+      flex-shrink: 0;
+    }
+
+    /* Event Table */
+    .event-list-head {
+      display: grid;
+      grid-template-columns: 100px minmax(220px, 1.8fr) 110px 130px 120px 135px 86px;
+      gap: 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .event-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+    }
+
+    .event-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+    }
+
+    .event-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 100px minmax(220px, 1.8fr) 110px 130px 120px 135px 86px;
+      gap: 12px;
+      align-items: center;
+      padding: 15px 20px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    .event-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .event-row.is-urgent {
+      background: #fff8f8;
+    }
+
+    .event-row.is-urgent:hover {
+      background: #fef2f2;
+    }
+
+    .event-row.is-selected {
+      background: var(--accent-soft);
+    }
+
+    .event-id {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .event-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .event-title__text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .event-cat {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      width: fit-content;
+    }
+
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge--healthy {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .badge--investigating {
+      color: var(--crit);
+      background: var(--crit-bg);
+      border-color: var(--crit-border);
+    }
+
+    .badge--warning {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .badge--resolved {
+      color: var(--resolved);
+      background: var(--resolved-bg);
+      border-color: var(--resolved-border);
+    }
+
+    .badge--rolledback {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    .event-region {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .event-p99 {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .event-p99__delta {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .event-time {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* Empty Workspace & No-Match States */
+    .console-empty {
+      padding: 56px 24px;
+      text-align: left;
+      background: var(--surface);
+    }
+
+    .console-empty__inner {
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    .console-empty h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .console-empty p {
+      margin: 0 0 20px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .onboard-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .onboard-step {
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .onboard-step__num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .onboard-step__title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .onboard-step__desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .code-snippet {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .console-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Section 3: Dark Band Architecture & Pulsing Diagram */
+    section.architecture {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      min-height: 100svh;
+    }
+
+    section.architecture .section-head p {
+      color: var(--dark-muted);
+    }
+
+    .diagram-card {
+      position: relative;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      overflow: hidden;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      margin-bottom: 36px;
+    }
+
+    .diagram-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .diagram-card__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark-ink);
+    }
+
+    .pause-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--dark-border);
+      background: rgba(11, 15, 23, 0.72);
+      color: var(--dark-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .pause-disc:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Pulsing comet lines (3.2s cycle, restarts on hover/focus) */
+    .dg-pulse {
+      stroke-dasharray: 46 360;
+      stroke-dashoffset: 406;
+      animation: pulseFlow 3.2s linear infinite;
+    }
+
+    .dg-pulse--1 { animation-delay: 0s; }
+    .dg-pulse--2 { animation-delay: 0.34s; }
+    .dg-pulse--3 { animation-delay: 0.68s; }
+    .dg-pulse--in { animation-delay: 0s; }
+
+    .diagram-card.is-paused .dg-pulse {
+      animation-play-state: paused;
+    }
+
+    .diagram-card.is-restarting .dg-pulse {
+      animation: none;
+    }
+
+    @keyframes pulseFlow {
+      0% { stroke-dashoffset: 406; opacity: 0; }
+      8% { opacity: 1; }
+      72% { opacity: 1; }
+      88% { stroke-dashoffset: 0; opacity: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .arch-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .arch-pillar {
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      transition: transform 180ms var(--ease-out), border-color 180ms ease;
+    }
+
+    .arch-pillar:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .arch-pillar h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--dark-ink);
+    }
+
+    .arch-pillar p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--dark-muted);
+      line-height: 1.55;
+    }
+
+    /* Section 4: Pricing */
+    section.pricing {
+      background: var(--bg);
+      min-height: 100svh;
+    }
+
+    .pricing-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .pricing-top .section-head {
+      margin-bottom: 0;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      gap: 4px;
+    }
+
+    .billing-toggle__btn {
+      height: 36px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .billing-toggle__btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .save-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .billing-toggle__btn[aria-pressed="true"] .save-tag {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms var(--ease-out), border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 24px rgba(13, 17, 23, 0.05);
+    }
+
+    .plan-card--featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .plan-card--featured:hover {
+      border-color: var(--accent);
+    }
+
+    .plan-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .plan-card__name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .plan-card__badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .plan-card__price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .plan-card__amount {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .plan-card__unit {
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .plan-card__note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+      min-height: 20px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1 1 auto;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .plan-features svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .plan-status {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--ink);
+      font-size: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-status.is-visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Footer Closing Section */
+    footer.closing {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding-block: 88px 56px;
+    }
+
+    footer.closing > .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .closing-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .closing-cta h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+    }
+
+    .closing-cta .btn--primary {
+      background: #ffffff;
+      color: var(--dark-bg);
+    }
+
+    .closing-cta .btn--primary:hover {
+      background: #e2e8f0;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--dark-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Event Detail Inspector Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 15, 23, 0.48);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(560px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 240ms var(--ease-out);
+      box-shadow: -12px 0 36px rgba(11, 15, 23, 0.14);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .drawer__title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .drawer__close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer__close:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .drawer__body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta-box {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .meta-box__label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-box__val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .drawer-block h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .diff-box {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .diff-box__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 14px;
+      background: #161d2c;
+      border-bottom: 1px solid var(--dark-border);
+      color: var(--dark-muted);
+      font-size: 12px;
+    }
+
+    .diff-lines {
+      margin: 0;
+      padding: 10px 0;
+      overflow-x: auto;
+    }
+
+    .diff-line {
+      display: block;
+      padding: 1px 14px;
+      white-space: pre;
+    }
+
+    .diff-line--del {
+      background: rgba(220, 38, 38, 0.2);
+      color: #fca5a5;
+    }
+
+    .diff-line--add {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .diff-line--ctx {
+      color: #cbd5e1;
+    }
+
+    .trace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trace-row__top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .trace-row__name {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .trace-row__ms {
+      color: var(--ink-secondary);
+    }
+
+    .trace-bar {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .trace-bar__fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+    }
+
+    .trace-bar__fill--hot {
+      background: var(--crit);
+    }
+
+    .trace-bar__fill--warn {
+      background: var(--warn);
+    }
+
+    .drawer__foot {
+      padding: 18px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .rollback-confirm {
+      padding: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .rollback-confirm__actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .rollback-feedback {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    /* Responsive Breakpoints: Tablet (<= 1023px) & Mobile (<= 639px) */
+    @media (max-width: 1023px) {
+      :root {
+        --gutter: 32px;
+      }
+
+      section.hero {
+        padding-top: 104px;
+        min-height: auto;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero h1 {
+        max-width: 22ch;
+      }
+
+      .event-list-head {
+        display: none;
+      }
+
+      .event-row {
+        grid-template-columns: 96px minmax(0, 1fr) auto;
+        grid-template-areas:
+          "id title status"
+          "cat region p99";
+        row-gap: 8px;
+        column-gap: 12px;
+      }
+
+      .event-id { grid-area: id; }
+      .event-title { grid-area: title; }
+      .event-status-cell { grid-area: status; justify-self: end; }
+      .event-cat { grid-area: cat; font-size: 12px; }
+      .event-region { grid-area: region; font-size: 12px; }
+      .event-p99 { grid-area: p99; justify-content: flex-end; }
+      .event-time { display: none; }
+
+      .arch-pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main > section {
+        padding-block: 80px 64px;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 639px) {
+      :root {
+        --gutter: 20px;
+        --nav-h: 60px;
+      }
+
+      .nav__links {
+        display: none;
+      }
+
+      section.hero {
+        padding-top: 88px;
+        padding-bottom: 48px;
+      }
+
+      .hero__facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .hero__fact-val {
+        font-size: 17px;
+      }
+
+      .health-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .health-kpi:nth-child(2) {
+        border-right: none;
+      }
+
+      .health-kpi:nth-child(1),
+      .health-kpi:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .console-toolbar {
+        padding: 14px 14px;
+      }
+
+      .console-controls {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .search-box {
+        flex: 1 1 100%;
+      }
+
+      .segmented {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .segmented__btn {
+        padding: 0 4px;
+        font-size: 11.5px;
+      }
+
+      .event-row {
+        padding: 14px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "title status"
+          "id p99"
+          "cat region";
+      }
+
+      .event-title__text {
+        white-space: normal;
+      }
+
+      .event-region {
+        text-align: right;
+      }
+
+      .onboard-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram-card {
+        padding: 18px;
+      }
+
+      /* Hold diagram pulse still on phone per Taste Skill rules */
+      .dg-pulse {
+        animation: none;
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        opacity: 0.7;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .billing-toggle {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .billing-toggle__btn {
+        justify-content: center;
+        padding: 0 8px;
+        font-size: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      [data-enter] {
+        opacity: 1;
+        transform: none;
+      }
+      .dg-pulse {
+        animation: none;
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        opacity: 0.7;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#hero" class="brand" aria-label="Pulseledger home">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#0d1117"/>
+          <path d="M5.5 12.5H9L10.8 8L13.3 16L15 12.5H18.5" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Pulseledger</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#console" class="nav__link">Console</a>
+        <a href="#architecture" class="nav__link">Verification</a>
+        <a href="#pricing" class="nav__link">Pricing</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="#pricing" class="btn btn--primary btn--sm">Start free tier</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Screen 1: Hero & Operational Summary -->
+    <section class="hero" id="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div class="hero-text" data-enter="1">
+            <p class="hero__notice">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>14 production services verified across 5 regions</span>
+            </p>
+            <h1>Release verification and incident timeline for small engineering teams.</h1>
+            <p class="hero__lead">
+              Pulseledger puts every deploy, canary shift, latency spike, and rollback onto one operational timeline. Inspect the causal diff and trigger a verified rollback in seconds.
+            </p>
+            <div class="hero__actions">
+              <a href="#console" class="btn btn--primary">Inspect live console</a>
+              <a href="#pricing" class="btn btn--secondary">Start free tier</a>
+            </div>
+            <div class="hero__facts">
+              <div>
+                <div class="hero__fact-val mono">14s</div>
+                <div class="hero__fact-label">Median rollback verify</div>
+              </div>
+              <div>
+                <div class="hero__fact-val mono">100%</div>
+                <div class="hero__fact-label">Causal SHA attribution</div>
+              </div>
+              <div>
+                <div class="hero__fact-val mono">$0</div>
+                <div class="hero__fact-label">Hobby tier forever</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-frame" data-enter="2" aria-label="Operational health summary">
+            <div class="app-frame__bar">
+              <span class="app-frame__title">
+                <span class="live-dot" aria-hidden="true"></span>
+                Production Health Summary
+              </span>
+              <span class="app-frame__meta mono" id="heroSyncLabel">eu-west-1, us-east-1, +3</span>
+            </div>
+
+            <div class="health-kpis">
+              <div class="health-kpi">
+                <div class="health-kpi__label">Active services</div>
+                <div class="health-kpi__val mono" id="kpiServices">14 / 14</div>
+                <div class="health-kpi__delta delta--ok">All ingesting</div>
+              </div>
+              <div class="health-kpi">
+                <div class="health-kpi__label">24h deploys</div>
+                <div class="health-kpi__val mono" id="kpiDeploys">38</div>
+                <div class="health-kpi__delta delta--flat">2 canaries live</div>
+              </div>
+              <div class="health-kpi">
+                <div class="health-kpi__label">Current p99</div>
+                <div class="health-kpi__val mono" id="kpiP99">84 ms</div>
+                <div class="health-kpi__delta delta--ok" id="kpiP99Delta">-11% vs baseline</div>
+              </div>
+              <div class="health-kpi">
+                <div class="health-kpi__label">Error budget</div>
+                <div class="health-kpi__val mono" id="kpiBudget">99.4%</div>
+                <div class="health-kpi__delta delta--ok" id="kpiBudgetNote">28d remaining</div>
+              </div>
+            </div>
+
+            <div class="telemetry-panel">
+              <div class="telemetry-panel__head">
+                <span class="telemetry-panel__label">Global p99 Latency (24h window)</span>
+                <span class="telemetry-panel__range mono">SLO threshold: 180 ms</span>
+              </div>
+
+              <svg viewBox="0 0 540 148" width="540" height="148" role="img" aria-label="24-hour p99 latency sparkline showing steady 84 ms baseline and a 612 ms spike from incident inc-0892">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal grid lines -->
+                <line x1="0" y1="24" x2="540" y2="24" stroke="#e2e8f0" stroke-width="1"/>
+                <line x1="0" y1="68" x2="540" y2="68" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="0" y1="114" x2="540" y2="114" stroke="#e2e8f0" stroke-width="1"/>
+
+                <!-- Axis labels -->
+                <text x="4" y="20" fill="#667085" font-size="10" font-family="JetBrains Mono, monospace">600 ms</text>
+                <text x="4" y="64" fill="#667085" font-size="10" font-family="JetBrains Mono, monospace">180 ms SLO</text>
+                <text x="4" y="110" fill="#667085" font-size="10" font-family="JetBrains Mono, monospace">80 ms</text>
+
+                <!-- Area fill -->
+                <path d="M 48 112 L 96 109 L 144 114 L 192 108 L 240 104 L 288 94 L 336 106 L 384 30 L 424 62 L 468 102 L 528 110 L 528 134 L 48 134 Z" fill="url(#sparkFill)"/>
+
+                <!-- Latency line -->
+                <path d="M 48 112 L 96 109 L 144 114 L 192 108 L 240 104 L 288 94 L 336 106 L 384 30 L 424 62 L 468 102 L 528 110" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Anomaly marker -->
+                <circle cx="384" cy="30" r="5" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/>
+                <rect x="394" y="16" width="122" height="22" rx="4" fill="#0d1117"/>
+                <text x="402" y="31" fill="#ffffff" font-size="10.5" font-family="JetBrains Mono, monospace">inc-0892: 612 ms</text>
+
+                <!-- Current point -->
+                <circle cx="528" cy="110" r="4.5" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+
+              <div class="budget-bar">
+                <div class="budget-bar__head">
+                  <span>30-day error budget distribution</span>
+                  <span class="mono">99.4% healthy / 0.4% canary / 0.2% incident</span>
+                </div>
+                <div class="budget-track" aria-hidden="true">
+                  <div class="budget-seg--ok" style="width: 92%"></div>
+                  <div class="budget-seg--warn" style="width: 5%"></div>
+                  <div class="budget-seg--crit" style="width: 3%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Interactive Release & Incident Console -->
+    <section class="console-section" id="console">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Interactive release and incident console</h2>
+          <p>Filter live production events, switch operational states, and inspect causal deploy diffs with verified rollback controls.</p>
+        </div>
+
+        <div class="console-shell" id="consoleShell">
+          <div class="console-toolbar">
+            <div class="filter-pills" role="group" aria-label="Filter events by category" id="categoryFilters">
+              <button type="button" class="pill" data-category="All" aria-pressed="true">
+                All <span class="pill__count mono" data-count="All">6</span>
+              </button>
+              <button type="button" class="pill" data-category="Incidents" aria-pressed="false">
+                Incidents <span class="pill__count mono" data-count="Incidents">2</span>
+              </button>
+              <button type="button" class="pill" data-category="Deploys" aria-pressed="false">
+                Deploys <span class="pill__count mono" data-count="Deploys">2</span>
+              </button>
+              <button type="button" class="pill" data-category="Canary" aria-pressed="false">
+                Canary <span class="pill__count mono" data-count="Canary">2</span>
+              </button>
+            </div>
+
+            <div class="console-controls">
+              <div class="search-box">
+                <label for="eventSearch" class="sr-only">Search events by ID, title, status, or region</label>
+                <svg class="search-box__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" id="eventSearch" class="search-box__input" placeholder="Search ID, service, region..." autocomplete="off">
+                <button type="button" id="clearSearchBtn" class="search-box__clear" aria-label="Clear search">&times;</button>
+              </div>
+
+              <div class="segmented" role="group" aria-label="Console surface state" id="surfaceSwitcher">
+                <button type="button" class="segmented__btn" data-surface="live" aria-pressed="true">Live Stream</button>
+                <button type="button" class="segmented__btn" data-surface="degraded" aria-pressed="false">Degraded Outage</button>
+                <button type="button" class="segmented__btn" data-surface="empty" aria-pressed="false">Empty Workspace</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="outage-banner" id="outageBanner" role="alert">
+            <div class="outage-banner__main">
+              <span class="outage-banner__pulse" aria-hidden="true"></span>
+              <span>Active SEV-1 degradation in us-east-1: Stripe Webhook Queue Saturation at 612 ms p99 (+240%). Rollback target armed.</span>
+            </div>
+            <button type="button" class="btn btn--danger btn--sm" id="outageInspectBtn">Inspect inc-0892</button>
+          </div>
+
+          <div class="event-list-head" id="eventListHead" aria-hidden="true">
+            <span>ID</span>
+            <span>Event</span>
+            <span>Category</span>
+            <span>Status</span>
+            <span>Region</span>
+            <span>p99 Latency</span>
+            <span style="text-align:right">Time</span>
+          </div>
+
+          <ul class="event-list" id="eventList" aria-label="Production release and incident timeline"></ul>
+
+          <div class="console-empty" id="consoleEmpty" hidden>
+            <div class="console-empty__inner" id="consoleEmptyContent"></div>
+          </div>
+
+          <div class="console-footer">
+            <span id="consoleCountText" class="mono">Showing 6 of 6 events</span>
+            <span>Select any row to inspect diff and rollback</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Dark Band Verification Pipeline with Pulsing Diagram -->
+    <section class="architecture" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>One deploy signal, three parallel verification lanes</h2>
+          <p>Every production release enters Pulseledger once. Three parallel checks watch p99 latency, link the causal commit diff, and keep a verified rollback build warm.</p>
+        </div>
+
+        <div class="diagram-card" id="pipelineDiagram" tabindex="0">
+          <div class="diagram-card__top">
+            <span class="diagram-card__title">Release Verification Pipeline</span>
+            <button type="button" class="pause-disc" id="diagramPauseBtn" aria-label="Pause pipeline pulse animation" aria-pressed="false">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" id="pauseIcon">
+                <rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/>
+                <rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>
+              </svg>
+            </button>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 1080 280" width="1080" height="280" role="img" aria-label="Pulseledger pipeline diagram: one production deploy input enters the Pulseledger core and splits into three parallel verification lanes for p99 latency guard, causal diff matching, and rollback arming">
+            <defs>
+              <linearGradient id="cometGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
+                <stop offset="70%" stop-color="#60a5fa" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Base hairline connectors -->
+            <path d="M 244 140 L 420 140" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+            <path d="M 616 140 L 690 140 Q 714 140 714 116 L 714 70 Q 714 48 738 48 L 796 48" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+            <path d="M 616 140 L 796 140" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+            <path d="M 616 140 L 690 140 Q 714 140 714 164 L 714 210 Q 714 232 738 232 L 796 232" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+
+            <!-- Pulsing comet overlays -->
+            <path class="dg-pulse dg-pulse--in" d="M 244 140 L 420 140" fill="none" stroke="url(#cometGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="dg-pulse dg-pulse--1" d="M 616 140 L 690 140 Q 714 140 714 116 L 714 70 Q 714 48 738 48 L 796 48" fill="none" stroke="url(#cometGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="dg-pulse dg-pulse--2" d="M 616 140 L 796 140" fill="none" stroke="url(#cometGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="dg-pulse dg-pulse--3" d="M 616 140 L 690 140 Q 714 140 714 164 L 714 210 Q 714 232 738 232 L 796 232" fill="none" stroke="url(#cometGrad)" stroke-width="2.4" stroke-linecap="round"/>
+
+            <!-- Input Node -->
+            <g transform="translate(24, 102)">
+              <rect width="220" height="76" rx="10" fill="#182032" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <circle cx="24" cy="38" r="5" fill="#3b82f6"/>
+              <text x="42" y="34" fill="#f3f5f9" font-size="14" font-weight="600" font-family="Inter, sans-serif">Production deploy</text>
+              <text x="42" y="54" fill="#98a4b8" font-size="12" font-family="JetBrains Mono, monospace">rel-2409 / SHA 9f4c2a1</text>
+            </g>
+
+            <!-- Center Core Tile -->
+            <g transform="translate(420, 96)">
+              <rect width="196" height="88" rx="12" fill="#0d1117" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="98" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Inter, sans-serif">Pulseledger</text>
+              <text x="98" y="61" text-anchor="middle" fill="#93c5fd" font-size="12" font-family="JetBrains Mono, monospace">14 services synced</text>
+            </g>
+
+            <!-- Lane 1 -->
+            <g transform="translate(796, 14)">
+              <rect width="260" height="68" rx="10" fill="#182032" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <circle cx="22" cy="34" r="4.5" fill="#10b981"/>
+              <text x="38" y="30" fill="#f3f5f9" font-size="14" font-weight="600" font-family="Inter, sans-serif">p99 latency guard</text>
+              <text x="38" y="49" fill="#98a4b8" font-size="12" font-family="JetBrains Mono, monospace">84 ms baseline (-11%)</text>
+            </g>
+
+            <!-- Lane 2 -->
+            <g transform="translate(796, 106)">
+              <rect width="260" height="68" rx="10" fill="#182032" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <circle cx="22" cy="34" r="4.5" fill="#60a5fa"/>
+              <text x="38" y="30" fill="#f3f5f9" font-size="14" font-weight="600" font-family="Inter, sans-serif">Causal diff match</text>
+              <text x="38" y="49" fill="#98a4b8" font-size="12" font-family="JetBrains Mono, monospace">2 files isolated</text>
+            </g>
+
+            <!-- Lane 3 -->
+            <g transform="translate(796, 198)">
+              <rect width="260" height="68" rx="10" fill="#182032" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <circle cx="22" cy="34" r="4.5" fill="#f59e0b"/>
+              <text x="38" y="30" fill="#f3f5f9" font-size="14" font-weight="600" font-family="Inter, sans-serif">Rollback arming</text>
+              <text x="38" y="49" fill="#98a4b8" font-size="12" font-family="JetBrains Mono, monospace">14s verified switch</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="arch-pillars">
+          <div class="arch-pillar">
+            <h3>Zero-agent webhook ingest</h3>
+            <p>Connect GitHub Actions, GitLab CI, and Datadog or OpenTelemetry webhooks in under five minutes without sidecar containers.</p>
+          </div>
+          <div class="arch-pillar">
+            <h3>Deterministic diff linking</h3>
+            <p>Each latency anomaly maps directly to the exact release SHA and modified handler so on-call engineers skip log hunting.</p>
+          </div>
+          <div class="arch-pillar">
+            <h3>Verified rollback checks</h3>
+            <p>Triggering a rollback shifts traffic to the last green artifact and confirms p99 recovery before closing the incident.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Pricing & Plan Switcher -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="pricing-top">
+          <div class="section-head">
+            <h2>Predictable plans for engineering teams</h2>
+            <p>Start free on Hobby and upgrade when your services need team routing, longer retention, or SAML SSO.</p>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing interval">
+            <button type="button" class="billing-toggle__btn" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="billing-toggle__btn" data-billing="annual" aria-pressed="false">
+              Annual <span class="save-tag">Save 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Hobby -->
+          <article class="plan-card">
+            <div class="plan-card__head">
+              <h3 class="plan-card__name">Hobby</h3>
+            </div>
+            <div class="plan-card__price">
+              <span class="plan-card__amount mono" data-plan-price="hobby">$0</span>
+              <span class="plan-card__unit">/ mo</span>
+            </div>
+            <p class="plan-card__note" data-plan-note="hobby">Free for solo projects and side services</p>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Up to 500k events per month</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>2 production services</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>7-day event retention</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn--secondary" data-select-plan="Hobby">Start Hobby tier</button>
+          </article>
+
+          <!-- Team -->
+          <article class="plan-card plan-card--featured">
+            <div class="plan-card__head">
+              <h3 class="plan-card__name">Team</h3>
+              <span class="plan-card__badge">Most popular</span>
+            </div>
+            <div class="plan-card__price">
+              <span class="plan-card__amount mono" data-plan-price="team">$48</span>
+              <span class="plan-card__unit">/ mo</span>
+            </div>
+            <p class="plan-card__note" data-plan-note="team">Billed monthly, cancel anytime</p>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Up to 10M events per month</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Unlimited services</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Slack and PagerDuty routing</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>1-click verified rollback</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn--accent" data-select-plan="Team">Start Team trial</button>
+          </article>
+
+          <!-- Scale -->
+          <article class="plan-card">
+            <div class="plan-card__head">
+              <h3 class="plan-card__name">Scale</h3>
+            </div>
+            <div class="plan-card__price">
+              <span class="plan-card__amount mono" data-plan-price="scale">$160</span>
+              <span class="plan-card__unit">/ mo</span>
+            </div>
+            <p class="plan-card__note" data-plan-note="scale">Billed monthly, volume SLA included</p>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>100M events per month</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>SAML SSO and SCIM roles</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Audit exports (CSV and JSONL)</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Dedicated retention window</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn--secondary" data-select-plan="Scale">Choose Scale plan</button>
+          </article>
+        </div>
+
+        <div class="plan-status" id="planStatus" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing & Footer -->
+  <footer class="closing">
+    <div class="wrap">
+      <div class="closing-cta">
+        <h2>Ship releases with a verified rollback already armed.</h2>
+        <a href="#pricing" class="btn btn--primary">Start free tier</a>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a href="#hero">Overview</a>
+          <a href="#console">Console</a>
+          <a href="#architecture">Verification</a>
+          <a href="#pricing">Pricing</a>
+          <a href="mailto:ops@pulseledger.example">ops@pulseledger.example</a>
+        </div>
+        <div>Farringdon Road, Clerkenwell &middot; Pulseledger</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Event Detail Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="eventDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer__head">
+      <div>
+        <div class="drawer__eyebrow">
+          <span class="mono" id="drawerId"></span>
+          <span id="drawerStatusBadge"></span>
+        </div>
+        <h3 class="drawer__title" id="drawerTitle"></h3>
+      </div>
+      <button type="button" class="drawer__close" id="drawerCloseBtn" aria-label="Close event inspector">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__body" id="drawerBody"></div>
+
+    <div class="drawer__foot" id="drawerFoot"></div>
+  </aside>
+
+  <div class="sr-only" id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Initial 6 production events
+      const initialEvents = [
+        {
+          id: 'rel-2409',
+          title: 'Checkout API v2.18.4',
+          category: 'Deploys',
+          status: 'Healthy',
+          region: 'eu-west-1',
+          p99: '84 ms',
+          p99Ms: 84,
+          delta: '-11%',
+          deltaTone: 'ok',
+          time: '14m ago',
+          sha: '9f4c2a1',
+          prevBuild: 'v2.18.3 (4d1b8e0)',
+          author: 'm.patel',
+          file: 'services/checkout/pool.ts',
+          diff: [
+            { type: 'ctx', text: '  export const dbPool = createPool({' },
+            { type: 'del', text: '-   idleTimeoutMs: 12000,' },
+            { type: 'add', text: '+   idleTimeoutMs: 30000,' },
+            { type: 'add', text: '+   statementTimeoutMs: 4500,' },
+            { type: 'ctx', text: '    maxConnections: 24' }
+          ],
+          traces: [
+            { name: 'Edge TLS and routing', ms: 18, pct: 21, tone: 'ok' },
+            { name: 'Session token verify', ms: 14, pct: 17, tone: 'ok' },
+            { name: 'Postgres checkout write', ms: 38, pct: 45, tone: 'ok' },
+            { name: 'Receipt serialize', ms: 14, pct: 17, tone: 'ok' }
+          ]
+        },
+        {
+          id: 'inc-0892',
+          title: 'Stripe Webhook Queue Saturation',
+          category: 'Incidents',
+          status: 'Investigating',
+          region: 'us-east-1',
+          p99: '612 ms',
+          p99Ms: 612,
+          delta: '+240%',
+          deltaTone: 'crit',
+          time: '23m ago',
+          sha: 'e71a9c4',
+          prevBuild: 'v4.9.1 (8a3c0f2)',
+          author: 'd.okonkwo',
+          file: 'workers/stripe/consumer.ts',
+          diff: [
+            { type: 'ctx', text: '  async function drainBatch(events: WebhookEvent[]) {' },
+            { type: 'del', text: '-   await Promise.all(events.map(handleEvent));' },
+            { type: 'add', text: '+   for (const evt of events) {' },
+            { type: 'add', text: '+     await handleEvent(evt); // serial lock contention' },
+            { type: 'add', text: '+   }' }
+          ],
+          traces: [
+            { name: 'Webhook ingress parse', ms: 24, pct: 4, tone: 'ok' },
+            { name: 'Redis queue wait', ms: 418, pct: 68, tone: 'hot' },
+            { name: 'Invoice ledger lock', ms: 136, pct: 22, tone: 'warn' },
+            { name: 'ACK response flush', ms: 34, pct: 6, tone: 'ok' }
+          ]
+        },
+        {
+          id: 'can-1104',
+          title: 'Search Ranker Canary (15% traffic)',
+          category: 'Canary',
+          status: 'Warning',
+          region: 'global',
+          p99: '198 ms',
+          p99Ms: 198,
+          delta: '+34%',
+          deltaTone: 'warn',
+          time: '41m ago',
+          sha: '3b8d5f0',
+          prevBuild: 'v1.12.0 (c20e71a)',
+          author: 'r.chen',
+          file: 'services/search/rerank.go',
+          diff: [
+            { type: 'ctx', text: '  func ScoreCandidates(q Query, docs []Doc) []Doc {' },
+            { type: 'del', text: '-   limit := min(len(docs), 40)' },
+            { type: 'add', text: '+   limit := min(len(docs), 120)' },
+            { type: 'ctx', text: '    return rerankTopK(q, docs[:limit])' }
+          ],
+          traces: [
+            { name: 'Query tokenize', ms: 16, pct: 8, tone: 'ok' },
+            { name: 'BM25 candidate fetch', ms: 44, pct: 22, tone: 'ok' },
+            { name: 'Top-120 neural rerank', ms: 118, pct: 60, tone: 'warn' },
+            { name: 'Snippet hydrate', ms: 20, pct: 10, tone: 'ok' }
+          ]
+        },
+        {
+          id: 'rel-2408',
+          title: 'Auth Token Signer Key Rotation',
+          category: 'Deploys',
+          status: 'Healthy',
+          region: 'ap-south-1',
+          p99: '62 ms',
+          p99Ms: 62,
+          delta: '-4%',
+          deltaTone: 'ok',
+          time: '1h ago',
+          sha: '5a2e0d9',
+          prevBuild: 'v3.4.0 (19b4c8e)',
+          author: 'k.sato',
+          file: 'services/auth/jwks.ts',
+          diff: [
+            { type: 'ctx', text: '  export const keySet = loadKeys({' },
+            { type: 'del', text: '-   activeKid: "kid-2026-q3",' },
+            { type: 'add', text: '+   activeKid: "kid-2026-q4",' },
+            { type: 'ctx', text: '    verifyFallback: true' }
+          ],
+          traces: [
+            { name: 'JWKS memory lookup', ms: 8, pct: 13, tone: 'ok' },
+            { name: 'Ed25519 sign', ms: 22, pct: 35, tone: 'ok' },
+            { name: 'Session store write', ms: 24, pct: 39, tone: 'ok' },
+            { name: 'Header encode', ms: 8, pct: 13, tone: 'ok' }
+          ]
+        },
+        {
+          id: 'inc-0891',
+          title: 'Edge Cache Purge Storm (Resolved)',
+          category: 'Incidents',
+          status: 'Resolved',
+          region: 'eu-central-1',
+          p99: '115 ms',
+          p99Ms: 115,
+          delta: '0%',
+          deltaTone: 'flat',
+          time: '3h ago',
+          sha: '7c91e3b',
+          prevBuild: 'v2.6.8 (0f82d4a)',
+          author: 'h.lindqvist',
+          file: 'edge/cache/purge.ts',
+          diff: [
+            { type: 'ctx', text: '  export function schedulePurge(tags: string[]) {' },
+            { type: 'del', text: '-   return purgeImmediate(tags);' },
+            { type: 'add', text: '+   return purgeDebounced(tags, { windowMs: 2500 });' },
+            { type: 'ctx', text: '  }' }
+          ],
+          traces: [
+            { name: 'CDN POP routing', ms: 21, pct: 18, tone: 'ok' },
+            { name: 'Origin shield fetch', ms: 58, pct: 50, tone: 'ok' },
+            { name: 'Cache revalidation', ms: 26, pct: 23, tone: 'ok' },
+            { name: 'Response compress', ms: 10, pct: 9, tone: 'ok' }
+          ]
+        },
+        {
+          id: 'can-1103',
+          title: 'Billing Ledger Read-Replica Shift',
+          category: 'Canary',
+          status: 'Healthy',
+          region: 'us-west-2',
+          p99: '71 ms',
+          p99Ms: 71,
+          delta: '-18%',
+          deltaTone: 'ok',
+          time: '5h ago',
+          sha: '8d14f6c',
+          prevBuild: 'v5.1.1 (a03c5d1)',
+          author: 'l.alvarez',
+          file: 'services/billing/replica.ts',
+          diff: [
+            { type: 'ctx', text: '  export const readRoute = {' },
+            { type: 'del', text: '-   replicaWeight: 0.25,' },
+            { type: 'add', text: '+   replicaWeight: 0.50,' },
+            { type: 'ctx', text: '    maxLagMs: 120' }
+          ],
+          traces: [
+            { name: 'Router weight select', ms: 7, pct: 10, tone: 'ok' },
+            { name: 'Read-replica query', ms: 41, pct: 58, tone: 'ok' },
+            { name: 'Balance aggregate', ms: 15, pct: 21, tone: 'ok' },
+            { name: 'JSON serialize', ms: 8, pct: 11, tone: 'ok' }
+          ]
+        }
+      ];
+
+      const state = {
+        events: initialEvents.map(function (ev) { return Object.assign({ rolledBack: false }, ev); }),
+        category: 'All',
+        query: '',
+        surface: 'live', // 'live' | 'degraded' | 'empty'
+        billing: 'monthly', // 'monthly' | 'annual'
+        selectedId: null,
+        confirmingRollback: false,
+        verifyingRollback: false,
+        lastTriggerEl: null
+      };
+
+      const els = {
+        categoryFilters: document.getElementById('categoryFilters'),
+        eventSearch: document.getElementById('eventSearch'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        surfaceSwitcher: document.getElementById('surfaceSwitcher'),
+        outageBanner: document.getElementById('outageBanner'),
+        outageInspectBtn: document.getElementById('outageInspectBtn'),
+        eventListHead: document.getElementById('eventListHead'),
+        eventList: document.getElementById('eventList'),
+        consoleEmpty: document.getElementById('consoleEmpty'),
+        consoleEmptyContent: document.getElementById('consoleEmptyContent'),
+        consoleCountText: document.getElementById('consoleCountText'),
+        drawerBackdrop: document.getElementById('drawerBackdrop'),
+        eventDrawer: document.getElementById('eventDrawer'),
+        drawerCloseBtn: document.getElementById('drawerCloseBtn'),
+        drawerId: document.getElementById('drawerId'),
+        drawerStatusBadge: document.getElementById('drawerStatusBadge'),
+        drawerTitle: document.getElementById('drawerTitle'),
+        drawerBody: document.getElementById('drawerBody'),
+        drawerFoot: document.getElementById('drawerFoot'),
+        liveAnnouncer: document.getElementById('liveAnnouncer'),
+        pipelineDiagram: document.getElementById('pipelineDiagram'),
+        diagramPauseBtn: document.getElementById('diagramPauseBtn'),
+        pauseIcon: document.getElementById('pauseIcon'),
+        planStatus: document.getElementById('planStatus'),
+        kpiServices: document.getElementById('kpiServices'),
+        kpiP99: document.getElementById('kpiP99'),
+        kpiP99Delta: document.getElementById('kpiP99Delta'),
+        kpiBudget: document.getElementById('kpiBudget'),
+        kpiBudgetNote: document.getElementById('kpiBudgetNote')
+      };
+
+      function announce(msg) {
+        els.liveAnnouncer.textContent = '';
+        window.setTimeout(function () {
+          els.liveAnnouncer.textContent = msg;
+        }, 20);
+      }
+
+      function badgeClassFor(status) {
+        const s = status.toLowerCase();
+        if (s === 'healthy') return 'badge badge--healthy';
+        if (s === 'investigating') return 'badge badge--investigating';
+        if (s === 'warning') return 'badge badge--warning';
+        if (s === 'rolled back') return 'badge badge--rolledback';
+        return 'badge badge--resolved';
+      }
+
+      function deltaClassFor(tone) {
+        if (tone === 'ok') return 'delta--ok';
+        if (tone === 'warn') return 'delta--warn';
+        if (tone === 'crit') return 'delta--crit';
+        return 'delta--flat';
+      }
+
+      function getWorkingEvents() {
+        if (state.surface === 'empty') return [];
+        const list = state.events.slice();
+        if (state.surface === 'degraded') {
+          const priority = { Investigating: 0, Warning: 1, 'Rolled back': 2, Resolved: 3, Healthy: 4 };
+          list.sort(function (a, b) {
+            return (priority[a.status] ?? 5) - (priority[b.status] ?? 5);
+          });
+        }
+        return list;
+      }
+
+      function updateCounts(baseEvents) {
+        const counts = { All: baseEvents.length, Incidents: 0, Deploys: 0, Canary: 0 };
+        baseEvents.forEach(function (ev) {
+          if (counts[ev.category] !== undefined) counts[ev.category] += 1;
+        });
+        Object.keys(counts).forEach(function (cat) {
+          const span = els.categoryFilters.querySelector('[data-count="' + cat + '"]');
+          if (span) span.textContent = String(counts[cat]);
+        });
+      }
+
+      function updateHeroSummary() {
+        if (state.surface === 'degraded') {
+          els.kpiServices.textContent = '13 / 14';
+          els.kpiP99.textContent = '612 ms';
+          els.kpiP99Delta.textContent = '+240% spike active';
+          els.kpiP99Delta.className = 'health-kpi__delta delta--crit';
+          els.kpiBudget.textContent = '98.1%';
+          els.kpiBudgetNote.textContent = 'Burn rate 4.2x';
+          els.kpiBudgetNote.className = 'health-kpi__delta delta--crit';
+        } else if (state.surface === 'empty') {
+          els.kpiServices.textContent = '0 / 0';
+          els.kpiP99.textContent = '0 ms';
+          els.kpiP99Delta.textContent = 'Awaiting ingest';
+          els.kpiP99Delta.className = 'health-kpi__delta delta--flat';
+          els.kpiBudget.textContent = '100%';
+          els.kpiBudgetNote.textContent = 'No events yet';
+          els.kpiBudgetNote.className = 'health-kpi__delta delta--flat';
+        } else {
+          els.kpiServices.textContent = '14 / 14';
+          els.kpiP99.textContent = '84 ms';
+          els.kpiP99Delta.textContent = '-11% vs baseline';
+          els.kpiP99Delta.className = 'health-kpi__delta delta--ok';
+          els.kpiBudget.textContent = '99.4%';
+          els.kpiBudgetNote.textContent = '28d remaining';
+          els.kpiBudgetNote.className = 'health-kpi__delta delta--ok';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderConsole() {
+        const baseEvents = getWorkingEvents();
+        updateCounts(baseEvents);
+        updateHeroSummary();
+
+        const hasOutage = state.surface === 'degraded';
+        els.outageBanner.classList.toggle('is-visible', hasOutage);
+
+        if (state.surface === 'empty') {
+          els.eventListHead.style.display = 'none';
+          els.eventList.innerHTML = '';
+          els.consoleEmpty.hidden = false;
+          els.consoleCountText.textContent = 'Showing 0 of 0 events';
+          els.consoleEmptyContent.innerHTML =
+            '<h3>Connect your first production service</h3>' +
+            '<p>Send deploy webhooks and p99 latency telemetry to populate your operational timeline in under five minutes.</p>' +
+            '<div class="onboard-steps">' +
+              '<div class="onboard-step">' +
+                '<div class="onboard-step__num mono">01</div>' +
+                '<div class="onboard-step__title">Add CI webhook</div>' +
+                '<p class="onboard-step__desc">Post release SHA and region from GitHub Actions or GitLab CI.</p>' +
+              '</div>' +
+              '<div class="onboard-step">' +
+                '<div class="onboard-step__num mono">02</div>' +
+                '<div class="onboard-step__title">Stream p99 metrics</div>' +
+                '<p class="onboard-step__desc">Forward OpenTelemetry or Prometheus latency histograms.</p>' +
+              '</div>' +
+              '<div class="onboard-step">' +
+                '<div class="onboard-step__num mono">03</div>' +
+                '<div class="onboard-step__title">Arm rollback hook</div>' +
+                '<p class="onboard-step__desc">Register your deployment rollback endpoint for verified switches.</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="code-snippet mono"><span>curl -X POST https://ingest.pulseledger.example/v1/deploys -H "Authorization: Bearer pl_live_demo"</span></div>' +
+            '<button type="button" class="btn btn--primary btn--sm" id="loadSampleBtn">Load sample telemetry</button>';
+
+          const loadBtn = document.getElementById('loadSampleBtn');
+          if (loadBtn) {
+            loadBtn.addEventListener('click', function () {
+              setSurface('live');
+              announce('Loaded 6 sample production events.');
+            });
+          }
+          return;
+        }
+
+        const q = state.query.trim().toLowerCase();
+        const filtered = baseEvents.filter(function (ev) {
+          const catMatch = state.category === 'All' || ev.category === state.category;
+          if (!catMatch) return false;
+          if (!q) return true;
+          const hay = (ev.id + ' ' + ev.title + ' ' + ev.category + ' ' + ev.status + ' ' + ev.region + ' ' + ev.p99).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        els.consoleCountText.textContent = 'Showing ' + filtered.length + ' of ' + baseEvents.length + ' events';
+
+        if (filtered.length === 0) {
+          els.eventListHead.style.display = 'none';
+          els.eventList.innerHTML = '';
+          els.consoleEmpty.hidden = false;
+          els.consoleEmptyContent.innerHTML =
+            '<h3>No matching production events</h3>' +
+            '<p>No rows match category "' + escapeHtml(state.category) + '" and query "' + escapeHtml(state.query) + '".</p>' +
+            '<button type="button" class="btn btn--secondary btn--sm" id="resetFiltersBtn">Reset filters</button>';
+
+          const resetBtn = document.getElementById('resetFiltersBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              state.category = 'All';
+              state.query = '';
+              els.eventSearch.value = '';
+              els.clearSearchBtn.classList.remove('is-visible');
+              syncCategoryButtons();
+              renderConsole();
+            });
+          }
+          return;
+        }
+
+        els.consoleEmpty.hidden = true;
+        els.eventListHead.style.display = '';
+
+        els.eventList.innerHTML = filtered.map(function (ev) {
+          const isUrgent = state.surface === 'degraded' && (ev.status === 'Investigating' || ev.status === 'Warning');
+          const isSelected = state.selectedId === ev.id;
+          return (
+            '<li class="event-item">' +
+              '<button type="button" class="event-row' +
+                (isUrgent ? ' is-urgent' : '') +
+                (isSelected ? ' is-selected' : '') +
+                '" data-event-id="' + escapeHtml(ev.id) + '" aria-label="Inspect ' + escapeHtml(ev.id) + ' ' + escapeHtml(ev.title) + '">' +
+                '<span class="event-id mono">' + escapeHtml(ev.id) + '</span>' +
+                '<span class="event-title"><span class="event-title__text">' + escapeHtml(ev.title) + '</span></span>' +
+                '<span class="event-cat">' + escapeHtml(ev.category) + '</span>' +
+                '<span class="event-status-cell"><span class="' + badgeClassFor(ev.status) + '">' + escapeHtml(ev.status) + '</span></span>' +
+                '<span class="event-region mono">' + escapeHtml(ev.region) + '</span>' +
+                '<span class="event-p99 mono">' + escapeHtml(ev.p99) + ' <span class="event-p99__delta ' + deltaClassFor(ev.deltaTone) + '">(' + escapeHtml(ev.delta) + ')</span></span>' +
+                '<span class="event-time mono">' + escapeHtml(ev.time) + '</span>' +
+              '</button>' +
+            '</li>'
+          );
+        }).join('');
+      }
+
+      function syncCategoryButtons() {
+        const btns = els.categoryFilters.querySelectorAll('.pill');
+        btns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
+        });
+      }
+
+      function setSurface(surface) {
+        state.surface = surface;
+        const btns = els.surfaceSwitcher.querySelectorAll('.segmented__btn');
+        btns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.surface === surface));
+        });
+        renderConsole();
+      }
+
+      // Inspector Drawer
+      function renderDrawer() {
+        const ev = state.events.find(function (item) { return item.id === state.selectedId; });
+        if (!ev) return;
+
+        els.drawerId.textContent = ev.id;
+        els.drawerStatusBadge.innerHTML = '<span class="' + badgeClassFor(ev.status) + '">' + escapeHtml(ev.status) + '</span>';
+        els.drawerTitle.textContent = ev.title;
+
+        const diffHtml = ev.diff.map(function (line) {
+          return '<span class="diff-line diff-line--' + line.type + '">' + escapeHtml(line.text) + '</span>';
+        }).join('');
+
+        const traceHtml = ev.traces.map(function (span) {
+          const fillClass = span.tone === 'hot' ? 'trace-bar__fill trace-bar__fill--hot'
+            : span.tone === 'warn' ? 'trace-bar__fill trace-bar__fill--warn'
+            : 'trace-bar__fill';
+          return (
+            '<div class="trace-row">' +
+              '<div class="trace-row__top">' +
+                '<span class="trace-row__name">' + escapeHtml(span.name) + '</span>' +
+                '<span class="trace-row__ms mono">' + span.ms + ' ms (' + span.pct + '%)</span>' +
+              '</div>' +
+              '<div class="trace-bar"><div class="' + fillClass + '" style="width:' + span.pct + '%"></div></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        els.drawerBody.innerHTML =
+          '<div class="meta-grid">' +
+            '<div class="meta-box"><div class="meta-box__label">Region</div><div class="meta-box__val mono">' + escapeHtml(ev.region) + '</div></div>' +
+            '<div class="meta-box"><div class="meta-box__label">p99 Latency</div><div class="meta-box__val mono">' + escapeHtml(ev.p99) + ' (' + escapeHtml(ev.delta) + ')</div></div>' +
+            '<div class="meta-box"><div class="meta-box__label">Commit SHA</div><div class="meta-box__val mono">' + escapeHtml(ev.sha) + ' by ' + escapeHtml(ev.author) + '</div></div>' +
+            '<div class="meta-box"><div class="meta-box__label">Rollback Target</div><div class="meta-box__val mono">' + escapeHtml(ev.prevBuild) + '</div></div>' +
+          '</div>' +
+          '<div class="drawer-block">' +
+            '<h4>Suspect Deploy Diff</h4>' +
+            '<div class="diff-box">' +
+              '<div class="diff-box__head mono"><span>' + escapeHtml(ev.file) + '</span><span>SHA ' + escapeHtml(ev.sha) + '</span></div>' +
+              '<pre class="diff-lines mono">' + diffHtml + '</pre>' +
+            '</div>' +
+          '</div>' +
+          '<div class="drawer-block">' +
+            '<h4>Latency Trace Breakdown</h4>' +
+            '<div class="trace-list">' + traceHtml + '</div>' +
+          '</div>';
+
+        if (ev.rolledBack) {
+          els.drawerFoot.innerHTML =
+            '<div class="rollback-feedback" role="status">' +
+              'Verified rollback completed to ' + escapeHtml(ev.prevBuild) + '. p99 latency stabilized at ' + escapeHtml(ev.p99) + '.' +
+            '</div>';
+        } else if (state.verifyingRollback) {
+          els.drawerFoot.innerHTML =
+            '<button type="button" class="btn btn--primary" style="width:100%" disabled>Verifying rollback to ' + escapeHtml(ev.prevBuild) + '...</button>';
+        } else if (state.confirmingRollback) {
+          els.drawerFoot.innerHTML =
+            '<div class="rollback-confirm">' +
+              '<strong>Confirm verified rollback</strong> for <span class="mono">' + escapeHtml(ev.id) + '</span>? Traffic in <span class="mono">' + escapeHtml(ev.region) + '</span> will shift to <span class="mono">' + escapeHtml(ev.prevBuild) + '</span>.' +
+              '<div class="rollback-confirm__actions">' +
+                '<button type="button" class="btn btn--danger btn--sm" id="confirmRollbackBtn">Confirm rollback</button>' +
+                '<button type="button" class="btn btn--secondary btn--sm" id="cancelRollbackBtn">Cancel</button>' +
+              '</div>' +
+            '</div>';
+
+          document.getElementById('confirmRollbackBtn').addEventListener('click', executeRollback);
+          document.getElementById('cancelRollbackBtn').addEventListener('click', function () {
+            state.confirmingRollback = false;
+            renderDrawer();
+          });
+        } else {
+          els.drawerFoot.innerHTML =
+            '<button type="button" class="btn btn--danger" id="triggerRollbackBtn" style="width:100%">Trigger Verified Rollback</button>';
+          document.getElementById('triggerRollbackBtn').addEventListener('click', function () {
+            state.confirmingRollback = true;
+            renderDrawer();
+            const confirmBtn = document.getElementById('confirmRollbackBtn');
+            if (confirmBtn) confirmBtn.focus();
+          });
+        }
+      }
+
+      function executeRollback() {
+        const ev = state.events.find(function (item) { return item.id === state.selectedId; });
+        if (!ev) return;
+
+        state.confirmingRollback = false;
+        state.verifyingRollback = true;
+        renderDrawer();
+        announce('Verifying rollback for ' + ev.id);
+
+        window.setTimeout(function () {
+          state.verifyingRollback = false;
+          ev.rolledBack = true;
+          ev.status = 'Rolled back';
+          ev.p99 = '79 ms';
+          ev.p99Ms = 79;
+          ev.delta = '-14%';
+          ev.deltaTone = 'ok';
+          renderConsole();
+          renderDrawer();
+          announce('Rollback verified for ' + ev.id + '. Latency returned to 79 milliseconds.');
+        }, 650);
+      }
+
+      function openDrawer(eventId, triggerEl) {
+        state.selectedId = eventId;
+        state.confirmingRollback = false;
+        state.verifyingRollback = false;
+        state.lastTriggerEl = triggerEl || document.activeElement;
+
+        els.drawerBackdrop.hidden = false;
+        els.eventDrawer.hidden = false;
+        renderConsole();
+        renderDrawer();
+
+        requestAnimationFrame(function () {
+          els.drawerBackdrop.classList.add('is-open');
+          els.eventDrawer.classList.add('is-open');
+          els.drawerCloseBtn.focus();
+        });
+      }
+
+      function closeDrawer() {
+        if (els.eventDrawer.hidden) return;
+        els.drawerBackdrop.classList.remove('is-open');
+        els.eventDrawer.classList.remove('is-open');
+        state.selectedId = null;
+        state.confirmingRollback = false;
+        state.verifyingRollback = false;
+        renderConsole();
+
+        window.setTimeout(function () {
+          els.drawerBackdrop.hidden = true;
+          els.eventDrawer.hidden = true;
+          if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === 'function') {
+            state.lastTriggerEl.focus();
+          }
+        }, 200);
+      }
+
+      // Event Listeners
+      els.categoryFilters.addEventListener('click', function (e) {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        state.category = btn.dataset.category;
+        syncCategoryButtons();
+        renderConsole();
+      });
+
+      els.eventSearch.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        els.clearSearchBtn.classList.toggle('is-visible', state.query.length > 0);
+        renderConsole();
+      });
+
+      els.clearSearchBtn.addEventListener('click', function () {
+        state.query = '';
+        els.eventSearch.value = '';
+        els.clearSearchBtn.classList.remove('is-visible');
+        els.eventSearch.focus();
+        renderConsole();
+      });
+
+      els.surfaceSwitcher.addEventListener('click', function (e) {
+        const btn = e.target.closest('.segmented__btn');
+        if (!btn) return;
+        setSurface(btn.dataset.surface);
+      });
+
+      els.outageInspectBtn.addEventListener('click', function () {
+        openDrawer('inc-0892', els.outageInspectBtn);
+      });
+
+      els.eventList.addEventListener('click', function (e) {
+        const row = e.target.closest('.event-row');
+        if (!row) return;
+        openDrawer(row.dataset.eventId, row);
+      });
+
+      els.drawerCloseBtn.addEventListener('click', closeDrawer);
+      els.drawerBackdrop.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !els.eventDrawer.hidden) {
+          e.preventDefault();
+          closeDrawer();
+        }
+      });
+
+      // Diagram hover/focus restart + pause disc
+      let diagramPaused = false;
+      function restartDiagramPulse() {
+        if (diagramPaused) return;
+        els.pipelineDiagram.classList.add('is-restarting');
+        void els.pipelineDiagram.offsetWidth;
+        els.pipelineDiagram.classList.remove('is-restarting');
+      }
+
+      els.pipelineDiagram.addEventListener('mouseenter', restartDiagramPulse);
+      els.pipelineDiagram.addEventListener('focus', restartDiagramPulse);
+
+      els.diagramPauseBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        diagramPaused = !diagramPaused;
+        els.pipelineDiagram.classList.toggle('is-paused', diagramPaused);
+        els.diagramPauseBtn.setAttribute('aria-pressed', String(diagramPaused));
+        els.diagramPauseBtn.setAttribute('aria-label', diagramPaused ? 'Play pipeline pulse animation' : 'Pause pipeline pulse animation');
+        els.pauseIcon.innerHTML = diagramPaused
+          ? '<path d="M3 2l7.5 4L3 10V2z"/>'
+          : '<rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>';
+      });
+
+      // Pricing Billing Switcher
+      const pricingData = {
+        monthly: {
+          hobby: { price: '$0', note: 'Free for solo projects and side services' },
+          team: { price: '$48', note: 'Billed monthly, cancel anytime' },
+          scale: { price: '$160', note: 'Billed monthly, volume SLA included' }
+        },
+        annual: {
+          hobby: { price: '$0', note: 'Free for solo projects and side services' },
+          team: { price: '$38', note: 'Billed annually ($456 / yr), save 20%' },
+          scale: { price: '$128', note: 'Billed annually ($1,536 / yr), save 20%' }
+        }
+      };
+
+      const billingButtons = document.querySelectorAll('[data-billing]');
+      billingButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.billing = btn.dataset.billing;
+          billingButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.billing === state.billing));
+          });
+          const data = pricingData[state.billing];
+          Object.keys(data).forEach(function (plan) {
+            const priceEl = document.querySelector('[data-plan-price="' + plan + '"]');
+            const noteEl = document.querySelector('[data-plan-note="' + plan + '"]');
+            if (priceEl) priceEl.textContent = data[plan].price;
+            if (noteEl) noteEl.textContent = data[plan].note;
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-select-plan]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const planName = btn.dataset.selectPlan;
+          const key = planName.toLowerCase();
+          const price = pricingData[state.billing][key].price;
+          const billingLabel = state.billing === 'annual' ? 'billed annually' : 'billed monthly';
+          els.planStatus.innerHTML =
+            '<span><strong>' + escapeHtml(planName) + ' plan selected</strong> (' + escapeHtml(price) + ' / mo ' + billingLabel + '). Workspace setup ready via <span class="mono">ops@pulseledger.example</span>.</span>' +
+            '<a href="#console" class="btn btn--secondary btn--sm">Return to console</a>';
+          els.planStatus.classList.add('is-visible');
+        });
+      });
+
+      // Init
+      renderConsole();
+      requestAnimationFrame(function () {
+        document.body.classList.add('is-ready');
+      });
+    })();
+  </script>
+</body>
+</html>
