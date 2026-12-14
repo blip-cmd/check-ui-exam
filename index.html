@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./landing.css?v=4" />
+  <link rel="stylesheet" href="./landing.css?v=5" />
   <script>
     try {
       var savedTheme = window.localStorage.getItem('check_ui_exam_theme_v1') || 'light';
@@ -51,7 +51,10 @@
         </div>
 
         <form id="pickerForm" class="brief-form">
-          <label class="sr-only" for="briefInput">Describe your PRD or vision</label>
+          <div class="input-status-row">
+            <label for="briefInput" class="input-caption">Instant local match from Exam 01</label>
+            <span class="coming-soon-pill">Live Cloud Runs · Coming Soon</span>
+          </div>
           <textarea
             id="briefInput"
             class="brief-input"
@@ -116,7 +119,10 @@
             <p>All five isolated runs used the identical base model and prompt, verified at 1440px, 768px, and 390px with zero runtime errors and zero horizontal overflow.</p>
           </div>
           <div class="report-note-box">
-            <h3>Queued: Exam 02 (Open Brief)</h3>
+            <div class="note-box-head">
+              <h3>Exam 02 (Open Brief)</h3>
+              <span class="coming-soon-pill">Coming Soon</span>
+            </div>
             <p>Next evaluation tests a minimal two-sentence brief with no PRD (Kestrel Roasters) so each skill drives layout, copy, and visual identity autonomously.</p>
           </div>
           <div class="report-note-box">
@@ -133,6 +139,6 @@
     </footer>
   </div>
 
-  <script type="module" src="./landing.js?v=4"></script>
+  <script type="module" src="./landing.js?v=5"></script>
 </body>
 </html>

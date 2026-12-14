@@ -153,14 +153,19 @@ function attachScaledIframe(hostContainer, previewUrl, titleText) {
 
 function renderEmptyTaskRuns(stage, task) {
   const card = el('div', { className: 'empty-run-banner' }, [
-    el('div', { className: 'eyebrow', text: task.badge || 'Reserve Bank Task' }),
+    el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;' }, [
+      el('div', { className: 'eyebrow', text: task.badge || 'Reserve Bank Task' }),
+      el('span', { className: 'badge-pill', text: 'Coming Soon' })
+    ]),
     el('h2', { className: 'section-heading', text: task.title }),
     el('p', { text: task.summary }),
     el('p', {
-      text: `Why it discriminates: ${task.whyItDiscriminates}`
+      style: 'color:var(--text-secondary);',
+      text: 'Server-side live runs for queued tasks are coming soon. You can inspect the prompt below or run it locally with the CLI harness.'
     }),
     el('p', {
-      text: `Initialize run folders for this reserve task with: node bin/ui-exam.mjs init-run ${task.id}`
+      style: 'font-family:var(--font-mono);font-size:12px;color:var(--accent-b);',
+      text: `node bin/ui-exam.mjs init-run ${task.id}`
     }),
     el('pre', { className: 'prompt-pre', text: task.promptMarkdown })
   ]);
@@ -882,10 +887,11 @@ async function boot() {
   const taskSelect = document.getElementById('taskSelect');
   for (const t of data.tasks) {
     const readyCount = Object.values(data.runsByTask[t.id]?.runs || {}).filter((r) => r.available).length;
+    const statusLabel = readyCount > 0 ? `${readyCount}/${data.skills.length} runs` : 'Coming Soon';
     taskSelect.appendChild(
       el('option', {
         value: t.id,
-        text: `${t.title} (${readyCount}/${data.skills.length} runs)`
+        text: `${t.title} (${statusLabel})`
       })
     );
   }
