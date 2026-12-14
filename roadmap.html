@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roadmap Board | check-ui-exam</title>
+  <meta name="description" content="Public roadmap board tracking shipped milestones, Exam 02 open-brief evaluations, and upcoming cloud runner features for check-ui-exam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./landing.css?v=6" />
+  <script>
+    try {
+      var savedTheme = window.localStorage.getItem('check_ui_exam_theme_v1') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand-link" href="./index.html">
+        <span class="reticle" aria-hidden="true"><span></span></span>
+        <span class="brand-wordmark">check-ui-exam</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-pressed="false" title="Switch color theme">
+          Dark
+        </button>
+        <a href="./index.html" class="nav-link">Picker</a>
+        <a href="./viewer/index.html" class="nav-link">Optical Bench</a>
+        <a href="./roadmap.html" class="nav-link active-nav">Roadmap</a>
+        <a href="https://github.com/blip-cmd/check-ui-exam" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="hero-stage">
+      <div class="roadmap-header">
+        <div>
+          <p class="kicker">Public Mission &amp; Roadmap Board</p>
+          <h1 class="hero-title">What is live and what ships next.</h1>
+        </div>
+        <a href="https://github.com/blip-cmd/check-ui-exam/issues/new" target="_blank" rel="noopener" class="primary-btn small-btn">
+          Propose a Skill or Exam
+        </a>
+      </div>
+
+      <section class="roadmap-board" aria-label="Project roadmap columns">
+        <div class="roadmap-col">
+          <div class="roadmap-col-head">
+            <span class="roadmap-col-title">Shipped</span>
+            <span class="roadmap-count">4</span>
+          </div>
+
+          <article class="roadmap-card shipped">
+            <div class="roadmap-card-meta">
+              <span class="roadmap-tag tag-shipped">Live</span>
+              <span class="roadmap-id">EX-01</span>
+            </div>
+            <h2>Exam 01: Pulseledger Studio</h2>
+            <p>Five isolated same-model builds (Baseline, Impeccable, UI Skills, Emil Kowalski, Taste Skill) scored against one 100-point rubric.</p>
+            <a href="./viewer/index.html" class="pick-link">Inspect in Optical Bench</a>
+          </article>
+
+          <article class="roadmap-card shipped">
+            <div class="roadmap-card-meta">
+              <span class="roadmap-tag tag-shipped">Live</span>
+              <span class="roadmap-id">STUDIO</span>
+            </div>
+            <h2>Zero-Server Optical Bench</h2>
+            <p>Side-by-Side Split, Curtain Diff slider, 5-Up Arena, proportionally scaled 1440/768/390px viewports, and editable rubric radar.</p>
+          </article>
+
+          <article class="roadmap-card shipped">
+            <div class="roadmap-card-meta">
+              <span class="roadmap-tag tag-shipped">Live</span>
+              <span class="roadmap-id">PICKER</span>
+            </div>
+            <h2>PRD &amp; Vision Skill Selector</h2>
+            <p>Minimalist landing page with Bring your PRD and Just bring your vision modes, synced light/dark themes, and expandable Full Report.</p>
+          </article>
+
+          <article class="roadmap-card shipped">
+            <div class="roadmap-card-meta">
+              <span class="roadmap-tag tag-shipped">Live</span>
+              <span class="roadmap-id">LEGAL</span>
+            </div>
+            <h2>Open-Source Governance</h2>
+            <p>GNU AGPL-3.0 for code, CC BY-NC-ND 4.0 for exam briefs and reports, plus Contributor License Agreement (CLA.md).</p>
+          </article>
+        </div>
+
+        <div class="roadmap-col">
+          <div class="roadmap-col-head">
+            <span class="roadmap-col-title">Next Up</span>
+            <span class="roadmap-count">2</span>
+          </div>
+
+          <article class="roadmap-card">
+            <div class="roadmap-card-meta">
+              <span class="roadmap-tag tag-next">Next</span>
+              <span class="roadmap-id">EX-02</span>
+            </div>
+            <h2>Exam 02: Kestrel Roasters Open Brief</h2>
+            <p>A deliberately vague two-sentence prompt with no PRD so each skill must drive layout architecture, copy voice, and visual taste autonomously.</p>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-card-meta">
+              <span class="roadmap-tag tag-next">Next</span>
+              <span class="roadmap-id">BANK</span>
+            </div>
+            <h2>Reserve Task Bank Runs</h2>
+            <p>Execute isolated five-run comparisons across Saltmarsh Monograph, Kinetic Checkout Sheet, and Slop-to-Craft Analytics Refactor.</p>
+          </article>
+        </div>
+
+        <div class="roadmap-col">
+          <div class="roadmap-col-head">
+            <span class="roadmap-col-title">Coming Soon</span>
+            <span class="roadmap-count">3</span>
+          </div>
+
+          <article class="roadmap-card">
+            <div class="roadmap-card-meta">
+              <span class="coming-soon-pill">Coming Soon</span>
+              <span class="roadmap-id">CLOUD</span>
+            </div>
+            <h2>Live Cloud PRD Runner</h2>
+            <p>Server-side isolated execution letting visitors submit their own PRD or vision and generate live multi-skill previews on demand.</p>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-card-meta">
+              <span class="coming-soon-pill">Coming Soon</span>
+              <span class="roadmap-id">MATRIX</span>
+            </div>
+            <h2>Cross-Model Skill Lift Matrix</h2>
+            <p>Run the same exam and skill packages across multiple base models to separate base-model strength from skill lift.</p>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-card-meta">
+              <span class="coming-soon-pill">Coming Soon</span>
+              <span class="roadmap-id">CI</span>
+            </div>
+            <h2>Automated PR Skill Submissions</h2>
+            <p>Submit new community UI skills via pull request with automated static hygiene checks and viewport overflow verification.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Code: <a href="./LICENSE">GNU AGPL-3.0</a> · Exam &amp; Reports: <a href="./LICENSE-CONTENT.md">CC BY-NC-ND 4.0</a> · Contributions: <a href="./CLA.md">CLA</a></span>
+      <span>Copyright (c) 2026 <a href="https://github.com/blip-cmd/check-ui-exam" target="_blank" rel="noopener">blip-cmd</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = 'check_ui_exam_theme_v1';
+      function apply(theme) {
+        var dark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var btn = document.getElementById('themeToggleBtn');
+        if (btn) {
+          btn.textContent = dark ? 'Light' : 'Dark';
+          btn.setAttribute('aria-pressed', String(dark));
+        }
+      }
+      var initial = 'light';
+      try { initial = window.localStorage.getItem(KEY) || 'light'; } catch (e) {}
+      apply(initial);
+      var btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          apply(next);
+          try { window.localStorage.setItem(KEY, next); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

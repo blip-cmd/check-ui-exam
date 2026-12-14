@@ -162,6 +162,125 @@ body {
   color: var(--ink);
 }
 
+.active-nav {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.roadmap-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.roadmap-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.roadmap-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roadmap-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.roadmap-col-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.roadmap-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--control);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+.roadmap-card {
+  background: var(--control);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.roadmap-card.shipped {
+  background: var(--surface);
+}
+
+.roadmap-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roadmap-id {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.roadmap-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.tag-shipped {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.tag-next {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.roadmap-card h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.roadmap-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
 .hero-stage {
   flex: 1;
   padding: 56px 0 48px;
@@ -685,7 +804,8 @@ textarea:focus-visible {
   }
   .mode-grid,
   .picks-grid,
-  .report-footer-grid {
+  .report-footer-grid,
+  .roadmap-board {
     grid-template-columns: 1fr;
   }
   .ghost-link {
