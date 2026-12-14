@@ -1,12 +1,14 @@
-# check-ui-exam: Controlled UI Skill Optical Bench
+# check-ui-exam: UI Skill Optical Bench
 
-A local visual evaluation studio and task harness for comparing AI coding agent UI skills under controlled conditions: identical base model, identical exam brief, isolated workspaces, and one unified 100-point rubric record.
+> Which AI frontend skill actually improves your model's output? Run the exact same model against one exam prompt while swapping only the active skill, then inspect and score every build side by side.
+
+`check-ui-exam` is an open-source, zero-dependency visual evaluation studio and task harness for AI coding agent UI skills. Instead of guessing from cherry-picked screenshots, you can compare live interactive builds across `1440px`, `768px`, and `390px` viewports, sweep a pixel-accurate curtain diff slider across any two skills, and score every run against a single 100-point rubric record.
 
 ## Exam 01 Results (Pulseledger Release & Incident Studio)
 
-All five runs used the same model and prompt ([tasks/exam-01-pulseledger/PROMPT.md](tasks/exam-01-pulseledger/PROMPT.md)), verified in a live browser across `1440px`, `768px`, and `390px` viewports with zero runtime console errors and zero horizontal overflow:
+All five isolated runs used the exact same model and prompt ([tasks/exam-01-pulseledger/PROMPT.md](tasks/exam-01-pulseledger/PROMPT.md)), verified in a live browser across `1440px`, `768px`, and `390px` viewports with zero runtime console errors and zero horizontal overflow:
 
-| Rank | Skill Package | Source | Score | Hygiene Checks | Primary Strength |
+| Rank | Skill Package | Source | Score | Hygiene Checks | Best Fit |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | **Emil Kowalski** | [emilkowalski/skills](https://github.com/emilkowalski/skills) | **93/100** | 8/8 | Interactive product UIs and tactile motion (`20/20` motion, instant `Escape` dismissal, zero layout shift) |
 | 2 | **Taste Skill** | [tasteskill.dev](https://www.tasteskill.dev/) | **91/100** | 8/8 | Bold product showcase framing, one-section-per-screen discipline, and inline SVG pipeline diagrams |
@@ -14,33 +16,34 @@ All five runs used the same model and prompt ([tasks/exam-01-pulseledger/PROMPT.
 | 4 | **UI Skills** | [ui-skills.com](https://www.ui-skills.com/) | **88/100** | 8/8 | Strict accessibility and design-system hygiene (`20/20` accessibility, 66 ARIA attributes) |
 | 5 | **Baseline (No Skill)** | Control run | **74/100** | 4/8 | Functional control; missed `tabular-nums`, `prefers-reduced-motion`, `:active` states, and used `transition: all` |
 
-## Quick Start
+## Try It Locally in 10 Seconds
 
-Requires Node.js 20+ (no external npm dependencies needed).
+Requires Node.js 20+ (zero external `npm` dependencies to install).
 
 ```bash
-# Launch the Visual Comparison Studio at http://127.0.0.1:4173
+git clone https://github.com/blip-cmd/check-ui-exam.git
+cd check-ui-exam
 npm run preview
-
-# List all registered tasks, vendored skills, and run coverage
-npm run list
-
-# Run deterministic static and anti-slop hygiene audit on Exam 01
-npm run audit
-
-# Run harness unit tests
-npm test
+# Open http://127.0.0.1:4173
 ```
 
-## Studio Views
+Other built-in commands:
 
-* **Side-by-Side:** Compare any two skills at proportionally scaled `1440px`, `768px`, `390px`, or `Fluid` widths so true desktop and mobile breakpoints render accurately on one screen.
-* **Curtain Diff:** Sweep a calibrated vertical split slider across Pane A and Pane B at identical pixel coordinates.
-* **5-Up Arena:** Inspect all five builds simultaneously and promote any build to Pane A or Pane B in one click.
-* **Single-Record Rubric:** View the 5-axis radar chart, editable 100-point rubric matrix (persisted in `localStorage` with JSON export), automated code telemetry, and build notes.
-* **Exam Prompt & Skills:** Inspect or copy task briefs and browse all vendored skill packages.
+```bash
+npm run list    # List registered skills, tasks, and run coverage
+npm run audit   # Print static anti-slop & hygiene telemetry across all runs
+npm test        # Run unit tests for the auditor and task/rubric schemas
+```
 
-## Repository Structure
+## What You Can Do in the Studio
+
+* **Side-by-Side Split:** Compare any two skills at proportionally scaled `1440px`, `768px`, `390px`, or `Fluid` widths so true desktop and mobile breakpoints render side by side without collapsing into tablet widths.
+* **Curtain Diff:** Drag a calibrated vertical divider across Pane A and Pane B at identical pixel coordinates.
+* **5-Up Arena:** View all five live builds at once and promote any run to Pane A or Pane B in one click.
+* **Single-Record Rubric:** Inspect the 5-axis radar overlay, edit criterion scores live (persisted in `localStorage` with JSON export), review automated code telemetry, and read each run's build notes.
+* **Exam Prompt & Skills:** Copy exam briefs and inspect the vendored upstream skill packages.
+
+## Repository Layout
 
 ```text
 check-ui-exam/
@@ -50,10 +53,16 @@ check-ui-exam/
 ├── tasks/                    # Single-record rubric, Exam 01, Exam 02 (TODO), and reserve task bank
 ├── runs/                     # Isolated self-contained builds (index.html, NOTES.md, evaluations.json)
 ├── tests/                    # Node test suite for auditor and schema integrity
-├── TODO.md                   # Queued Exam 02 open-ended evaluation and next milestones
-└── CONTRIBUTING.md           # Guide for adding skills, tasks, and controlled runs
+├── TODO.md                   # Queued Exam 02 open-ended evaluation and roadmap
+├── CONTRIBUTING.md           # How to add skills, tasks, and controlled runs
+└── LICENSE                   # MIT License
 ```
 
-## Upcoming: Exam 02 (Open-Ended Brief)
+## Roadmap: Exam 02 (Open-Ended Brief)
 
-See [TODO.md](TODO.md) and [tasks/exam-02-open-brief/PROMPT.md](tasks/exam-02-open-brief/PROMPT.md) for the queued second exam: a deliberately vague two-sentence brief with minimal PRD so each skill's autonomous taste, structure, and product thinking can be compared directly.
+Exam 01 tests how skills execute a rich specification. Next on the roadmap ([TODO.md](TODO.md), [tasks/exam-02-open-brief/PROMPT.md](tasks/exam-02-open-brief/PROMPT.md)) is **Exam 02**: a deliberately vague two-sentence brief with no PRD so each skill must supply its own layout architecture, visual world, copy voice, and interactive scope.
+
+## License & Attribution
+
+* The harness, comparison studio, rubric, exam briefs, and generated run outputs are licensed under the [MIT License](LICENSE).
+* Vendored upstream skill files in `skills/` retain their respective upstream licenses and authorship: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, Paul Bakaus), [UI Skills](https://github.com/ibelick/skills) (MIT, Julien Thibeaut), [Emil Kowalski Skills](https://github.com/emilkowalski/skills) (Emil Kowalski), and [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT, Leonxlnx).
