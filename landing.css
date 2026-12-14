@@ -19,6 +19,55 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root[data-theme='dark'] {
+  --bg: #0a0c10;
+  --surface: #11141b;
+  --surface-raised: #171b24;
+  --control: #0d1016;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f3f5f8;
+  --ink-secondary: #a2aab8;
+  --ink-muted: #6c7483;
+  --accent: #f06837;
+  --accent-hover: #f57a4d;
+  --accent-soft: rgba(240, 104, 55, 0.15);
+  --teal: #2cc9b3;
+  --teal-soft: rgba(44, 201, 179, 0.14);
+}
+
+:root[data-theme='dark'] .primary-btn {
+  background: var(--accent);
+  color: #0b0c10;
+}
+
+:root[data-theme='dark'] .primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.theme-toggle-btn {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+}
+
+.theme-toggle-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-secondary);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.97);
+}
+
 *,
 *::before,
 *::after {

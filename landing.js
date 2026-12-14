@@ -237,7 +237,42 @@ async function hydrateFromStaticState() {
   }
 }
 
+const THEME_KEY = 'check_ui_exam_theme_v1';
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) {
+    btn.textContent = isDark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+  }
+}
+
+function initTheme() {
+  let saved = 'light';
+  try {
+    saved = window.localStorage.getItem(THEME_KEY) || 'light';
+  } catch {
+    saved = 'light';
+  }
+  applyTheme(saved);
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+    });
+  }
+}
+
 async function init() {
+  initTheme();
   await hydrateFromStaticState();
 
   document.getElementById('modePrdBtn').addEventListener('click', () => setMode('prd'));
