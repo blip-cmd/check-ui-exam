@@ -21,7 +21,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-const ALLOWED_PREFIXES = ['viewer', 'runs', 'tasks', 'skills'];
+const ALLOWED_PREFIXES = ['viewer', 'runs', 'tasks', 'skills', 'data'];
 
 function readJsonSafe(relPath, fallback = null) {
   const full = path.resolve(ROOT_DIR, relPath);
@@ -157,7 +157,13 @@ function resolveSafeStaticFile(urlPathname) {
     return null;
   }
   if (decoded === '/' || decoded === '/index.html') {
-    return path.resolve(ROOT_DIR, 'viewer', 'index.html');
+    return path.resolve(ROOT_DIR, 'index.html');
+  }
+  if (decoded === '/landing.css' || decoded === '/landing.js' || decoded === '/LICENSE' || decoded === '/LICENSE-CONTENT.md' || decoded === '/CLA.md') {
+    const rootFile = path.resolve(ROOT_DIR, decoded.slice(1));
+    if (rootFile.startsWith(ROOT_DIR + path.sep) && fs.existsSync(rootFile) && fs.statSync(rootFile).isFile()) {
+      return rootFile;
+    }
   }
   const trimmed = decoded.replace(/^\/+/, '');
   const topSegment = trimmed.split('/')[0];
@@ -287,6 +293,22 @@ function runInit(taskId, skillId) {
   }
 }
 
+export function buildStaticState() {
+  const state = buildState();
+  for (const taskBundle of Object.values(state.runsByTask)) {
+    for (const run of Object.values(taskBundle.runs)) {
+      if (run.previewUrl && run.previewUrl.startsWith('/')) {
+        run.previewUrl = run.previewUrl.slice(1);
+      }
+    }
+  }
+  const dataDir = path.resolve(ROOT_DIR, 'data');
+  fs.mkdirSync(dataDir, { recursive: true });
+  const outPath = path.join(dataDir, 'state.json');
+  fs.writeFileSync(outPath, JSON.stringify(state, null, 2) + '\n', 'utf8');
+  return outPath;
+}
+
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 
 if (isDirectRun) {
@@ -301,6 +323,9 @@ if (isDirectRun) {
     runList();
   } else if (cmd === 'audit') {
     runAudit(args[1]);
+  } else if (cmd === 'build-static') {
+    const out = buildStaticState();
+    console.log(`Static state written to ${path.relative(ROOT_DIR, out)}`);
   } else if (cmd === 'init-run') {
     if (!args[1]) {
       console.error('Usage: node bin/ui-exam.mjs init-run <task-id> [skill-id]');
@@ -308,6 +333,6 @@ if (isDirectRun) {
     }
     runInit(args[1], args[2]);
   } else {
-    console.log('Commands: serve [--port 4173] | list | audit [task-id] | init-run <task-id> [skill-id]');
+    console.log('Commands: serve [--port 4173] | list | audit [task-id] | build-static | init-run <task-id> [skill-id]');
   }
 }

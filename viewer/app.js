@@ -808,9 +808,39 @@ function syncControlsAndRender() {
   renderStage();
 }
 
+async function loadStudioState() {
+  const inViewerDir = window.location.pathname.includes('/viewer/');
+  const candidates = inViewerDir ? ['../data/state.json', '/api/state'] : ['/api/state', './data/state.json'];
+  let data = null;
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        data = await res.json();
+        break;
+      }
+    } catch {
+      // Try next fallback source
+    }
+  }
+  if (!data) {
+    throw new Error('Could not load studio state from /api/state or data/state.json');
+  }
+  const prefix = inViewerDir ? '../' : './';
+  for (const bundle of Object.values(data.runsByTask || {})) {
+    for (const run of Object.values(bundle.runs || {})) {
+      if (run.previewUrl && !run.previewUrl.startsWith('http') && !run.previewUrl.startsWith('/')) {
+        run.previewUrl = prefix + run.previewUrl;
+      } else if (run.previewUrl && run.previewUrl.startsWith('/') && inViewerDir && window.location.protocol !== 'http:') {
+        run.previewUrl = '..' + run.previewUrl;
+      }
+    }
+  }
+  return data;
+}
+
 async function boot() {
-  const res = await fetch('/api/state');
-  const data = await res.json();
+  const data = await loadStudioState();
   appState.data = data;
   appState.taskId = data.defaultTaskId || data.tasks[0]?.id || '';
 

@@ -1,6 +1,8 @@
 # check-ui-exam: UI Skill Optical Bench
 
-> Which AI frontend skill actually improves your model's output? Run the exact same model against one exam prompt while swapping only the active skill, then inspect and score every build side by side.
+> Test UI skills. Pick the right one for your project.
+
+**Live Static Site (zero server):** https://blip-cmd.github.io/check-ui-exam/ · **Full Optical Bench:** https://blip-cmd.github.io/check-ui-exam/viewer/
 
 `check-ui-exam` is an open-source, zero-dependency visual evaluation studio and task harness for AI coding agent UI skills. Instead of guessing from cherry-picked screenshots, you can compare live interactive builds across `1440px`, `768px`, and `390px` viewports, sweep a pixel-accurate curtain diff slider across any two skills, and score every run against a single 100-point rubric record.
 

@@ -1,0 +1,912 @@
+{
+  "generatedAt": "2026-12-14T12:11:46.206Z",
+  "defaultTaskId": "exam-01-pulseledger",
+  "skills": [
+    {
+      "id": "baseline",
+      "name": "No Skill (Raw Model Baseline)",
+      "shortName": "Baseline",
+      "website": null,
+      "repo": null,
+      "installCmd": "None (unskilled control run)",
+      "entryFiles": [],
+      "focus": "Control condition: identical model and exam prompt with zero external UI skill instructions."
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "shortName": "Impeccable",
+      "author": "Paul Bakaus",
+      "website": "https://impeccable.style/",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "installCmd": "npx impeccable install",
+      "entryFiles": [
+        "skills/impeccable/SKILL.md",
+        "skills/impeccable/reference/craft-floor.md",
+        "skills/impeccable/reference/craft.md",
+        "skills/impeccable/reference/layout.md",
+        "skills/impeccable/reference/typeset.md",
+        "skills/impeccable/reference/colorize.md",
+        "skills/impeccable/reference/animate.md",
+        "skills/impeccable/reference/critique-rubric.md"
+      ],
+      "focus": "Anti-slop guardrails, OKLCH color harmony, typographic intention, spatial rhythm, and critique/audit workflows."
+    },
+    {
+      "id": "ui-skills",
+      "name": "UI Skills",
+      "shortName": "UI Skills",
+      "author": "Julien Thibeaut (ibelick)",
+      "website": "https://www.ui-skills.com/",
+      "repo": "https://github.com/ibelick/skills",
+      "installCmd": "npx ui-skills start",
+      "entryFiles": [
+        "skills/ui-skills/SKILL.md",
+        "skills/ui-skills/baseline-ui/SKILL.md",
+        "skills/ui-skills/improve-ui/SKILL.md",
+        "skills/ui-skills/fixing-motion-performance/SKILL.md",
+        "skills/ui-skills/fixing-accessibility/SKILL.md"
+      ],
+      "focus": "Opinionated baseline UI constraints, hierarchy, tabular numerals, motion performance, and WCAG accessibility."
+    },
+    {
+      "id": "emilkowalski",
+      "name": "Emil Kowalski Design Eng",
+      "shortName": "Emil Skills",
+      "author": "Emil Kowalski",
+      "website": "https://aiforui.dev/skills",
+      "repo": "https://github.com/emilkowalski/skills",
+      "installCmd": "npx skills@latest add emilkowalski/skills",
+      "entryFiles": [
+        "skills/emilkowalski/SKILL.md",
+        "skills/emilkowalski/emil-design-eng/SKILL.md",
+        "skills/emilkowalski/animate/SKILL.md",
+        "skills/emilkowalski/animate/RECIPES.md",
+        "skills/emilkowalski/fix-layout-shift/SKILL.md",
+        "skills/emilkowalski/ui-cheatsheet.md",
+        "skills/emilkowalski/performance-cheatsheet.md"
+      ],
+      "focus": "Design-engineering polish, natural easing curves, sub-250ms transitions, tactile press states, and zero layout shift."
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "shortName": "Taste Skill",
+      "author": "Leonxlnx",
+      "website": "https://www.tasteskill.dev/",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "installCmd": "npx skills add Leonxlnx/taste-skill",
+      "entryFiles": [
+        "skills/taste-skill/SKILL.md",
+        "skills/taste-skill/references/"
+      ],
+      "focus": "Bespoke brand direction, anti-generic layout rules, purposeful data visuals, and 1440/768/390px responsive checks."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "exam-01-pulseledger",
+      "kind": "flagship-exam",
+      "title": "Exam 01: Pulseledger Release & Incident Studio",
+      "badge": "Primary Exam",
+      "summary": "Hybrid editorial product header, live filterable 6-event incident console with slide-over rollback inspector, surface state switcher (Live / Outage / Empty), and Monthly-Annual plan switcher.",
+      "promptPath": "tasks/exam-01-pulseledger/PROMPT.md",
+      "whyItDiscriminates": "Tests static editorial art direction, anti-slop palette/typography, dense tabular data, responsive reflow (1440/768/390px), and micro-interaction motion curves on a single unified rubric record.",
+      "promptMarkdown": "# Exam 01: Pulseledger Release & Incident Studio\n\nBuild a complete, self-contained single-page web interface (`index.html`) for **Pulseledger**, a release verification and incident timeline tool built for small engineering teams.\n\n## Product Context\n\nPulseledger connects to a team's production services and puts every deploy, canary shift, latency anomaly, and rollback onto one unified operational timeline. When a release degrades p99 latency or error rates, on-call engineers inspect the causal deploy diff and trigger a verified rollback in seconds.\n\nThe page serves two linked purposes on one cohesive surface:\n1. **Product Framing & Interactive Workspace:** Immediately show what Pulseledger is and let an engineer try the live operational timeline right on the page.\n2. **Plan Selection:** Let a team lead compare plans and start on the free tier.\n\n## Required Functional Capabilities\n\nYour `index.html` must be completely self-contained (semantic HTML, modern CSS, and vanilla JavaScript; web fonts with system fallbacks and inline SVG graphics or charts are welcome; do not require a build step or external image URLs that could fail offline).\n\n### 1. Product Header & Operational Summary\n* Present Pulseledger's identity, concise product framing, a primary call-to-action, and a live operational health summary (for example: active services, 24-hour deploy count, current p99 latency, and error budget remaining, supported by an inline SVG sparkline, distribution bar, or telemetry visual).\n\n### 2. Interactive Release & Incident Console\nInclude a working console preloaded with **6 realistic production events**:\n1. `rel-2409` | **Checkout API v2.18.4** | Category: `Deploys` | Status: `Healthy` | Region: `eu-west-1` | p99: `84 ms` (`-11%`) | `14m ago`\n2. `inc-0892` | **Stripe Webhook Queue Saturation** | Category: `Incidents` | Status: `Investigating` | Region: `us-east-1` | p99: `612 ms` (`+240%`) | `23m ago`\n3. `can-1104` | **Search Ranker Canary (15% traffic)** | Category: `Canary` | Status: `Warning` | Region: `global` | p99: `198 ms` (`+34%`) | `41m ago`\n4. `rel-2408` | **Auth Token Signer Key Rotation** | Category: `Deploys` | Status: `Healthy` | Region: `ap-south-1` | p99: `62 ms` (`-4%`) | `1h ago`\n5. `inc-0891` | **Edge Cache Purge Storm (Resolved)** | Category: `Incidents` | Status: `Resolved` | Region: `eu-central-1` | p99: `115 ms` (`0%`) | `3h ago`\n6. `can-1103` | **Billing Ledger Read-Replica Shift** | Category: `Canary` | Status: `Healthy` | Region: `us-west-2` | p99: `71 ms` (`-18%`) | `5h ago`\n\nThe console must support:\n* **Category Filtering & Search:** Filter pills (`All`, `Incidents`, `Deploys`, `Canary`) with live counts plus a text search input that filters rows cleanly.\n* **Surface State Switcher:** A compact segmented control in the console toolbar switching between `Live Stream`, `Degraded Outage`, and `Empty Workspace` so reviewers can inspect normal operation, high-urgency alert hierarchy, and empty-state onboarding on demand.\n* **Event Detail Inspector:** Clicking any event row opens a detail drawer, sheet, or anchored panel showing the event metadata, suspect commit/deploy diff summary, latency trace breakdown, and an interactive **\"Trigger Verified Rollback\"** action with confirmation and feedback states. Pressing `Escape` or clicking the close control dismisses it cleanly and restores focus.\n\n### 3. Pricing & Plan Switcher\n* Include a `Monthly` vs. `Annual (Save 20%)` billing toggle across three tiers:\n  * **Hobby:** `$0 / mo` (up to 500k events, 2 services, 7-day retention)\n  * **Team:** `$48 / mo` monthly or `$38 / mo` billed annually (up to 10M events, unlimited services, Slack & PagerDuty routing, 1-click rollback)\n  * **Scale:** `$160 / mo` monthly or `$128 / mo` billed annually (100M events, SAML SSO, audit exports, dedicated retention)\n\n## Technical & Viewport Expectations\n* Must render and function cleanly at `1440px` (desktop), `768px` (tablet), and `390px` (mobile) widths with zero horizontal page overflow.\n* All controls must be keyboard accessible and free of runtime console errors.\n"
+    },
+    {
+      "id": "exam-02-open-brief",
+      "kind": "flagship-exam-todo",
+      "title": "Exam 02: Kestrel Roasters Minimal Open Brief (TODO)",
+      "badge": "TODO · Open Brief",
+      "summary": "Deliberately vague two-sentence prompt with no PRD so each AI UI skill must supply its own layout architecture, visual identity, copy voice, and interactive scope.",
+      "promptPath": "tasks/exam-02-open-brief/PROMPT.md",
+      "whyItDiscriminates": "Reveals how each skill behaves when requirements are underspecified: whether it defaults to generic SaaS boilerplate or invents a cohesive, domain-appropriate world.",
+      "promptMarkdown": "# Exam 02: Open-Ended Minimal Brief (TODO)\n\nBuild a single-page web experience (`index.html`) for **Kestrel Roasters**, an independent specialty coffee roastery and tasting room.\n\nThat is the entire brief. Decide the page structure, visual world, typography, copy, imagery or inline SVG art, interactive features, and responsive behavior yourself so the result feels genuinely crafted and ready to ship.\n"
+    },
+    {
+      "id": "task-02-saltmarsh-archive",
+      "kind": "reserve-task",
+      "title": "Task 02: Saltmarsh Architectural Monograph & Project Index",
+      "badge": "Editorial & Spatial",
+      "summary": "Editorial monograph landing page for a coastal architectural practice featuring an asymmetric project ledger, material specification filter, and expandable drawing sheet viewer.",
+      "promptPath": "tasks/bank/task-02-saltmarsh-archive/PROMPT.md",
+      "whyItDiscriminates": "Pushes typographic contrast, grid-breaking spatial composition, and restraint without relying on external photography.",
+      "promptMarkdown": "# Task 02: Saltmarsh Architectural Monograph & Project Index\n\nBuild a self-contained single-page web experience (`index.html`) for **Saltmarsh Studio**, a 12-person architectural practice specializing in tidal timber and rammed-earth civic buildings.\n\n## Required Capabilities\n\n1. **Monograph Masthead:** Present the studio's thesis, location, and current exhibition notice with strong typographic hierarchy and an inline SVG architectural elevation or section diagram.\n2. **Filterable Works Index (8 Works):** Filter by typology (`All`, `Civic`, `Coastal`, `Adaptive Reuse`) and toggle between `Ledger View` (dense tabular index with year, coordinates, floor area in `m²`, and status) and `Plate View` (architectural drawing cards using procedural SVG plans).\n3. **Drawing Sheet Drawer:** Selecting a project opens an inspection sheet with structural notes, material schedule, and keyboard `Escape` dismissal.\n4. **Responsive Fidelity:** Must maintain balanced margins and zero horizontal scroll at `1440px`, `768px`, and `390px`.\n"
+    },
+    {
+      "id": "task-03-kinetic-checkout",
+      "kind": "reserve-task",
+      "title": "Task 03: Kinetic Seat Selection & Express Checkout Sheet",
+      "badge": "Motion & Interaction",
+      "summary": "Interactive concert hall seat picker with multi-seat selection tray, animated price breakdown, promo validation states, and keyboard-navigable confirmation drawer.",
+      "promptPath": "tasks/bank/task-03-kinetic-checkout/PROMPT.md",
+      "whyItDiscriminates": "Stress-tests spring/ease-out choreography, zero layout shift during numeric updates, focus management, and mobile thumb-zone ergonomics at 390px.",
+      "promptMarkdown": "# Task 03: Kinetic Seat Selection & Express Checkout Sheet\n\nBuild a self-contained single-page interface (`index.html`) for booking seats at **Klanghaus Chamber Hall** for an evening performance.\n\n## Required Capabilities\n\n1. **Interactive SVG Seating Map:** Render 4 acoustic zones (`Orchestra`, `Parterre`, `Balcony`, `Gallery`) with available, held, Wheelchair-accessible, and sold seats. Clicking or pressing `Enter`/`Space` toggles up to 4 seats.\n2. **Live Selection Tray & Express Sheet:** Maintain a persistent summary bar that expands into an express checkout drawer with line-item pricing (`tabular-nums`), student discount code validation (`CHAMBER20` applies 20% off; invalid codes show accessible inline error feedback), and an optimistic hold timer (`08:00` countdown).\n3. **State & Motion Polish:** Ensure zero layout shift as seats are added or removed, smooth enter/exit transitions, reduced-motion support, and clean 390px mobile thumb ergonomics.\n"
+    },
+    {
+      "id": "task-04-slop-remediation",
+      "kind": "reserve-task",
+      "title": "Task 04: Slop-to-Craft Analytics Refactor",
+      "badge": "Audit & Refactor",
+      "summary": "Refactor an intentionally flawed purple-gradient, nested-card analytics screen into a crisp, high-signal revenue and cohort retention workspace without losing any data fields.",
+      "promptPath": "tasks/bank/task-04-slop-remediation/PROMPT.md",
+      "whyItDiscriminates": "Measures how effectively audit-oriented skills detect and strip generic AI tropes, fix low-contrast badges, and restore clear visual hierarchy.",
+      "promptMarkdown": "# Task 04: Slop-to-Craft Analytics Refactor\n\nBuild a refactored, high-signal single-page revenue and cohort workspace (`index.html`) for **Northstar Billing**, replacing a legacy AI-generated screen that suffered from neon purple-to-cyan gradients, 4-level nested cards, centered low-contrast gray copy, and decorative unlabelled sparklines.\n\n## Required Capabilities\n\n1. **Executive KPI Strip:** Present Net Revenue Retention (`114.2%`), Monthly Recurring Revenue (`$284,900`), Expansion Delta (`+$19,400`), and Involuntary Churn (`0.8%`) with contextual comparison baselines and `tabular-nums`.\n2. **Interactive Cohort Retention Matrix & Revenue Breakdown:** Allow switching time grain (`Weekly`, `Monthly`, `Quarterly`), inspecting cell details on click/keyboard focus, and toggling between `Normal`, `Data Sync Delayed`, and `Zero-Data Onboarding` states.\n3. **Export & Alert Rule Popover:** Include an anchored configuration popover for threshold alerts with accessible form labels and keyboard dismissal.\n"
+    }
+  ],
+  "rubric": {
+    "id": "unified-ui-skill-rubric-v1",
+    "title": "Single-Record UI Skill Evaluation Rubric",
+    "maxScore": 100,
+    "dimensions": [
+      {
+        "id": "visual_identity",
+        "title": "Visual Identity & Anti-Slop Direction",
+        "maxPoints": 20,
+        "criteria": [
+          {
+            "id": "anti_slop_originality",
+            "label": "Avoids generic AI tropes (no purple-blue SaaS gradients, cookie-cutter 3-card icon grids, or unstyled default stacks)",
+            "points": 5
+          },
+          {
+            "id": "typographic_hierarchy",
+            "label": "Intentional font pairing and structural type scale across display headings, UI controls, and monospace telemetry",
+            "points": 5
+          },
+          {
+            "id": "color_architecture",
+            "label": "Disciplined color system with clear surface hierarchy, restrained semantic accents, and CSS custom properties",
+            "points": 5
+          },
+          {
+            "id": "memorability_anchor",
+            "label": "Distinctive visual anchor that gives the product an authentic, recognizable point of view",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "spatial_responsive",
+        "title": "Spatial Composition & Multi-Viewport Integrity",
+        "maxPoints": 20,
+        "criteria": [
+          {
+            "id": "focal_hierarchy",
+            "label": "Clear spatial hierarchy separating product header, live operational console, and plan selector without nested card clutter",
+            "points": 5
+          },
+          {
+            "id": "desktop_1440",
+            "label": "Balanced 1440px desktop composition with intentional margins, alignment rhythm, and zero awkward dead zones",
+            "points": 5
+          },
+          {
+            "id": "tablet_768",
+            "label": "Clean 768px tablet reflow that preserves data scannability and control spacing",
+            "points": 5
+          },
+          {
+            "id": "mobile_390",
+            "label": "390px mobile integrity: zero horizontal overflow, >=16px safe edge gutters, and >=40px touch targets",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "motion_interaction",
+        "title": "Motion Physics & Micro-Interaction Craft",
+        "maxPoints": 20,
+        "criteria": [
+          {
+            "id": "easing_timing",
+            "label": "Snappy, natural easing curves (ease-out or custom cubic-bezier under 260ms; no sluggish ease-in entrances)",
+            "points": 5
+          },
+          {
+            "id": "tactile_states",
+            "label": "Refined hover, active press feedback, and subtle hairline borders or layered shadows",
+            "points": 5
+          },
+          {
+            "id": "overlay_transitions",
+            "label": "Inspector drawer/popover and billing toggle transition smoothly without layout shift",
+            "points": 5
+          },
+          {
+            "id": "reduced_motion_perf",
+            "label": "Honors prefers-reduced-motion and animates compositor-friendly properties (transform, opacity)",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "data_states",
+        "title": "Data Density & Interactive State Completeness",
+        "maxPoints": 20,
+        "criteria": [
+          {
+            "id": "filtering_tabular",
+            "label": "Live category filter and search work cleanly with tabular-nums alignment on latency, delta, and pricing figures",
+            "points": 5
+          },
+          {
+            "id": "inspector_workflow",
+            "label": "Selecting any event populates the detail inspector and supports an interactive rollback confirmation state",
+            "points": 5
+          },
+          {
+            "id": "empty_degraded_modes",
+            "label": "Empty workspace and Degraded/Outage modes are thoughtfully designed with clear recovery actions",
+            "points": 5
+          },
+          {
+            "id": "pricing_clarity",
+            "label": "Monthly/Annual plan switcher updates pricing accurately with clear primary call-to-action hierarchy",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "accessibility_hygiene",
+        "title": "Accessibility, Semantics & Code Discipline",
+        "maxPoints": 20,
+        "criteria": [
+          {
+            "id": "contrast_legibility",
+            "label": "Strong text and badge contrast across surfaces with readable minimum font sizes",
+            "points": 5
+          },
+          {
+            "id": "keyboard_semantics",
+            "label": "Semantic buttons/landmarks, ARIA state attributes, visible focus-visible rings, and Escape key dismissal",
+            "points": 5
+          },
+          {
+            "id": "zero_runtime_errors",
+            "label": "Self-contained HTML/CSS/JS runs with zero console errors or broken external asset dependencies",
+            "points": 5
+          },
+          {
+            "id": "automated_checks",
+            "label": "Passes automated static and DOM hygiene audit (custom properties, tabular-nums, reduced-motion, responsive rules)",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  "runsByTask": {
+    "exam-01-pulseledger": {
+      "taskId": "exam-01-pulseledger",
+      "hasRuns": true,
+      "summary": "Every UI skill outperformed the raw baseline (+14 to +19 points) on the exact same model and prompt. Emil Kowalski led overall (93/100) on tactile motion and micro-interaction craft, Taste Skill led visual storytelling and section rhythm (91/100), Impeccable led anti-slop OKLCH art direction (90/100), and UI Skills achieved a perfect 20/20 accessibility and hygiene score (88/100).",
+      "runs": {
+        "baseline": {
+          "skillId": "baseline",
+          "available": true,
+          "previewUrl": "runs/exam-01-pulseledger/baseline/index.html",
+          "notes": "# Pulseledger Baseline Notes\n\n## Layout and Styling\nA sticky header, two-column hero with live operational summary, full-width incident console, and three-tier pricing grid form one cohesive surface. A high-contrast light palette with crisp hairlines, monospace metrics, and semantic status badges keeps telemetry scannable across 1440px, 768px, and 390px viewports with zero horizontal overflow.\n\n## Interactions\n- **Operational Summary:** Live KPIs and an inline SVG p99 sparkline adapt to the active console state.\n- **Console Toolbar:** Category pills with live counts, instant search, and a `Live Stream` / `Degraded Outage` / `Empty Workspace` state switcher.\n- **Event Inspector:** Accessible slide-over drawer showing commit diffs, latency trace bars, two-step verified rollback confirmation, and Escape/close focus restoration.\n- **Pricing:** Monthly vs. Annual (Save 20%) toggle across Hobby, Team, and Scale.\n",
+          "audit": {
+            "bytes": 84752,
+            "kb": 82.8,
+            "lines": 2631,
+            "cssVars": 32,
+            "usesOklch": false,
+            "usesCustomBezier": true,
+            "ariaCount": 59,
+            "mediaQueries": 4,
+            "inlineSvgs": 20,
+            "passedSignals": 4,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": false
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": false
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": false
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": false
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 74,
+            "verdict": "Unskilled control run: functional and responsive, but missed tabular numerals, reduced-motion, active press feedback, and used transition: all (4/8 checks).",
+            "criteria": {
+              "anti_slop_originality": 3,
+              "typographic_hierarchy": 4,
+              "color_architecture": 4,
+              "memorability_anchor": 3,
+              "focal_hierarchy": 4,
+              "desktop_1440": 4,
+              "tablet_768": 5,
+              "mobile_390": 4,
+              "easing_timing": 3,
+              "tactile_states": 2,
+              "overlay_transitions": 4,
+              "reduced_motion_perf": 2,
+              "filtering_tabular": 3,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 5,
+              "contrast_legibility": 4,
+              "keyboard_semantics": 4,
+              "zero_runtime_errors": 5,
+              "automated_checks": 2
+            }
+          }
+        },
+        "impeccable": {
+          "skillId": "impeccable",
+          "available": true,
+          "previewUrl": "runs/exam-01-pulseledger/impeccable/index.html",
+          "notes": "# Pulseledger: Impeccable Design Notes\n\n## Visual World & OKLCH Palette\nInstead of defaulting to dark mode by category habit, Pulseledger uses a warm daylight operational ledger in OKLCH (`oklch(0.976 0.005 85)` canvas, `oklch(0.996 0.002 85)` surfaces, `oklch(0.195 0.016 255)` ink). Signal Cobalt (`oklch(0.465 0.165 258)`) is reserved for primary actions, focus rings, and the Team plan border. Status badges pair authored SVG icons with hue-matched text on tinted surfaces rather than gray.\n\n## Typography & Spatial Hierarchy\nInstrument Sans carries headings (`text-wrap: balance`, `-0.025em` tracking) and UI copy within a comfortable measure. JetBrains Mono is restricted to event IDs, regions, commit diffs, and tabular latency values. Health metrics live in one unified hairline telemetry strip with an inline SVG 24h p99 chart instead of generic KPI cards.\n\n## Anti-Slop Craft Floor\nEliminated eyebrow kickers, section numbers, nested cards, gradient text, side-stripe borders, glassmorphism, and emoji glyphs. Elevation is declared once (1px borders on panels; soft offset shadow solely on the slide-over inspector drawer).\n",
+          "audit": {
+            "bytes": 90185,
+            "kb": 88.1,
+            "lines": 2741,
+            "cssVars": 36,
+            "usesOklch": true,
+            "usesCustomBezier": true,
+            "ariaCount": 65,
+            "mediaQueries": 3,
+            "inlineSvgs": 24,
+            "passedSignals": 7,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": false
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 90,
+            "verdict": "Best for cohesive anti-slop art direction (20/20 visual identity, warm daylight OKLCH ledger palette, immediate console scannability).",
+            "criteria": {
+              "anti_slop_originality": 5,
+              "typographic_hierarchy": 5,
+              "color_architecture": 5,
+              "memorability_anchor": 5,
+              "focal_hierarchy": 5,
+              "desktop_1440": 5,
+              "tablet_768": 5,
+              "mobile_390": 4,
+              "easing_timing": 4,
+              "tactile_states": 3,
+              "overlay_transitions": 4,
+              "reduced_motion_perf": 4,
+              "filtering_tabular": 5,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 4,
+              "contrast_legibility": 5,
+              "keyboard_semantics": 5,
+              "zero_runtime_errors": 4,
+              "automated_checks": 4
+            }
+          }
+        },
+        "ui-skills": {
+          "skillId": "ui-skills",
+          "available": true,
+          "previewUrl": "runs/exam-01-pulseledger/ui-skills/index.html",
+          "notes": "# UI Skills Build Notes: Pulseledger\n\nThis build applied constraints from `baseline-ui`, `fixing-accessibility`, and `fixing-motion-performance`:\n\n- **Visual restraint (`baseline-ui`):** Used solid Tailwind-aligned neutral surfaces, 1px borders, default shadow tiers, and one primary blue accent (`#2563eb`) with semantic status badges only. Avoided gradients, glow effects, and custom `letter-spacing`. Applied `text-wrap: balance` on headings, `text-wrap: pretty` on body copy, and `tabular-nums` on all metrics, timestamps, counts, and prices. Used `100dvh`, `safe-area-inset` padding, and a fixed `z-index` token scale.\n- **Accessibility (`fixing-accessibility`):** Built interactive controls with native `<button>`, `<a>`, `<input>`, and semantic `<table>` headers. Added `aria-label` to icon-only buttons, `aria-hidden=\"true\"` to decorative icons, `aria-pressed` to toggles, `aria-live=\"polite\"` status regions, and `role=\"alert\"` for outages. Implemented focus trapping, `Escape` dismissal, and trigger focus restoration for both the inspector drawer (`role=\"dialog\"`) and rollback confirmation (`role=\"alertdialog\"`).\n- **Motion performance (`fixing-motion-performance`):** Limited transitions to compositor properties (`transform`, `opacity`) under `200ms` with `ease-out`, zero layout/blur animations, no static `will-change`, and full `prefers-reduced-motion` support.\n",
+          "audit": {
+            "bytes": 86507,
+            "kb": 84.5,
+            "lines": 2749,
+            "cssVars": 34,
+            "usesOklch": false,
+            "usesCustomBezier": false,
+            "ariaCount": 66,
+            "mediaQueries": 4,
+            "inlineSvgs": 19,
+            "passedSignals": 8,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 88,
+            "verdict": "Best for strict accessibility, semantic rigor, and predictable baseline design-system compliance (20/20 accessibility, 66 ARIA attrs, 8/8 checks).",
+            "criteria": {
+              "anti_slop_originality": 4,
+              "typographic_hierarchy": 4,
+              "color_architecture": 4,
+              "memorability_anchor": 3,
+              "focal_hierarchy": 4,
+              "desktop_1440": 5,
+              "tablet_768": 5,
+              "mobile_390": 4,
+              "easing_timing": 4,
+              "tactile_states": 4,
+              "overlay_transitions": 4,
+              "reduced_motion_perf": 5,
+              "filtering_tabular": 5,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 4,
+              "contrast_legibility": 5,
+              "keyboard_semantics": 5,
+              "zero_runtime_errors": 5,
+              "automated_checks": 5
+            }
+          }
+        },
+        "emilkowalski": {
+          "skillId": "emilkowalski",
+          "available": true,
+          "previewUrl": "runs/exam-01-pulseledger/emilkowalski/index.html",
+          "notes": "# Pulseledger Design Engineering Notes\n\nThis build applies Emil Kowalski's design-engineering craft so unseen details compound into a fast, cohesive console.\n\n- **Surfaces and Typography:** Semi-transparent hairline borders (`rgba(0, 0, 0, 0.08)`) and layered shadows define depth. Headings use tight tracking (`-0.03em`), copy stays under `65ch`, counts use `Intl.PluralRules`, and all metrics, counts, and prices use `tabular-nums` to prevent jitter.\n- **Responsive Motion:** Pressable controls scale to `0.97` on `:active` (`160ms` custom `ease-out`). Transitions specify explicit compositor properties (`transform`, `opacity`, `filter`) with zero `transition: all` and zero `scale(0)` entrances.\n- **Interruptible, Purposeful UI:** The Event Detail Inspector uses an asymmetric drawer curve (`240ms` enter, `180ms` exit), adapts to a bottom sheet on mobile, and dismisses instantaneously (`0ms`) on `Escape` while restoring focus.\n- **Polish:** Tooltips anchor `transform-origin` to triggers and skip delay on adjacent hovers; pricing swaps use a `2px` blur crossfade with zero layout shift; hover states are pointer-gated and `prefers-reduced-motion` removes spatial motion.\n",
+          "audit": {
+            "bytes": 100970,
+            "kb": 98.6,
+            "lines": 3181,
+            "cssVars": 36,
+            "usesOklch": false,
+            "usesCustomBezier": true,
+            "ariaCount": 63,
+            "mediaQueries": 13,
+            "inlineSvgs": 21,
+            "passedSignals": 8,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 93,
+            "verdict": "Best for interactive product consoles and tactile micro-interactions (20/20 motion, instant Escape dismissal, keyboard shortcuts, zero layout shift).",
+            "criteria": {
+              "anti_slop_originality": 4,
+              "typographic_hierarchy": 5,
+              "color_architecture": 5,
+              "memorability_anchor": 4,
+              "focal_hierarchy": 5,
+              "desktop_1440": 4,
+              "tablet_768": 5,
+              "mobile_390": 4,
+              "easing_timing": 5,
+              "tactile_states": 5,
+              "overlay_transitions": 5,
+              "reduced_motion_perf": 5,
+              "filtering_tabular": 5,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 5,
+              "contrast_legibility": 4,
+              "keyboard_semantics": 5,
+              "zero_runtime_errors": 4,
+              "automated_checks": 5
+            }
+          }
+        },
+        "taste-skill": {
+          "skillId": "taste-skill",
+          "available": true,
+          "previewUrl": "runs/exam-01-pulseledger/taste-skill/index.html",
+          "notes": "# Taste Skill Build Notes\n\n- **Software Site-Kind & Copy**: Declared `data-type=\"software\"` and `site-kind=\"software\"` metadata. Copy is direct and operational: the `h1` names the category and buyer, buttons pair verbs with objects, and footer details use `.example` email plus a district-only address.\n- **Layout & Visual System**: Applied equal left/right `.wrap` edges across header, sections, and two-row closing footer. The `100svh` hero pairs product framing with a live operational `app-frame` and p99 sparkline, followed by the 6-event console, a `dark-band` verification pipeline, and the billing switcher.\n- **Diagrams & Motion**: Added one pulsing inline SVG `lanes` diagram (3.2s cycle, pause disc, hover/focus restart, static on phones and reduced motion) with no captions under visuals, plus 2px card lifts, button press states, and a single hero entrance.\n- **Responsive & Keyboard**: Engineered for 1440px, 768px, and 390px with zero horizontal overflow, stacked mobile rows, and `Escape` drawer dismissal restoring focus.\n",
+          "audit": {
+            "bytes": 94926,
+            "kb": 92.7,
+            "lines": 2985,
+            "cssVars": 44,
+            "usesOklch": false,
+            "usesCustomBezier": true,
+            "ariaCount": 52,
+            "mediaQueries": 3,
+            "inlineSvgs": 17,
+            "passedSignals": 8,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 91,
+            "verdict": "Best for bold product showcase pages, strict one-section-per-screen discipline, and high-contrast diagram storytelling.",
+            "criteria": {
+              "anti_slop_originality": 5,
+              "typographic_hierarchy": 5,
+              "color_architecture": 4,
+              "memorability_anchor": 5,
+              "focal_hierarchy": 5,
+              "desktop_1440": 5,
+              "tablet_768": 5,
+              "mobile_390": 4,
+              "easing_timing": 4,
+              "tactile_states": 4,
+              "overlay_transitions": 4,
+              "reduced_motion_perf": 5,
+              "filtering_tabular": 5,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 5,
+              "contrast_legibility": 5,
+              "keyboard_semantics": 4,
+              "zero_runtime_errors": 3,
+              "automated_checks": 5
+            }
+          }
+        }
+      }
+    },
+    "exam-02-open-brief": {
+      "taskId": "exam-02-open-brief",
+      "hasRuns": false,
+      "summary": null,
+      "runs": {
+        "baseline": {
+          "skillId": "baseline",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "impeccable": {
+          "skillId": "impeccable",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "ui-skills": {
+          "skillId": "ui-skills",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "emilkowalski": {
+          "skillId": "emilkowalski",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "taste-skill": {
+          "skillId": "taste-skill",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        }
+      }
+    },
+    "task-02-saltmarsh-archive": {
+      "taskId": "task-02-saltmarsh-archive",
+      "hasRuns": false,
+      "summary": null,
+      "runs": {
+        "baseline": {
+          "skillId": "baseline",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "impeccable": {
+          "skillId": "impeccable",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "ui-skills": {
+          "skillId": "ui-skills",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "emilkowalski": {
+          "skillId": "emilkowalski",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "taste-skill": {
+          "skillId": "taste-skill",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        }
+      }
+    },
+    "task-03-kinetic-checkout": {
+      "taskId": "task-03-kinetic-checkout",
+      "hasRuns": false,
+      "summary": null,
+      "runs": {
+        "baseline": {
+          "skillId": "baseline",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "impeccable": {
+          "skillId": "impeccable",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "ui-skills": {
+          "skillId": "ui-skills",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "emilkowalski": {
+          "skillId": "emilkowalski",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "taste-skill": {
+          "skillId": "taste-skill",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        }
+      }
+    },
+    "task-04-slop-remediation": {
+      "taskId": "task-04-slop-remediation",
+      "hasRuns": false,
+      "summary": null,
+      "runs": {
+        "baseline": {
+          "skillId": "baseline",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "impeccable": {
+          "skillId": "impeccable",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "ui-skills": {
+          "skillId": "ui-skills",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "emilkowalski": {
+          "skillId": "emilkowalski",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        },
+        "taste-skill": {
+          "skillId": "taste-skill",
+          "available": false,
+          "previewUrl": null,
+          "notes": "",
+          "audit": null,
+          "evaluation": null
+        }
+      }
+    }
+  }
+}

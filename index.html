@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>check-ui-exam | Test UI Skills &amp; Pick the Right One</title>
+  <meta name="description" content="Test AI UI skills side by side and pick the right one for your project. Bring your PRD or just bring your vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand-link" href="./index.html">
+        <span class="reticle" aria-hidden="true"><span></span></span>
+        <span class="brand-wordmark">check-ui-exam</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="./viewer/index.html" class="nav-link">Optical Bench</a>
+        <a href="https://github.com/blip-cmd/check-ui-exam" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="hero-stage">
+      <div class="hero-copy">
+        <p class="kicker">AI UI Skill Selector</p>
+        <h1 class="hero-title">Test UI skills. Pick the right one for your project.</h1>
+      </div>
+
+      <section class="picker-panel" aria-label="Skill picker">
+        <div class="mode-grid" role="tablist" aria-label="Input mode">
+          <button type="button" role="tab" id="modePrdBtn" class="mode-card active" data-mode="prd" aria-selected="true">
+            <span class="mode-tag">01</span>
+            <span class="mode-name">Bring your PRD</span>
+          </button>
+          <button type="button" role="tab" id="modeVisionBtn" class="mode-card" data-mode="vision" aria-selected="false">
+            <span class="mode-tag">02</span>
+            <span class="mode-name">Just bring your vision</span>
+          </button>
+        </div>
+
+        <form id="pickerForm" class="brief-form">
+          <label class="sr-only" for="briefInput">Describe your PRD or vision</label>
+          <textarea
+            id="briefInput"
+            class="brief-input"
+            rows="3"
+            placeholder="Paste a short PRD, feature list, or product constraints..."
+          ></textarea>
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Get Picks</button>
+            <button type="button" id="readReportBtn" class="secondary-btn" aria-expanded="false" aria-controls="fullReportSection">
+              Read Full Report
+            </button>
+            <a href="./viewer/index.html" class="ghost-link">Open Live Optical Bench</a>
+          </div>
+        </form>
+
+        <div class="picks-wrap" aria-live="polite">
+          <div class="picks-header">
+            <span class="picks-label" id="picksHeading">Selected Picks</span>
+            <span class="picks-meta" id="picksModeTag">PRD Mode</span>
+          </div>
+          <div id="picksGrid" class="picks-grid"></div>
+        </div>
+      </section>
+
+      <section id="fullReportSection" class="report-drawer" hidden aria-label="Full evaluation report">
+        <div class="report-head">
+          <div>
+            <p class="kicker">Exam 01 Full Report</p>
+            <h2 class="report-title">Pulseledger Single-Record Evaluation</h2>
+          </div>
+          <div class="report-head-actions">
+            <a href="./viewer/index.html" class="primary-btn small-btn">Compare Live Side-by-Side</a>
+            <button type="button" id="closeReportBtn" class="secondary-btn small-btn">Close Report</button>
+          </div>
+        </div>
+
+        <p class="report-summary" id="reportSummaryText"></p>
+
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Skill</th>
+                <th class="num">Total</th>
+                <th class="num">Identity</th>
+                <th class="num">Spatial</th>
+                <th class="num">Motion</th>
+                <th class="num">States</th>
+                <th class="num">A11y</th>
+                <th class="num">Hygiene</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="report-footer-grid">
+          <div class="report-note-box">
+            <h3>Protocol</h3>
+            <p>All five isolated runs used the identical base model and prompt, verified at 1440px, 768px, and 390px with zero runtime errors and zero horizontal overflow.</p>
+          </div>
+          <div class="report-note-box">
+            <h3>Queued: Exam 02 (Open Brief)</h3>
+            <p>Next evaluation tests a minimal two-sentence brief with no PRD (Kestrel Roasters) so each skill drives layout, copy, and visual identity autonomously.</p>
+          </div>
+          <div class="report-note-box">
+            <h3>Run Locally</h3>
+            <code class="cli-block">git clone https://github.com/blip-cmd/check-ui-exam.git &amp;&amp; cd check-ui-exam &amp;&amp; npm run preview</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Code: <a href="./LICENSE">GNU AGPL-3.0</a> · Exam &amp; Reports: <a href="./LICENSE-CONTENT.md">CC BY-NC-ND 4.0</a> · Contributions: <a href="./CLA.md">CLA</a></span>
+      <span>Copyright (c) 2026 <a href="https://github.com/blip-cmd/check-ui-exam" target="_blank" rel="noopener">blip-cmd</a></span>
+    </footer>
+  </div>
+
+  <script type="module" src="./landing.js"></script>
+</body>
+</html>
