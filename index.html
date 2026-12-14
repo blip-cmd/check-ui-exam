@@ -8,7 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./landing.css" />
+  <link rel="stylesheet" href="./landing.css?v=3" />
+  <script>
+    try {
+      var savedTheme = window.localStorage.getItem('check_ui_exam_theme_v1') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="page-shell">
@@ -127,6 +133,6 @@
     </footer>
   </div>
 
-  <script type="module" src="./landing.js"></script>
+  <script type="module" src="./landing.js?v=3"></script>
 </body>
 </html>
