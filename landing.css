@@ -1,16 +1,18 @@
 :root {
-  --bg: #0a0c10;
-  --surface: #11141b;
-  --surface-raised: #171b24;
-  --control: #0d1016;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --ink: #f3f5f8;
-  --ink-secondary: #a2aab8;
-  --ink-muted: #6c7483;
-  --accent: #f06837;
-  --accent-soft: rgba(240, 104, 55, 0.15);
-  --teal: #2cc9b3;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-raised: #f4f3ef;
+  --control: #f7f6f2;
+  --border: rgba(20, 22, 26, 0.11);
+  --border-strong: rgba(20, 22, 26, 0.22);
+  --ink: #14161a;
+  --ink-secondary: #4b5260;
+  --ink-muted: #6c7382;
+  --accent: #d94e1f;
+  --accent-hover: #bf4116;
+  --accent-soft: rgba(217, 78, 31, 0.1);
+  --teal: #0e7c6b;
+  --teal-soft: rgba(14, 124, 107, 0.1);
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -74,7 +76,7 @@ body {
   height: 26px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
-  background: radial-gradient(circle at 30% 30%, rgba(240, 104, 55, 0.28), transparent 65%), var(--control);
+  background: radial-gradient(circle at 30% 30%, rgba(217, 78, 31, 0.16), transparent 65%), var(--surface);
   display: grid;
   place-items: center;
 }
@@ -139,6 +141,7 @@ body {
   font-size: clamp(40px, 6vw, 64px);
   line-height: 1.03;
   letter-spacing: -0.01em;
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -150,6 +153,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 10px 28px rgba(20, 22, 26, 0.04);
 }
 
 .mode-grid {
@@ -186,15 +190,16 @@ body {
 }
 
 .mode-card.active {
-  background: var(--surface-raised);
+  background: var(--surface);
   border-color: var(--accent);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(240, 104, 55, 0.25);
+  box-shadow: 0 0 0 1px rgba(217, 78, 31, 0.18), 0 4px 12px rgba(20, 22, 26, 0.05);
 }
 
 .mode-tag {
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -222,7 +227,7 @@ body {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
-  transition: border-color 150ms var(--ease);
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
 }
 
 .brief-input::placeholder {
@@ -231,6 +236,7 @@ body {
 
 .brief-input:focus {
   outline: none;
+  background: var(--surface);
   border-color: var(--accent);
 }
 
@@ -259,34 +265,35 @@ body {
 }
 
 .primary-btn {
-  background: var(--accent);
-  color: #0b0c10;
+  background: var(--ink);
+  color: #ffffff;
   border: 1px solid transparent;
 }
 
 .primary-btn:hover {
-  background: #f57a4d;
+  background: #2b303a;
 }
 
 .secondary-btn {
-  background: var(--control);
+  background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);
 }
 
 .secondary-btn:hover {
+  background: var(--surface-raised);
   border-color: var(--ink-secondary);
 }
 
 .ghost-link {
   margin-left: auto;
   color: var(--teal);
-  border: 1px solid rgba(44, 201, 179, 0.35);
-  background: rgba(44, 201, 179, 0.06);
+  border: 1px solid rgba(14, 124, 107, 0.3);
+  background: var(--teal-soft);
 }
 
 .ghost-link:hover {
-  background: rgba(44, 201, 179, 0.14);
+  background: rgba(14, 124, 107, 0.16);
 }
 
 .small-btn {
@@ -344,8 +351,8 @@ textarea:focus-visible {
 }
 
 .pick-card.primary-pick {
-  border-color: rgba(240, 104, 55, 0.55);
-  background: linear-gradient(180deg, rgba(240, 104, 55, 0.07), transparent 55%), var(--control);
+  border-color: rgba(217, 78, 31, 0.45);
+  background: linear-gradient(180deg, rgba(217, 78, 31, 0.05), transparent 55%), var(--surface);
 }
 
 .pick-top {
@@ -366,7 +373,7 @@ textarea:focus-visible {
 }
 
 .pick-card:not(.primary-pick) .pick-rank {
-  background: rgba(44, 201, 179, 0.14);
+  background: var(--teal-soft);
   color: var(--teal);
 }
 
@@ -382,6 +389,7 @@ textarea:focus-visible {
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 .pick-cmd-row {
@@ -389,7 +397,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: #080a0e;
+  background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 7px 10px;
@@ -398,7 +406,7 @@ textarea:focus-visible {
 .pick-cmd {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--ink-secondary);
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -406,7 +414,7 @@ textarea:focus-visible {
 
 .copy-btn {
   appearance: none;
-  background: var(--surface-raised);
+  background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);
   border-radius: 5px;
@@ -415,6 +423,10 @@ textarea:focus-visible {
   font-size: 10.5px;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+.copy-btn:hover {
+  background: var(--control);
 }
 
 .pick-links {
@@ -447,6 +459,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 10px 28px rgba(20, 22, 26, 0.04);
 }
 
 .report-drawer[hidden] {
@@ -484,7 +497,7 @@ textarea:focus-visible {
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: var(--control);
+  background: var(--surface);
 }
 
 .report-table {
@@ -508,6 +521,7 @@ textarea:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
+  background: var(--control);
 }
 
 .report-table td.num,
