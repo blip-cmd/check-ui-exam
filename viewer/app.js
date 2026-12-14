@@ -365,17 +365,22 @@ function renderMatrixView(stage, taskBundle) {
     grid.appendChild(card);
 
     if (run?.available && run.previewUrl) {
+      const box = el('div', {
+        style: 'position:relative;width:100%;height:330px;overflow:hidden;background:#fff;'
+      });
       const iframe = el('iframe', {
         className: 'preview-iframe',
         src: run.previewUrl,
         title: `${skill.name} miniature`,
         loading: 'lazy'
       });
-      well.appendChild(iframe);
+      box.appendChild(iframe);
+      well.appendChild(box);
       const ro = new ResizeObserver(() => {
         const w = Math.max(300, well.getBoundingClientRect().width);
         const targetW = appState.viewport === 'fluid' ? 1280 : Number(appState.viewport) || 1440;
         const scale = Math.min(1, w / targetW);
+        box.style.width = `${Math.round(targetW * scale)}px`;
         iframe.style.width = `${targetW}px`;
         iframe.style.height = `${Math.round(330 / scale)}px`;
         iframe.style.transform = `scale(${scale})`;
