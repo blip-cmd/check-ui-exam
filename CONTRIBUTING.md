@@ -38,3 +38,4 @@ npm run audit
 * Verify all modified or newly added `index.html` runs load with zero console errors and zero horizontal overflow at `1440px`, `768px`, and `390px`.
 * Use atomic Conventional Commits (`feat(tasks): ...`, `feat(runs): ...`, `fix(viewer): ...`, `docs(readme): ...`).
 * Never commit secrets, `.env` files, or `node_modules/`.
+* By opening a pull request, you confirm that you agree to the [Contributor License Agreement](CLA.md) (`GNU AGPL-3.0` for code, `CC BY-NC-ND 4.0` for exam briefs and reports, with dual-licensing rights granted to `blip-cmd`).

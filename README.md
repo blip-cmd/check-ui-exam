@@ -55,7 +55,9 @@ check-ui-exam/
 ├── tests/                    # Node test suite for auditor and schema integrity
 ├── TODO.md                   # Queued Exam 02 open-ended evaluation and roadmap
 ├── CONTRIBUTING.md           # How to add skills, tasks, and controlled runs
-└── LICENSE                   # MIT License
+├── CLA.md                    # Contributor License Agreement
+├── LICENSE                   # GNU AGPL-3.0 (code)
+└── LICENSE-CONTENT.md        # Creative Commons BY-NC-ND 4.0 (exam briefs, rubric, reports)
 ```
 
 ## Roadmap: Exam 02 (Open-Ended Brief)
@@ -64,5 +66,9 @@ Exam 01 tests how skills execute a rich specification. Next on the roadmap ([TOD
 
 ## License & Attribution
 
-* The harness, comparison studio, rubric, exam briefs, and generated run outputs are licensed under the [MIT License](LICENSE).
-* Vendored upstream skill files in `skills/` retain their respective upstream licenses and authorship: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, Paul Bakaus), [UI Skills](https://github.com/ibelick/skills) (MIT, Julien Thibeaut), [Emil Kowalski Skills](https://github.com/emilkowalski/skills) (Emil Kowalski), and [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT, Leonxlnx).
+* **Code** (`bin/`, `viewer/`, `tests/`, and tooling) is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE). You may use, study, and modify it, and if you distribute or run a modified version as a hosted web service, you must publish your modified source under AGPL-3.0 with attribution.
+* **Exam Briefs, Rubric & Evaluation Reports** (`tasks/`, `runs/*/evaluations.json`, `runs/*/NOTES.md`, and documentation) are licensed under [Creative Commons BY-NC-ND 4.0](LICENSE-CONTENT.md). You may read and share them with credit, but may not sell them or publish modified commercial derivatives.
+* **Contributions & Commercial Licensing:** All pull requests require agreement to the [Contributor License Agreement](CLA.md), which preserves public availability while granting `blip-cmd` dual-licensing and commercial rights.
+* **Vendored Upstream Skills:** Files in `skills/` retain their respective upstream licenses and authorship: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, Paul Bakaus), [UI Skills](https://github.com/ibelick/skills) (MIT, Julien Thibeaut), [Emil Kowalski Skills](https://github.com/emilkowalski/skills) (Emil Kowalski), and [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT, Leonxlnx).
+
+Copyright (c) 2026 blip-cmd. All rights reserved where applicable.
