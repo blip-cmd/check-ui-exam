@@ -52,6 +52,7 @@ const FALLBACK_SKILLS = [
 ];
 
 let activeMode = 'prd';
+let hasSubmitted = false;
 let skillsCatalog = FALLBACK_SKILLS;
 let reportSummary =
   'Every UI skill outperformed the raw baseline (+14 to +19 points) on the exact same model and prompt. Emil Kowalski led overall (93/100), Taste Skill led showcase storytelling (91/100), Impeccable led visual art direction (90/100), and UI Skills led accessibility (88/100).';
@@ -105,12 +106,17 @@ function selectPicks(mode, rawText) {
 }
 
 function renderPicks() {
-  const inputVal = document.getElementById('briefInput').value;
+  const wrap = document.getElementById('picksWrap');
+  if (wrap) {
+    wrap.hidden = false;
+  }
+  const inputVal = document.getElementById('briefInput').value.trim();
   const picks = selectPicks(activeMode, inputVal);
   const grid = document.getElementById('picksGrid');
   grid.replaceChildren();
 
-  document.getElementById('picksModeTag').textContent = activeMode === 'prd' ? 'PRD Mode' : 'Vision Mode';
+  const modeLabel = activeMode === 'prd' ? 'PRD Mode' : 'Vision Mode';
+  document.getElementById('picksModeTag').textContent = inputVal ? `${modeLabel} · Matched` : modeLabel;
 
   picks.forEach((skill, idx) => {
     const copyBtn = el('button', {
@@ -199,7 +205,9 @@ function setMode(nextMode) {
     ? 'Paste a short PRD, feature list, or product constraints...'
     : 'Describe your vibe, audience, or one-sentence vision...';
 
-  renderPicks();
+  if (hasSubmitted) {
+    renderPicks();
+  }
 }
 
 async function hydrateFromStaticState() {
@@ -280,7 +288,12 @@ async function init() {
 
   document.getElementById('pickerForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    hasSubmitted = true;
     renderPicks();
+    const wrap = document.getElementById('picksWrap');
+    if (wrap) {
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 
   const reportSection = document.getElementById('fullReportSection');
@@ -299,7 +312,6 @@ async function init() {
   readReportBtn.addEventListener('click', () => toggleReport(reportSection.hidden));
   closeReportBtn.addEventListener('click', () => toggleReport(false));
 
-  renderPicks();
   renderReportTable();
 }
 

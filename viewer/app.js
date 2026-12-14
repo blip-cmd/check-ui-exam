@@ -839,7 +839,42 @@ async function loadStudioState() {
   return data;
 }
 
+const THEME_STORAGE_KEY = 'check_ui_exam_theme_v1';
+
+function applyViewerTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('viewerThemeBtn');
+  if (btn) {
+    btn.textContent = isDark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+  }
+}
+
+function initViewerTheme() {
+  let saved = 'light';
+  try {
+    saved = window.localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+  } catch {
+    saved = 'light';
+  }
+  applyViewerTheme(saved);
+  const btn = document.getElementById('viewerThemeBtn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyViewerTheme(next);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+    });
+  }
+}
+
 async function boot() {
+  initViewerTheme();
   const data = await loadStudioState();
   appState.data = data;
   appState.taskId = data.defaultTaskId || data.tasks[0]?.id || '';

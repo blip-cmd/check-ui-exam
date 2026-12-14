@@ -7,7 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+  <script>
+    try {
+      var savedTheme = window.localStorage.getItem('check_ui_exam_theme_v1') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="studio-shell">
@@ -47,6 +53,10 @@
         <button type="button" id="scaleToggleBtn" class="ghost-btn active" aria-pressed="true" title="Scale simulated viewport proportionally to fit pane">
           Fit Scale: ON
         </button>
+
+        <button type="button" id="viewerThemeBtn" class="ghost-btn" aria-pressed="false" title="Switch color theme">
+          Dark
+        </button>
       </div>
     </header>
 
@@ -73,6 +83,6 @@
     <main id="stageRoot" class="stage-root" role="main"></main>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>

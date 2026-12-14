@@ -365,6 +365,25 @@ textarea:focus-visible {
   gap: 12px;
 }
 
+.picks-wrap[hidden] {
+  display: none;
+}
+
+@keyframes pickReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pick-card {
+  animation: pickReveal 180ms var(--ease) both;
+}
+
 .picks-header {
   display: flex;
   align-items: center;
@@ -608,7 +627,8 @@ textarea:focus-visible {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--teal);
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .site-footer {
