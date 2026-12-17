@@ -1,13 +1,12 @@
 # Project TODO
 
-## Next Evaluation Milestone
+## Completed Milestones
 
-- [ ] **Run Exam 02 (`exam-02-open-brief`):** Execute five isolated builds (baseline + Impeccable + UI Skills + Emil Kowalski + Taste Skill) against the deliberately vague two-sentence brief in `tasks/exam-02-open-brief/PROMPT.md` with no detailed PRD, letting each skill drive architecture, art direction, copy, and interactions.
-  - Initialize run folders with: `node bin/ui-exam.mjs init-run exam-02-open-brief`
-  - Audit static hygiene with: `node bin/ui-exam.mjs audit exam-02-open-brief`
-  - Record single-record scores in `runs/exam-02-open-brief/evaluations.json` and compare against Exam 01 to measure how each skill performs under high-specification vs. open-ended briefs.
+- [x] **Exam 01 (`exam-01-pulseledger`):** Five isolated same-model builds against a detailed interactive PRD, verified at 1440/768/390px and scored on the single-record 100-point rubric.
+- [x] **Exam 02 (`exam-02-open-brief`):** Five isolated same-model builds against the minimal two-sentence **Kestrel Roasters** brief with no PRD, audited, visually verified in browser, scored in `runs/exam-02-open-brief/evaluations.json`, and published to GitHub Pages.
 
-## Optional Follow-Ups
+## Upcoming Follow-Ups
 
-- [ ] Execute reserve bank tasks (`task-02-saltmarsh-archive`, `task-03-kinetic-checkout`, `task-04-slop-remediation`) as needed.
-- [ ] Add cross-model comparison runs (for example, running the same Exam 01 prompt on a second base model to separate model capability from skill lift).
+- [ ] Execute reserve bank tasks (`task-02-saltmarsh-archive`, `task-03-kinetic-checkout`, `task-04-slop-remediation`).
+- [ ] Add cross-model comparison runs (running Exam 01 and Exam 02 on a second base model to separate model capability from skill lift).
+- [ ] Build a server-side Live Cloud PRD Runner for on-demand visitor evaluations.

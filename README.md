@@ -18,6 +18,18 @@ All five isolated runs used the exact same model and prompt ([tasks/exam-01-puls
 | 4 | **UI Skills** | [ui-skills.com](https://www.ui-skills.com/) | **88/100** | 8/8 | Strict accessibility and design-system hygiene (`20/20` accessibility, 66 ARIA attributes) |
 | 5 | **Baseline (No Skill)** | Control run | **74/100** | 4/8 | Functional control; missed `tabular-nums`, `prefers-reduced-motion`, `:active` states, and used `transition: all` |
 
+## Exam 02 Results (Kestrel Roasters Minimal Open Brief)
+
+A deliberately vague two-sentence brief with no PRD ([tasks/exam-02-open-brief/PROMPT.md](tasks/exam-02-open-brief/PROMPT.md)) so each skill had to invent the layout, visual world, copy voice, and interactive scope autonomously:
+
+| Rank | Skill Package | Score | Hygiene Checks | Observed Highlights |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | **Emil Kowalski** | **94/100** | 8/8 | Cleanest `390px` mobile framing (`20/20` spatial, `20/20` motion), Loring S15 curve, roast comparator slider, clip-path tabs |
+| 2 | **Impeccable** | **91/100** | 7/8 | Top visual art direction (`20/20` identity), warm OKLCH parchment-to-espresso brew lab, live-switching SVG roast curve plot |
+| 3 | **Taste Skill** | **88/100** | 7/8 | Disciplined Finnieston `place` aesthetic, arched-window architectural SVG scene, single primary CTA |
+| 4 | **UI Skills** | **85/100** | 8/8 | Top ARIA accessibility (`69` attributes, `alertdialog` clear confirmation), penalized by an observed `75px` mobile overflow at `390px` |
+| 5 | **Baseline (No Skill)** | **79/100** | 5/8 | Warm coffee palette with zero mobile overflow, but omitted `tabular-nums`, `prefers-reduced-motion`, and used `transition: all` |
+
 ## Try It Locally in 10 Seconds
 
 Requires Node.js 20+ (zero external `npm` dependencies to install).

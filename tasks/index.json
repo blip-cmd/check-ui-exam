@@ -13,9 +13,9 @@
     },
     {
       "id": "exam-02-open-brief",
-      "kind": "flagship-exam-todo",
-      "title": "Exam 02: Kestrel Roasters Minimal Open Brief (TODO)",
-      "badge": "TODO · Open Brief",
+      "kind": "flagship-exam",
+      "title": "Exam 02: Kestrel Roasters Minimal Open Brief",
+      "badge": "Open Brief Exam",
       "summary": "Deliberately vague two-sentence prompt with no PRD so each AI UI skill must supply its own layout architecture, visual identity, copy voice, and interactive scope.",
       "promptPath": "tasks/exam-02-open-brief/PROMPT.md",
       "whyItDiscriminates": "Reveals how each skill behaves when requirements are underspecified: whether it defaults to generic SaaS boilerplate or invents a cohesive, domain-appropriate world."

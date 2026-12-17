@@ -79,9 +79,9 @@ function el(tag, attrs = {}, children = []) {
 function selectPicks(mode, rawText) {
   const q = (rawText || '').toLowerCase();
   const scores = {
-    emilkowalski: mode === 'prd' ? 10 : 4,
+    emilkowalski: mode === 'prd' ? 10 : 10,
     'ui-skills': mode === 'prd' ? 8 : 3,
-    'taste-skill': mode === 'vision' ? 10 : 5,
+    'taste-skill': mode === 'vision' ? 8 : 5,
     impeccable: mode === 'vision' ? 9 : 6
   };
 
@@ -91,17 +91,25 @@ function selectPicks(mode, rawText) {
   if (/(a11y|accessib|wcag|aria|compliance|enterprise|government|form|keyboard|audit|refactor)/.test(q)) {
     scores['ui-skills'] += 6;
   }
-  if (/(landing|launch|marketing|showcase|hero|startup|diagram|product page|convert|pricing)/.test(q)) {
+  if (/(landing|launch|marketing|showcase|hero|startup|diagram|product page|convert|pricing|place|shop|cafe)/.test(q)) {
     scores['taste-skill'] += 5;
   }
-  if (/(brand|editorial|portfolio|luxury|magazine|gallery|art|aesthetic|palette|typography|cafe|studio|hotel)/.test(q)) {
+  if (/(brand|editorial|portfolio|luxury|magazine|gallery|art|aesthetic|palette|typography|roaster|coffee|studio|hotel)/.test(q)) {
     scores.impeccable += 6;
   }
 
   return Object.entries(scores)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
-    .map(([id]) => skillsCatalog.find((s) => s.id === id))
+    .map(([id]) => {
+      const base = skillsCatalog.find((s) => s.id === id);
+      if (!base) return null;
+      const exam2Url = `./runs/exam-02-open-brief/${id}/index.html`;
+      return {
+        ...base,
+        previewUrl: mode === 'vision' ? exam2Url : base.previewUrl
+      };
+    })
     .filter(Boolean);
 }
 

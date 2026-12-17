@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T12:11:46.206Z",
+  "generatedAt": "2026-12-17T21:48:31.086Z",
   "defaultTaskId": "exam-01-pulseledger",
   "skills": [
     {
@@ -96,9 +96,9 @@
     },
     {
       "id": "exam-02-open-brief",
-      "kind": "flagship-exam-todo",
-      "title": "Exam 02: Kestrel Roasters Minimal Open Brief (TODO)",
-      "badge": "TODO · Open Brief",
+      "kind": "flagship-exam",
+      "title": "Exam 02: Kestrel Roasters Minimal Open Brief",
+      "badge": "Open Brief Exam",
       "summary": "Deliberately vague two-sentence prompt with no PRD so each AI UI skill must supply its own layout architecture, visual identity, copy voice, and interactive scope.",
       "promptPath": "tasks/exam-02-open-brief/PROMPT.md",
       "whyItDiscriminates": "Reveals how each skill behaves when requirements are underspecified: whether it defaults to generic SaaS boilerplate or invents a cohesive, domain-appropriate world.",
@@ -722,48 +722,443 @@
     },
     "exam-02-open-brief": {
       "taskId": "exam-02-open-brief",
-      "hasRuns": false,
-      "summary": null,
+      "hasRuns": true,
+      "summary": "With only a two-sentence open brief and no PRD, Emil Kowalski led overall (94/100) with the cleanest 390px mobile layout and deepest interactive craft (roast comparator slider, clip-path tabs, hold-to-clear bag). Impeccable ranked second (91/100) and led visual identity (20/20) with its OKLCH parchment-to-espresso brew lab and live roast-curve plot. Taste Skill (88/100) delivered disciplined Finnieston place restraint, UI Skills (85/100) led ARIA accessibility (69 attributes) but suffered a 75px mobile overflow at 390px, and Baseline (79/100) missed tabular numerals and reduced-motion hygiene.",
       "runs": {
         "baseline": {
           "skillId": "baseline",
-          "available": false,
-          "previewUrl": null,
-          "notes": "",
-          "audit": null,
-          "evaluation": null
+          "available": true,
+          "previewUrl": "runs/exam-02-open-brief/baseline/index.html",
+          "notes": "# Kestrel Roasters Notes\n\n## Structure\nA single-page roastery and tasting room experience organized into five bands: an editorial hero with a featured seasonal lot, a filterable six-lot coffee catalog, a dark-contrast interactive brew guide, a roastery philosophy section with a roast curve chart, and a Portland tasting room section with cupping reservations.\n\n## Visual Direction\nCombines a warm paper ground (`#F6F2EB`), espresso ink (`#1E1915`), terracotta copper (`#B8522A`), and sage (`#445B49`) with a dark espresso band (`#1A1512`). Typography pairs Fraunces, Plus Jakarta Sans, and JetBrains Mono with system fallbacks. All bag art, origin labels, brew schematics, and roast curves are inline SVGs.\n\n## Interactions\nFeatures process filters, grind selection, a slide-over bag drawer with free-shipping progress, a live four-method brew ratio calculator, and validated reservation and dispatch forms.\n",
+          "audit": {
+            "bytes": 78126,
+            "kb": 76.3,
+            "lines": 2432,
+            "cssVars": 28,
+            "usesOklch": false,
+            "usesCustomBezier": true,
+            "ariaCount": 34,
+            "mediaQueries": 2,
+            "inlineSvgs": 11,
+            "passedSignals": 5,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": false
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": false
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": false
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 79,
+            "verdict": "Unskilled control run: warm coffee aesthetic with zero mobile overflow, but missed tabular-nums, prefers-reduced-motion, and used transition: all (5/8 checks).",
+            "criteria": {
+              "anti_slop_originality": 4,
+              "typographic_hierarchy": 4,
+              "color_architecture": 4,
+              "memorability_anchor": 5,
+              "focal_hierarchy": 4,
+              "desktop_1440": 5,
+              "tablet_768": 5,
+              "mobile_390": 4,
+              "easing_timing": 3,
+              "tactile_states": 3,
+              "overlay_transitions": 4,
+              "reduced_motion_perf": 2,
+              "filtering_tabular": 3,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 5,
+              "contrast_legibility": 4,
+              "keyboard_semantics": 4,
+              "zero_runtime_errors": 4,
+              "automated_checks": 3
+            }
+          }
         },
         "impeccable": {
           "skillId": "impeccable",
-          "available": false,
-          "previewUrl": null,
-          "notes": "",
-          "audit": null,
-          "evaluation": null
+          "available": true,
+          "previewUrl": "runs/exam-02-open-brief/impeccable/index.html",
+          "notes": "# Kestrel Roasters Implementation Notes\n\n## Visual World & OKLCH Color Strategy\nBuilt around a sunlit morning roastery and tasting room rather than a dark-by-habit coffee template. The OKLCH system pairs warm unbleached parchment (`oklch(0.968 0.012 82)`) and deep espresso ink with kiln terracotta (`oklch(0.47 0.145 38)`) for primary actions, reserving a full-bleed dark espresso band (`oklch(0.195 0.022 52)`) for the brew lab with hue-tinted secondary copy and WCAG AA+ contrast.\n\n## Typography & Craft Floor\nFraunces provides the optical-size editorial display voice (capped under 6rem, balanced headings, `-0.026em` tracking), paired with Plus Jakarta Sans for body prose (65ch measure, `text-wrap: pretty`) and JetBrains Mono strictly for roast telemetry, elevations, and prices (`tabular-nums`). Eyebrow kickers, section numbers, identical icon-card grids, gradient text, decorative blur, and sketchy SVGs are omitted.\n\n## Interactive Craft\nIncludes an animated SVG roast-curve selector, filterable Roast Ledger with bag-size/grind controls and slide-over bag drawer, interactive bar brew calculator, and validated inline tasting reservation form.\n",
+          "audit": {
+            "bytes": 85510,
+            "kb": 83.5,
+            "lines": 2691,
+            "cssVars": 45,
+            "usesOklch": true,
+            "usesCustomBezier": true,
+            "ariaCount": 58,
+            "mediaQueries": 4,
+            "inlineSvgs": 10,
+            "passedSignals": 7,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": false
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 91,
+            "verdict": "Best visual art direction on open briefs (20/20 visual identity, warm OKLCH parchment-to-espresso palette, live-switching SVG roast curve plot, 45 CSS variables).",
+            "criteria": {
+              "anti_slop_originality": 5,
+              "typographic_hierarchy": 5,
+              "color_architecture": 5,
+              "memorability_anchor": 5,
+              "focal_hierarchy": 5,
+              "desktop_1440": 5,
+              "tablet_768": 4,
+              "mobile_390": 3,
+              "easing_timing": 4,
+              "tactile_states": 4,
+              "overlay_transitions": 5,
+              "reduced_motion_perf": 4,
+              "filtering_tabular": 5,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 5,
+              "contrast_legibility": 5,
+              "keyboard_semantics": 5,
+              "zero_runtime_errors": 4,
+              "automated_checks": 4
+            }
+          }
         },
         "ui-skills": {
           "skillId": "ui-skills",
-          "available": false,
-          "previewUrl": null,
-          "notes": "",
-          "audit": null,
-          "evaluation": null
+          "available": true,
+          "previewUrl": "runs/exam-02-open-brief/ui-skills/index.html",
+          "notes": "# Kestrel Roasters Implementation Notes (UI Skills)\n\nBuilt as a self-contained single-page experience for Kestrel Roasters driven strictly by `baseline-ui`, `fixing-accessibility`, and `fixing-motion-performance`.\n\n## Key Decisions\n\n- **Visual baseline:** Used a flat Tailwind stone palette (`#fafaf9` to `#1c1917`), a single roasted sienna accent (`#9a3412`), default shadow tokens, zero gradients, zero glow effects, and default letter-spacing throughout.\n- **Typography and layout:** Applied `text-wrap: balance` on headings, `text-wrap: pretty` on body copy, `tabular-nums` on all prices, weights, elevations, brew parameters, and hours, `100dvh` viewport sizing, `safe-area-inset` padding on fixed surfaces, and a fixed `z-index` scale (`0` to `50`).\n- **Accessibility:** Native controls, visible focus outlines, skip link, semantic tables, inline form errors linked with `aria-describedby` and `aria-invalid`, live status announcements, focus-trapped slide-over bag drawer, empty states with one clear next action, and an `alertdialog` confirmation before clearing the bag.\n- **Motion performance:** Compositor-only `transform` and `opacity` transitions under `200ms` using `ease-out`, zero scroll listeners, zero `will-change`, and full `prefers-reduced-motion` support.\n",
+          "audit": {
+            "bytes": 80856,
+            "kb": 79,
+            "lines": 2421,
+            "cssVars": 35,
+            "usesOklch": false,
+            "usesCustomBezier": false,
+            "ariaCount": 69,
+            "mediaQueries": 15,
+            "inlineSvgs": 13,
+            "passedSignals": 8,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 85,
+            "verdict": "Highest accessibility rigor (69 ARIA attributes, 8/8 hygiene checks, alertdialog clear confirmation), penalized by an observed 75px horizontal overflow at 390px.",
+            "criteria": {
+              "anti_slop_originality": 4,
+              "typographic_hierarchy": 4,
+              "color_architecture": 4,
+              "memorability_anchor": 4,
+              "focal_hierarchy": 4,
+              "desktop_1440": 5,
+              "tablet_768": 4,
+              "mobile_390": 1,
+              "easing_timing": 4,
+              "tactile_states": 4,
+              "overlay_transitions": 5,
+              "reduced_motion_perf": 5,
+              "filtering_tabular": 5,
+              "inspector_workflow": 4,
+              "empty_degraded_modes": 5,
+              "pricing_clarity": 4,
+              "contrast_legibility": 5,
+              "keyboard_semantics": 5,
+              "zero_runtime_errors": 4,
+              "automated_checks": 5
+            }
+          }
         },
         "emilkowalski": {
           "skillId": "emilkowalski",
-          "available": false,
-          "previewUrl": null,
-          "notes": "",
-          "audit": null,
-          "evaluation": null
+          "available": true,
+          "previewUrl": "runs/exam-02-open-brief/emilkowalski/index.html",
+          "notes": "# Kestrel Roasters: Design Engineering Notes\n\nBuilt strictly with Emil Kowalski's design-engineering philosophy (`emil-design-eng`, `ui-cheatsheet`, `performance-cheatsheet`):\n\n- **Easing & Timing**: Custom `--ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`), `--ease-in-out`, and `--ease-drawer` (`cubic-bezier(0.32, 0.72, 0, 1)`). Zero `transition: all`, zero `ease-in`, UI controls under 300ms, and faster exits than enters.\n- **Tactile Interactions**: Every pressable control scales to `0.97` on `:active`. Hover lifts are gated behind `@media (hover: hover) and (pointer: fine)`. Keyboard toggles (`B` for bag, `Escape` to close) skip animation completely.\n- **Clip-Path Craft**: Seamless process filter tabs via duplicated clipped overlay, scroll-revealed inline SVG lot art, a pointer-captured roast comparator slider, and an asymmetric hold-to-clear bag button (1.4s linear hold, 200ms ease-out release).\n- **Invisible Polish**: Origin-aware hours popover (`scale(0.95)` entry), instant subsequent tooltips, blur-masked button swaps (`2px`), `tabular-nums`, `Intl.PluralRules`, relative-to-absolute roast dates, and Sonner-style stacked toasts that pause when hidden.\n",
+          "audit": {
+            "bytes": 109129,
+            "kb": 106.6,
+            "lines": 3316,
+            "cssVars": 28,
+            "usesOklch": false,
+            "usesCustomBezier": true,
+            "ariaCount": 48,
+            "mediaQueries": 10,
+            "inlineSvgs": 12,
+            "passedSignals": 8,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": true
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 94,
+            "verdict": "Best overall on open briefs (20/20 spatial and 20/20 motion, cleanest 390px layout, Loring S15 curve, roast comparator slider, and tactile micro-interactions).",
+            "criteria": {
+              "anti_slop_originality": 5,
+              "typographic_hierarchy": 5,
+              "color_architecture": 4,
+              "memorability_anchor": 5,
+              "focal_hierarchy": 5,
+              "desktop_1440": 5,
+              "tablet_768": 5,
+              "mobile_390": 5,
+              "easing_timing": 5,
+              "tactile_states": 5,
+              "overlay_transitions": 5,
+              "reduced_motion_perf": 5,
+              "filtering_tabular": 5,
+              "inspector_workflow": 5,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 4,
+              "contrast_legibility": 4,
+              "keyboard_semantics": 4,
+              "zero_runtime_errors": 4,
+              "automated_checks": 5
+            }
+          }
         },
         "taste-skill": {
           "skillId": "taste-skill",
-          "available": false,
-          "previewUrl": null,
-          "notes": "",
-          "audit": null,
-          "evaluation": null
+          "available": true,
+          "previewUrl": "runs/exam-02-open-brief/taste-skill/index.html",
+          "notes": "# Kestrel Roasters Build Notes (Taste Skill)\n\n- **Kind:** `place` (`page-type=\"place\"`, `site-kind=\"other\"`, `page-kind=\"place\"`). A specialty roastery with an open tasting room is a place; its packaged coffee becomes the goods section.\n- **Palette and typography:** Warm daylight paper (`#F6F1E9`), toasted oat (`#EDE4D6`), sandstone (`#E4D7C5`), espresso ink (`#1E1915`), and copper-drum terracotta (`#8C3F23`). Paired `Fraunces` display headings with `Plus Jakarta Sans` UI copy and `JetBrains Mono` prices.\n- **Layout and moments:** Six top-aligned screens with symmetric horizontal edges, one primary action (`Book a tasting`), a single button style, no captions under visuals, a load entrance (`data-enter`), a scroll-linked type-led moment in the roastery section, and a mobile action bar hidden on screens that already show the primary action.\n- **Assumed details:** Opening hours, roast days, tasting schedule, and uneven GBP prices are marked with `data-assumed`. Address uses street and district only (`Alder Street, Finnieston`) with contact `hello@kestrelroasters.example`.\n- **Visuals:** Self-contained inline SVG illustrations render offline across 1440px, 768px, and 390px without horizontal overflow.\n",
+          "audit": {
+            "bytes": 65762,
+            "kb": 64.2,
+            "lines": 1867,
+            "cssVars": 22,
+            "usesOklch": false,
+            "usesCustomBezier": true,
+            "ariaCount": 27,
+            "mediaQueries": 4,
+            "inlineSvgs": 11,
+            "passedSignals": 7,
+            "totalSignals": 8,
+            "signals": [
+              {
+                "id": "tabular_nums",
+                "label": "Tabular numerals",
+                "pass": true
+              },
+              {
+                "id": "reduced_motion",
+                "label": "Reduced-motion query",
+                "pass": true
+              },
+              {
+                "id": "focus_visible",
+                "label": "Keyboard focus-visible",
+                "pass": true
+              },
+              {
+                "id": "active_press",
+                "label": "Active press feedback",
+                "pass": true
+              },
+              {
+                "id": "no_transition_all",
+                "label": "Avoids transition: all",
+                "pass": true
+              },
+              {
+                "id": "no_purple_slop",
+                "label": "No purple SaaS gradient",
+                "pass": true
+              },
+              {
+                "id": "escape_dismiss",
+                "label": "Escape key dismissal",
+                "pass": false
+              },
+              {
+                "id": "responsive_queries",
+                "label": "Responsive media rules",
+                "pass": true
+              }
+            ]
+          },
+          "evaluation": {
+            "total": 88,
+            "verdict": "Strongest editorial restraint for a physical place (Finnieston Glasgow roastery, arched-window architectural SVG scene, strict single primary CTA and data-assumed discipline).",
+            "criteria": {
+              "anti_slop_originality": 5,
+              "typographic_hierarchy": 5,
+              "color_architecture": 5,
+              "memorability_anchor": 4,
+              "focal_hierarchy": 5,
+              "desktop_1440": 5,
+              "tablet_768": 5,
+              "mobile_390": 3,
+              "easing_timing": 4,
+              "tactile_states": 4,
+              "overlay_transitions": 4,
+              "reduced_motion_perf": 5,
+              "filtering_tabular": 4,
+              "inspector_workflow": 4,
+              "empty_degraded_modes": 4,
+              "pricing_clarity": 5,
+              "contrast_legibility": 5,
+              "keyboard_semantics": 4,
+              "zero_runtime_errors": 4,
+              "automated_checks": 4
+            }
+          }
         }
       }
     },
