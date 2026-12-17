@@ -1,0 +1,22 @@
+# check-ui-exam (UI Skill Optical Bench)
+
+> Controlled, side-by-side visual evaluation studio and single-record 100-point rubric comparing AI coding agent frontend UI skills (`impeccable.style`, `ui-skills.com`, `emilkowalski/skills`, and `tasteskill.dev`) against an unskilled baseline using the exact same model and prompt.
+
+## Live Pages
+- [Skill Picker & Overview](https://blip-cmd.github.io/check-ui-exam/): Choose "Bring your PRD" or "Just bring your vision" to pick the best UI skill for a project.
+- [Interactive Optical Bench](https://blip-cmd.github.io/check-ui-exam/viewer/): Side-by-Side Split, Curtain Diff slider, 5-Up Arena, proportionally scaled 1440px/768px/390px viewports, and Single-Record Rubric radar.
+- [Public Roadmap Board](https://blip-cmd.github.io/check-ui-exam/roadmap.html): Shipped exams, next-up tasks, and upcoming cloud runner milestones.
+- [Full Machine-Readable State JSON](https://blip-cmd.github.io/check-ui-exam/data/state.json): Complete scores, static hygiene telemetry, skill metadata, and prompt briefs.
+- [Full Text Digest](https://blip-cmd.github.io/check-ui-exam/llms-full.txt): Complete summary of Exam 01 and Exam 02 results for AI agent citation.
+
+## Evaluated UI Skill Packages
+- **Emil Kowalski** (`https://github.com/emilkowalski/skills`): `npx skills@latest add emilkowalski/skills` (Exam 01: 93/100, Exam 02: 94/100)
+- **Impeccable** (`https://impeccable.style/`): `npx impeccable install` (Exam 01: 90/100, Exam 02: 91/100)
+- **Taste Skill** (`https://www.tasteskill.dev/`): `npx skills add Leonxlnx/taste-skill` (Exam 01: 91/100, Exam 02: 88/100)
+- **UI Skills** (`https://www.ui-skills.com/`): `npx ui-skills start` (Exam 01: 88/100, Exam 02: 85/100)
+- **Baseline (No Skill)**: Unskilled control run (Exam 01: 74/100, Exam 02: 79/100)
+
+## Source Repository & License
+- GitHub: https://github.com/blip-cmd/check-ui-exam
+- Code License: GNU AGPL-3.0
+- Exam Briefs & Reports License: CC BY-NC-ND 4.0

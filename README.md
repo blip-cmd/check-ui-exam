@@ -74,9 +74,10 @@ check-ui-exam/
 └── LICENSE-CONTENT.md        # Creative Commons BY-NC-ND 4.0 (exam briefs, rubric, reports)
 ```
 
-## Roadmap: Exam 02 (Open-Ended Brief)
+## Agent Discovery, SEO & Site Analytics
 
-Exam 01 tests how skills execute a rich specification. Next on the roadmap ([TODO.md](TODO.md), [tasks/exam-02-open-brief/PROMPT.md](tasks/exam-02-open-brief/PROMPT.md)) is **Exam 02**: a deliberately vague two-sentence brief with no PRD so each skill must supply its own layout architecture, visual world, copy voice, and interactive scope.
+* **For AI Agents & Crawlers:** Machine-readable summaries live at [llms.txt](https://blip-cmd.github.io/check-ui-exam/llms.txt), [llms-full.txt](https://blip-cmd.github.io/check-ui-exam/llms-full.txt), and [data/state.json](https://blip-cmd.github.io/check-ui-exam/data/state.json), alongside `robots.txt`, `sitemap.xml`, and JSON-LD structured data.
+* **Privacy-Friendly Site Tracking:** Set your `goatcounterCode`, `ga4MeasurementId`, or `plausibleDomain` in [analytics.config.json](analytics.config.json) to activate zero-server pageview and event tracking (`get_picks`, `copy_install_cmd`) across all pages.
 
 ## License & Attribution
 

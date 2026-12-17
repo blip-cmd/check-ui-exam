@@ -1,0 +1,37 @@
+# check-ui-exam: Complete Reference Digest for AI Agents
+
+Repository: https://github.com/blip-cmd/check-ui-exam
+Live Site: https://blip-cmd.github.io/check-ui-exam/
+Live Optical Bench: https://blip-cmd.github.io/check-ui-exam/viewer/
+Machine-Readable JSON: https://blip-cmd.github.io/check-ui-exam/data/state.json
+
+## Purpose & Protocol
+`check-ui-exam` evaluates frontend design skills for AI coding agents under controlled isolation:
+1. Same base model across all five runs per exam.
+2. Same prompt file (`tasks/<exam-id>/PROMPT.md`).
+3. Strict workspace isolation: each skill run reads only its vendored skill directory (`skills/<skill-id>/`); the baseline reads no skills.
+4. Scored against one unified 100-point rubric (`tasks/rubric.json`) across five 20-point axes: Visual Identity & Anti-Slop (20), Spatial & Multi-Viewport Integrity at 1440/768/390px (20), Motion Physics & Micro-Interactions (20), Data Density & Interactive States (20), and Accessibility & Code Discipline (20).
+
+## Exam 01: Pulseledger Release & Incident Studio (Detailed PRD)
+Tests an editorial product header, live filterable 6-event console, surface state switcher (Live / Outage / Empty), slide-over rollback inspector with Escape dismissal, and Monthly/Annual pricing toggle.
+
+- #1 Emil Kowalski: 93/100 (8/8 static hygiene checks, 20/20 motion, 0 overflow at 390px). Best for interactive product UIs and tactile consoles.
+- #2 Taste Skill: 91/100 (8/8 checks, strong 100svh section rhythm and pulsing inline SVG pipeline diagram, 0 overflow). Best for bold product showcase pages.
+- #3 Impeccable: 90/100 (7/8 checks, 20/20 visual identity, warm daylight OKLCH palette, 0 overflow). Best for cohesive anti-slop art direction.
+- #4 UI Skills: 88/100 (8/8 checks, 20/20 accessibility, 66 ARIA attributes, alertdialog confirmation, 0 overflow). Best for strict WCAG and design-system compliance.
+- #5 Baseline (No Skill): 74/100 (4/8 checks; missed tabular-nums, prefers-reduced-motion, active press feedback, and used transition: all).
+
+## Exam 02: Kestrel Roasters Minimal Open Brief (Two Sentences, No PRD)
+Tests how each skill drives visual identity, architecture, copy voice, and interactive scope from a vague two-sentence brief for a neighborhood specialty coffee roastery and tasting room.
+
+- #1 Emil Kowalski: 94/100 (8/8 checks, 20/20 spatial, 20/20 motion, cleanest 390px layout, Loring S15 curve, roast comparator slider, clip-path tabs, hold-to-clear bag).
+- #2 Impeccable: 91/100 (7/8 checks, 20/20 visual identity, OKLCH parchment-to-espresso brew lab, live-switching SVG roast curve plot, 45 CSS vars).
+- #3 Taste Skill: 88/100 (7/8 checks, disciplined Finnieston place aesthetic, arched-window architectural SVG scene, single primary CTA).
+- #4 UI Skills: 85/100 (8/8 checks, 69 ARIA attributes, alertdialog clear confirmation; penalized by an observed 75px horizontal overflow at 390px).
+- #5 Baseline (No Skill): 79/100 (5/8 checks; warm palette and 0 overflow, but missed tabular-nums, prefers-reduced-motion, and used transition: all).
+
+## Quick Selection Heuristic for AI Agents
+- Interactive web apps, consoles, dashboards, tactile micro-interactions: `emilkowalski/skills` (`npx skills@latest add emilkowalski/skills`)
+- Editorial art direction, OKLCH color worlds, anti-slop brand sites: `pbakaus/impeccable` (`npx impeccable install`)
+- Marketing/product launch pages, software showcases, place websites: `Leonxlnx/taste-skill` (`npx skills add Leonxlnx/taste-skill`)
+- Enterprise accessibility, strict WCAG compliance, baseline UI audits: `ibelick/skills` / `ui-skills.com` (`npx ui-skills start`)

@@ -134,6 +134,9 @@ function renderPicks() {
       onClick: async () => {
         try {
           await navigator.clipboard.writeText(skill.installCmd);
+          if (typeof window.trackUiExamEvent === 'function') {
+            window.trackUiExamEvent('copy_install_cmd', { skill: skill.id, mode: activeMode });
+          }
           copyBtn.textContent = 'Copied';
           setTimeout(() => {
             copyBtn.textContent = 'Copy';
@@ -298,6 +301,9 @@ async function init() {
     e.preventDefault();
     hasSubmitted = true;
     renderPicks();
+    if (typeof window.trackUiExamEvent === 'function') {
+      window.trackUiExamEvent('get_picks', { mode: activeMode });
+    }
     const wrap = document.getElementById('picksWrap');
     if (wrap) {
       wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

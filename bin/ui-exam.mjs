@@ -21,7 +21,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-const ALLOWED_PREFIXES = ['viewer', 'runs', 'tasks', 'skills', 'data'];
+const ALLOWED_PREFIXES = ['viewer', 'runs', 'tasks', 'skills', 'data', 'assets'];
 
 function readJsonSafe(relPath, fallback = null) {
   const full = path.resolve(ROOT_DIR, relPath);
@@ -159,7 +159,20 @@ function resolveSafeStaticFile(urlPathname) {
   if (decoded === '/' || decoded === '/index.html') {
     return path.resolve(ROOT_DIR, 'index.html');
   }
-  if (decoded === '/landing.css' || decoded === '/landing.js' || decoded === '/roadmap.html' || decoded === '/LICENSE' || decoded === '/LICENSE-CONTENT.md' || decoded === '/CLA.md') {
+  if (
+    decoded === '/landing.css' ||
+    decoded === '/landing.js' ||
+    decoded === '/roadmap.html' ||
+    decoded === '/analytics.js' ||
+    decoded === '/analytics.config.json' ||
+    decoded === '/llms.txt' ||
+    decoded === '/llms-full.txt' ||
+    decoded === '/robots.txt' ||
+    decoded === '/sitemap.xml' ||
+    decoded === '/LICENSE' ||
+    decoded === '/LICENSE-CONTENT.md' ||
+    decoded === '/CLA.md'
+  ) {
     const rootFile = path.resolve(ROOT_DIR, decoded.slice(1));
     if (rootFile.startsWith(ROOT_DIR + path.sep) && fs.existsSync(rootFile) && fs.statSync(rootFile).isFile()) {
       return rootFile;
