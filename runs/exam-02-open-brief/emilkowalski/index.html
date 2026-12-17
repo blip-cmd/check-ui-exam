@@ -1,0 +1,3315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel Roasters | Specialty Coffee Roastery &amp; Tasting Room</title>
+  <meta name="description" content="Kestrel Roasters is an independent small-batch specialty coffee roastery and tasting room in Portland, Oregon. Single-origin lots roasted to order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Surface and ink tokens */
+      --bg: #FAF8F5;
+      --bg-subtle: #F3EFE9;
+      --surface: #FFFFFF;
+      --surface-hover: #FCFBF9;
+      --ink: #191614;
+      --ink-secondary: #57514B;
+      --ink-tertiary: #7A736B;
+      --accent: #A84B28;
+      --accent-hover: #8F3D1E;
+      --accent-soft: rgba(168, 75, 40, 0.09);
+      --forest: #2D5A43;
+      --forest-soft: rgba(45, 90, 67, 0.1);
+
+      /* Hairline borders and tactile layered shadows */
+      --border: rgba(25, 22, 20, 0.09);
+      --border-strong: rgba(25, 22, 20, 0.16);
+      --shadow-xs: 0 1px 2px rgba(25, 22, 20, 0.04), 0 0 0 1px rgba(25, 22, 20, 0.06);
+      --shadow-sm: 0 2px 6px rgba(25, 22, 20, 0.05), 0 1px 2px rgba(25, 22, 20, 0.04), 0 0 0 1px rgba(25, 22, 20, 0.06);
+      --shadow-md: 0 10px 28px -6px rgba(25, 22, 20, 0.1), 0 3px 8px -2px rgba(25, 22, 20, 0.05), 0 0 0 1px rgba(25, 22, 20, 0.07);
+      --shadow-lg: 0 24px 48px -12px rgba(25, 22, 20, 0.18), 0 8px 18px -6px rgba(25, 22, 20, 0.08), 0 0 0 1px rgba(25, 22, 20, 0.08);
+
+      /* Custom easing curves */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+      /* Typography */
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Radii */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Tactile button primitives */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: transform 150ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: #FAF8F5;
+      box-shadow: 0 1px 2px rgba(25, 22, 20, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FAF8F5;
+      box-shadow: 0 1px 2px rgba(168, 75, 40, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-ghost {
+      color: var(--ink-secondary);
+      height: 36px;
+      padding: 0 12px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background-color: #2C2723;
+      }
+      .btn-accent:hover {
+        background-color: var(--accent-hover);
+      }
+      .btn-secondary:hover {
+        background-color: var(--surface-hover);
+        box-shadow: var(--shadow-sm);
+      }
+      .btn-ghost:hover {
+        color: var(--ink);
+        background-color: rgba(25, 22, 20, 0.045);
+      }
+    }
+
+    /* Blur-masked button label swap */
+    .btn-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 180ms ease, opacity 180ms ease, transform 180ms var(--ease-out);
+    }
+
+    .btn-label.is-swapping {
+      filter: blur(2px);
+      opacity: 0.45;
+      transform: scale(0.97);
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 248, 245, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background-color: var(--ink);
+      color: #FAF8F5;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 1px 2px rgba(25, 22, 20, 0.18);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      transition: color 150ms ease, background-color 150ms ease, transform 150ms var(--ease-out);
+    }
+
+    .nav-link:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        color: var(--ink);
+        background-color: rgba(25, 22, 20, 0.045);
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Origin-aware Hours Popover */
+    .popover-anchor {
+      position: relative;
+    }
+
+    .hours-trigger {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--surface);
+      box-shadow: var(--shadow-xs);
+      transition: transform 150ms var(--ease-out), color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .hours-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--forest);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(45, 90, 67, 0.15);
+    }
+
+    .popover-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 288px;
+      background-color: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      transform-origin: top right;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 160ms var(--ease-out), opacity 140ms var(--ease-out), visibility 0ms linear 160ms;
+      z-index: 60;
+    }
+
+    .popover-panel.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+      transition: transform 200ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0ms linear 0ms;
+    }
+
+    .popover-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 4px;
+    }
+
+    .popover-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin: 0 0 12px;
+    }
+
+    .hours-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .hours-list li strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .bag-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink);
+      color: #FAF8F5;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 150ms var(--ease-out), background-color 160ms ease;
+    }
+
+    .bag-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .bag-btn:hover {
+        background-color: #2C2723;
+      }
+      .hours-trigger:hover {
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(250, 248, 245, 0.16);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: rgba(250, 248, 245, 0.12);
+      color: rgba(250, 248, 245, 0.72);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      box-shadow: var(--shadow-xs);
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .mobile-menu-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      padding: 12px 24px 18px;
+    }
+
+    .mobile-nav-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .mobile-nav-list a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 56px 0 72px;
+      /* Eased atmospheric gradient with intermediate stops */
+      background-image: linear-gradient(
+        180deg,
+        rgba(235, 226, 215, 0.52) 0%,
+        rgba(235, 226, 215, 0.36) 24%,
+        rgba(235, 226, 215, 0.16) 52%,
+        rgba(250, 248, 245, 0.04) 78%,
+        rgba(250, 248, 245, 0) 100%
+      );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-xs);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-badge {
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(46px, 6.2vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      max-width: 480px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    /* Hero visual card */
+    .hero-stage {
+      position: relative;
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--forest);
+      background-color: var(--forest-soft);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stage-art {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #F6F2EB;
+      border: 1px solid var(--border);
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Stagger entrance (non-uniform delays, never blocks interaction) */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 320ms var(--ease-out) forwards;
+    }
+    .stagger-item:nth-child(1) { animation-delay: 0ms; }
+    .stagger-item:nth-child(2) { animation-delay: 50ms; }
+    .stagger-item:nth-child(3) { animation-delay: 90ms; }
+    .stagger-item:nth-child(4) { animation-delay: 125ms; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin: 10px 0 0;
+    }
+
+    /* Clip-Path Segmented Filter Tabs (Seamless Color Transition) */
+    .filter-shell {
+      position: relative;
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      box-shadow: inset 0 0 0 1px var(--border);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-shell::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .filter-tab {
+      position: relative;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: color 150ms ease, transform 150ms var(--ease-out);
+    }
+
+    .filter-tab:active {
+      transform: scale(0.97);
+    }
+
+    .filter-overlay {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+      background-color: var(--ink);
+      border-radius: var(--radius-pill);
+      clip-path: inset(0 100% 0 0 round 9999px);
+      transition: clip-path 240ms var(--ease-out);
+      will-change: clip-path;
+    }
+
+    .filter-overlay-item {
+      height: 34px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #FAF8F5;
+      white-space: nowrap;
+    }
+
+    /* Coffee Lot Grid */
+    .lots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .lot-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), opacity 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lot-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    .lot-card.is-hidden {
+      display: none;
+    }
+
+    .lot-visual {
+      position: relative;
+      height: 176px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 480ms var(--ease-in-out);
+    }
+
+    .lot-visual.is-revealed {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .lot-code-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: rgba(250, 248, 245, 0.92);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .lot-roast-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(25, 22, 20, 0.82);
+      color: #FAF8F5;
+    }
+
+    .lot-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .lot-origin {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lot-name {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 4px;
+    }
+
+    .lot-producer {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0 0 14px;
+    }
+
+    /* Tasting note badges with instant subsequent tooltips */
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .spec-chip {
+      position: relative;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--bg-subtle);
+      padding: 4px 9px;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px var(--border);
+      cursor: default;
+    }
+
+    .lot-notes {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex: 1;
+    }
+
+    .lot-notes strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .lot-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .weight-toggle {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .weight-opt {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease, color 150ms ease, transform 140ms var(--ease-out);
+    }
+
+    .weight-opt:active {
+      transform: scale(0.96);
+    }
+
+    .weight-opt.is-active {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .lot-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lot-price {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .lot-add-btn {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    /* Floating Tooltip (Instant on subsequent hovers) */
+    .floating-tooltip {
+      position: fixed;
+      z-index: 90;
+      max-width: 220px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background-color: var(--ink);
+      color: #FAF8F5;
+      font-size: 12px;
+      line-height: 1.4;
+      pointer-events: none;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: scale(0.96);
+      transform-origin: bottom center;
+      transition: opacity 130ms var(--ease-out), transform 130ms var(--ease-out);
+    }
+
+    .floating-tooltip.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .floating-tooltip[data-instant="true"] {
+      transition-duration: 0ms;
+    }
+
+    /* Roast Craft & Dial-In Section */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .craft-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .craft-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .craft-card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 4px;
+    }
+
+    .craft-card-sub {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    /* Clip-Path Comparison Slider */
+    .compare-stage {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #F4EFE7;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      aspect-ratio: 16 / 10;
+    }
+
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .compare-layer-top {
+      clip-path: inset(0 46% 0 0);
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 54%;
+      width: 2px;
+      background-color: var(--ink);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      place-items: center;
+    }
+
+    .compare-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .readout-box {
+      background-color: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .readout-label {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .readout-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Dial-In Calculator */
+    .dial-controls {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      display: grid;
+      gap: 7px;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .control-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .select-field {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .recipe-tile {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .recipe-tile-label {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .recipe-tile-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .pour-steps {
+      list-style: none;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .pour-steps li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .pour-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      background-color: var(--bg-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Tasting Room Section */
+    .room-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .room-info-card {
+      background-color: var(--ink);
+      color: #FAF8F5;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .room-info-card .section-kicker {
+      color: #E39B7E;
+    }
+
+    .room-info-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+
+    .room-info-copy {
+      color: rgba(250, 248, 245, 0.78);
+      font-size: 14.5px;
+      max-width: 52ch;
+      margin: 0 0 24px;
+    }
+
+    .room-details {
+      display: grid;
+      gap: 12px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(250, 248, 245, 0.14);
+      border-bottom: 1px solid rgba(250, 248, 245, 0.14);
+      margin-bottom: 22px;
+      font-size: 13.5px;
+    }
+
+    .room-detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .room-detail-row span {
+      color: rgba(250, 248, 245, 0.62);
+    }
+
+    .flights-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .flight-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .flight-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    .flight-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 4px;
+    }
+
+    .flight-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+      margin: 0 0 10px;
+    }
+
+    .flight-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .flight-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .flight-price {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0 40px;
+      background-color: var(--bg-subtle);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    .footer-copy {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 46ch;
+      margin: 12px 0 0;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      max-width: 420px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    /* Slide-Over Bag Drawer (Vaul-style drag-to-dismiss) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(25, 22, 20, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-out);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      width: min(430px, 100vw);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 360ms var(--ease-drawer);
+    }
+
+    .drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-panel.is-instant {
+      transition-duration: 0ms;
+    }
+
+    .drawer-panel.is-dragging {
+      transition: none;
+    }
+
+    .drawer-drag-bar {
+      display: none;
+      justify-content: center;
+      padding: 10px 0 4px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .drawer-drag-pill {
+      width: 40px;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(25, 22, 20, 0.2);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .drawer-sub {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      display: grid;
+      place-items: center;
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease, color 150ms ease, transform 150ms var(--ease-out);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover {
+        background-color: var(--bg-subtle);
+        color: var(--ink);
+      }
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+    }
+
+    .bag-empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--ink-secondary);
+    }
+
+    .bag-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .bag-item-name {
+      font-weight: 600;
+      font-size: 14px;
+      margin: 0 0 2px;
+    }
+
+    .bag-item-meta {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-bottom: 10px;
+    }
+
+    .grind-select {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 12px;
+    }
+
+    .bag-item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--surface);
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: background-color 140ms ease, transform 140ms var(--ease-out);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.92);
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .drawer-foot {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .summary-row.is-total {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Hold-to-Clear Asymmetric Clip-Path Button */
+    .hold-clear-btn {
+      position: relative;
+      overflow: hidden;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-xs);
+      user-select: none;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .hold-clear-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hold-clear-fill {
+      position: absolute;
+      inset: 0;
+      background-color: #B43B2E;
+      color: #FAF8F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 200ms var(--ease-out);
+      pointer-events: none;
+    }
+
+    .hold-clear-btn.is-holding .hold-clear-fill {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 1400ms linear;
+    }
+
+    /* Centered Tasting Reservation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background-color: rgba(25, 22, 20, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(460px, 100%);
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      transform-origin: center;
+      transform: scale(0.95);
+      opacity: 0;
+      transition: transform 220ms var(--ease-out), opacity 200ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .modal-backdrop.is-instant,
+    .modal-backdrop.is-instant .modal-card {
+      transition-duration: 0ms;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .modal-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .modal-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 14px;
+    }
+
+    /* Sonner-Style Stacked Toasts */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 95;
+      width: min(356px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      background-color: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: transform 380ms ease, opacity 320ms ease;
+    }
+
+    /* Invisible hover bridge between stacked toasts */
+    .toast-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 14px;
+    }
+
+    @starting-style {
+      .toast-item {
+        opacity: 0;
+        transform: translateY(100%) scale(0.96);
+      }
+    }
+
+    .toast-item.is-exiting {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      transition: transform 240ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .toast-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .toast-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .toast-action {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease;
+    }
+
+    .toast-action:active {
+      transform: scale(0.96);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .craft-grid,
+      .room-grid {
+        grid-template-columns: 1fr;
+      }
+      .lots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .kbd-hint,
+      .brand-sub {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 36px 0 52px;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      /* On smaller viewports, bag drawer behaves as a bottom sheet */
+      .drawer-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 86vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        transform: translateY(100%);
+      }
+      .drawer-panel.is-open {
+        transform: translateY(0);
+      }
+      .drawer-drag-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .lots-grid {
+        grid-template-columns: 1fr;
+      }
+      .hours-trigger span.hours-label {
+        display: none;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .flight-card {
+        flex-direction: column;
+      }
+      .flight-right {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .newsletter-form {
+        flex-direction: column;
+      }
+      .field-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .compare-readout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion: keep subtle opacity/color comprehension, remove movement */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .stagger-item {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .lot-visual {
+        clip-path: inset(0 0 0 0);
+        transition: opacity 200ms ease;
+      }
+      .lot-card,
+      .flight-card,
+      .btn,
+      .popover-panel,
+      .modal-card,
+      .drawer-panel,
+      .toast-item,
+      .filter-overlay {
+        transition-property: opacity, background-color, color, border-color;
+        transition-duration: 180ms;
+      }
+      .btn:active,
+      .lot-card:hover,
+      .flight-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kestrel Roasters home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17C7.5 16.5 10.5 13 13 8.5C15 5 17.5 4.2 20 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 19.5H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="13" cy="8.5" r="2.2" fill="#E39B7E"/>
+          </svg>
+        </span>
+        <span class="brand-name">Kestrel Roasters</span>
+        <span class="brand-sub">PDX</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#lots">Current Lots</a>
+        <a class="nav-link" href="#craft">Roast Craft</a>
+        <a class="nav-link" href="#tasting-room">Tasting Room</a>
+        <a class="nav-link" href="#dispatch">Dispatch</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="popover-anchor">
+          <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false" aria-controls="hoursPopover">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="hours-label">Tasting Room</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 6.5L8 10L11.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="popover-panel" id="hoursPopover" role="dialog" aria-label="Tasting room hours and location">
+            <p class="popover-title">NE Glisan Tasting Room</p>
+            <p class="popover-meta">1418 NE Glisan St, Portland, OR 97232</p>
+            <ul class="hours-list">
+              <li><span>Wed to Fri</span><strong class="tabular">07:30 - 15:00</strong></li>
+              <li><span>Sat to Sun</span><strong class="tabular">08:00 - 16:00</strong></li>
+              <li><span>Mon to Tue</span><strong>Production Roasts</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open tasting bag">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5.5 6.5H14.5L15.4 16.5H4.6L5.5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M7.5 6.5V5C7.5 3.62 8.62 2.5 10 2.5C11.38 2.5 12.5 3.62 12.5 5V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count tabular" id="headerBagCount">0</span>
+          <span class="kbd-hint" aria-hidden="true">B</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 6.5H16M4 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <div class="mobile-nav-list">
+        <a href="#lots" class="mobile-nav-link">Current Lots</a>
+        <a href="#craft" class="mobile-nav-link">Roast Craft</a>
+        <a href="#tasting-room" class="mobile-nav-link">Tasting Room</a>
+        <a href="#dispatch" class="mobile-nav-link">Dispatch</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow stagger-item">
+            <span class="eyebrow-badge">Batch #048</span>
+            <span id="heroRoastFreshness">Roasted 2 days ago · Portland, OR</span>
+          </div>
+          <h1 class="hero-title stagger-item">
+            High-altitude coffee, roasted for <em>clarity</em>.
+          </h1>
+          <p class="hero-copy stagger-item">
+            Kestrel Roasters is a 12-kilo Loring roastery and quiet tasting bar in Portland. We buy small-holder micro-lots at peak harvest, log every thermodynamic curve, and ship within 48 hours of first crack.
+          </p>
+          <div class="hero-actions stagger-item">
+            <a href="#lots" class="btn btn-primary">Explore Current Lots</a>
+            <button type="button" class="btn btn-secondary" id="heroReserveBtn">Book Tasting Table</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val tabular">1,850m+</div>
+              <div class="metric-label">Average elevation</div>
+            </div>
+            <div>
+              <div class="metric-val tabular">14.2%</div>
+              <div class="metric-label">Target dev ratio</div>
+            </div>
+            <div>
+              <div class="metric-val tabular">48 hrs</div>
+              <div class="metric-label">Roast to dispatch</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Featured batch roast telemetry and bag preview">
+          <div class="stage-header">
+            <div>
+              <div class="stage-title">Lot KR-048 · Finca El Mirador</div>
+              <div class="mono" style="font-size: 11.5px; color: var(--ink-tertiary);">Pink Bourbon · Washed · Huila, Colombia</div>
+            </div>
+            <span class="stage-tag">In Stock</span>
+          </div>
+
+          <div class="stage-art">
+            <svg viewBox="0 0 520 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kestrel Roasters coffee tin silhouette and roast temperature curve">
+              <rect width="520" height="330" fill="#F6F2EB"/>
+              <!-- Subtle coordinate grid -->
+              <g stroke="#191614" stroke-opacity="0.06" stroke-width="1">
+                <line x1="36" y1="60" x2="484" y2="60"/>
+                <line x1="36" y1="120" x2="484" y2="120"/>
+                <line x1="36" y1="180" x2="484" y2="180"/>
+                <line x1="36" y1="240" x2="484" y2="240"/>
+                <line x1="120" y1="32" x2="120" y2="280"/>
+                <line x1="230" y1="32" x2="230" y2="280"/>
+                <line x1="340" y1="32" x2="340" y2="280"/>
+                <line x1="450" y1="32" x2="450" y2="280"/>
+              </g>
+              <!-- Coffee bag / canister architectural elevation -->
+              <rect x="44" y="46" width="164" height="232" rx="14" fill="#FFFFFF" stroke="#191614" stroke-opacity="0.12" stroke-width="1.2"/>
+              <rect x="60" y="64" width="132" height="196" rx="8" fill="#FAF8F5" stroke="#191614" stroke-opacity="0.08"/>
+              <rect x="60" y="64" width="132" height="40" rx="8" fill="#191614"/>
+              <text x="74" y="88" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">KESTREL</text>
+              <circle cx="174" cy="84" r="5" fill="#A84B28"/>
+              <text x="74" y="130" fill="#191614" font-family="Georgia, serif" font-size="20">El Mirador</text>
+              <text x="74" y="148" fill="#7A736B" font-family="monospace" font-size="10">HUILA · 1,920M</text>
+              <!-- Flavor bars inside label -->
+              <rect x="74" y="168" width="104" height="5" rx="2.5" fill="#ECE6DD"/>
+              <rect x="74" y="168" width="84" height="5" rx="2.5" fill="#A84B28"/>
+              <text x="74" y="186" fill="#57514B" font-family="Inter, sans-serif" font-size="9.5">Acidity · Blood Orange</text>
+              <rect x="74" y="198" width="104" height="5" rx="2.5" fill="#ECE6DD"/>
+              <rect x="74" y="198" width="72" height="5" rx="2.5" fill="#2D5A43"/>
+              <text x="74" y="216" fill="#57514B" font-family="Inter, sans-serif" font-size="9.5">Sweetness · Panela</text>
+              <text x="74" y="246" fill="#7A736B" font-family="monospace" font-size="9.5">NET WT 250G / 8.8OZ</text>
+
+              <!-- Thermodynamic Roast Curve -->
+              <text x="236" y="54" fill="#7A736B" font-family="monospace" font-size="10">LORING S15 · BEAN TEMP (°C)</text>
+              <path d="M238 232 C266 254, 290 220, 326 172 C362 124, 404 94, 474 78" stroke="#A84B28" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Rate of Rise secondary curve -->
+              <path d="M238 110 C282 122, 328 148, 376 176 C418 200, 448 214, 474 224" stroke="#2D5A43" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <!-- First crack marker -->
+              <line x1="418" y1="68" x2="418" y2="262" stroke="#191614" stroke-opacity="0.22" stroke-dasharray="3 3"/>
+              <circle cx="418" cy="94" r="5" fill="#FAF8F5" stroke="#A84B28" stroke-width="2.2"/>
+              <rect x="364" y="106" width="106" height="24" rx="6" fill="#191614"/>
+              <text x="373" y="121" fill="#FAF8F5" font-family="monospace" font-size="9.5">1ST CRACK 196°C</text>
+
+              <!-- Drop marker -->
+              <circle cx="474" cy="78" r="4.5" fill="#A84B28"/>
+              <text x="238" y="274" fill="#7A736B" font-family="monospace" font-size="9.5">0:00</text>
+              <text x="342" y="274" fill="#7A736B" font-family="monospace" font-size="9.5">5:30</text>
+              <text x="454" y="274" fill="#7A736B" font-family="monospace" font-size="9.5">9:18</text>
+            </svg>
+          </div>
+
+          <div class="stage-footer">
+            <span>Blood orange, white peach, panela finish</span>
+            <button type="button" class="btn btn-secondary lot-add-btn" data-quick-add="el-mirador">
+              <span class="btn-label">Quick Add · $22</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Lots -->
+    <section class="section" id="lots">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Current Release · Autumn Harvest</p>
+            <h2 class="section-title">Single-origin lots</h2>
+            <p class="section-lead">
+              Each lot is cupped blind before release. Hover any elevation or process badge for harvest notes, and choose whole bean or ground in your bag.
+            </p>
+          </div>
+
+          <!-- Clip-Path Animated Segmented Filter -->
+          <div class="filter-shell" role="tablist" aria-label="Filter coffee lots by process">
+            <div class="filter-track" id="filterTrack">
+              <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all">All Lots</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Washed">Washed</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Natural">Natural</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Honey">Honey</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Decaf">Decaf</button>
+
+              <div class="filter-overlay" id="filterOverlay" aria-hidden="true">
+                <span class="filter-overlay-item">All Lots</span>
+                <span class="filter-overlay-item">Washed</span>
+                <span class="filter-overlay-item">Natural</span>
+                <span class="filter-overlay-item">Honey</span>
+                <span class="filter-overlay-item">Decaf</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lots-grid" id="lotsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Roast Craft & Dial-In -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Thermodynamics &amp; Extraction</p>
+            <h2 class="section-title">From green density to clear cup</h2>
+            <p class="section-lead">
+              We roast exclusively on a recirculating convection Loring S15 to keep aromatics intact without scorched tipping. Inspect our transformation profile or dial in your morning pour-over.
+            </p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <!-- Clip-Path Comparison Slider -->
+          <div class="craft-card">
+            <div class="craft-card-head">
+              <div>
+                <h3 class="craft-card-title">Roast Development Comparator</h3>
+                <p class="craft-card-sub">Drag across the frame to compare raw green parchment metrics against finished light-medium roast.</p>
+              </div>
+              <span class="mono tabular" id="comparePctLabel" style="font-size: 12px; color: var(--accent);">54%</span>
+            </div>
+
+            <div class="compare-stage" id="compareStage" tabindex="0" role="slider" aria-label="Compare green seed analysis and finished roast profile" aria-valuemin="8" aria-valuemax="92" aria-valuenow="54">
+              <!-- Base layer: Finished Roast -->
+              <div class="compare-layer">
+                <svg viewBox="0 0 560 350" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                  <rect width="560" height="350" fill="#231D19"/>
+                  <g stroke="#FAF8F5" stroke-opacity="0.08">
+                    <circle cx="280" cy="175" r="120"/>
+                    <circle cx="280" cy="175" r="82"/>
+                    <circle cx="280" cy="175" r="46"/>
+                  </g>
+                  <!-- Roasted Bean Silhouette -->
+                  <ellipse cx="280" cy="175" rx="74" ry="96" transform="rotate(-14 280 175)" fill="#4B2B1E" stroke="#E39B7E" stroke-opacity="0.4" stroke-width="1.5"/>
+                  <path d="M262 96 C296 142, 266 205, 298 254" stroke="#191614" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M262 96 C296 142, 266 205, 298 254" stroke="#C87E5E" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                  <rect x="372" y="24" width="164" height="30" rx="15" fill="rgba(250,248,245,0.1)"/>
+                  <text x="392" y="43" fill="#FAF8F5" font-family="monospace" font-size="11">ROASTED · AGTRON 68</text>
+                  <text x="374" y="318" fill="rgba(250,248,245,0.72)" font-family="monospace" font-size="11">DROP 205.4°C · 9:18</text>
+                </svg>
+              </div>
+
+              <!-- Top layer clipped with clip-path: inset(...) -->
+              <div class="compare-layer compare-layer-top" id="compareTopLayer">
+                <svg viewBox="0 0 560 350" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                  <rect width="560" height="350" fill="#ECEAE2"/>
+                  <g stroke="#2D5A43" stroke-opacity="0.12">
+                    <circle cx="280" cy="175" r="120"/>
+                    <circle cx="280" cy="175" r="82"/>
+                    <circle cx="280" cy="175" r="46"/>
+                  </g>
+                  <!-- Green Seed Silhouette -->
+                  <ellipse cx="280" cy="175" rx="64" ry="84" transform="rotate(-14 280 175)" fill="#7C9473" stroke="#2D5A43" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <path d="M264 106 C294 146, 268 202, 296 244" stroke="#465D43" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="24" y="24" width="162" height="30" rx="15" fill="rgba(45,90,67,0.12)"/>
+                  <text x="42" y="43" fill="#2D5A43" font-family="monospace" font-size="11">GREEN · 10.8% H2O</text>
+                  <text x="24" y="318" fill="#57514B" font-family="monospace" font-size="11">DENSITY 724 G/L · SCR 17</text>
+                </svg>
+              </div>
+
+              <div class="compare-handle" id="compareHandle">
+                <div class="compare-knob" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M5.5 4.5L2.5 8L5.5 11.5M10.5 4.5L13.5 8L10.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="compare-readout">
+              <div class="readout-box">
+                <div class="readout-label">Moisture Loss</div>
+                <div class="readout-value tabular" id="readoutLoss">12.4%</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Dev Time Ratio</div>
+                <div class="readout-value tabular" id="readoutDtr">14.2%</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Agtron Whole</div>
+                <div class="readout-value tabular" id="readoutAgtron">68.0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pour-Over Dial-In Calculator -->
+          <div class="craft-card">
+            <div class="craft-card-head">
+              <div>
+                <h3 class="craft-card-title">Pour-Over Dial-In Guide</h3>
+                <p class="craft-card-sub">Calibrated for V60 or Kalita Wave flat-bottom drippers.</p>
+              </div>
+            </div>
+
+            <div class="dial-controls">
+              <div class="control-group">
+                <label class="control-label-row" for="dialLotSelect">
+                  <span>Select Lot</span>
+                  <span class="control-value" id="dialTempLabel">93°C</span>
+                </label>
+                <select id="dialLotSelect" class="select-field"></select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="dialDoseRange">
+                  <span>Coffee Dose</span>
+                  <span class="control-value tabular" id="dialDoseLabel">18g</span>
+                </label>
+                <input type="range" id="dialDoseRange" class="range-input" min="12" max="30" step="1" value="18" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row" for="dialRatioRange">
+                  <span>Brew Ratio</span>
+                  <span class="control-value tabular" id="dialRatioLabel">1 : 16.0</span>
+                </label>
+                <input type="range" id="dialRatioRange" class="range-input" min="15" max="17.5" step="0.5" value="16" />
+              </div>
+            </div>
+
+            <div class="recipe-grid">
+              <div class="recipe-tile">
+                <div class="recipe-tile-label">Total Water</div>
+                <div class="recipe-tile-val tabular" id="recipeWater">288g</div>
+              </div>
+              <div class="recipe-tile">
+                <div class="recipe-tile-label">Grind Target</div>
+                <div class="recipe-tile-val tabular" id="recipeGrind">640 µm</div>
+              </div>
+            </div>
+
+            <ul class="pour-steps" id="pourStepsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasting Room -->
+    <section class="section" id="tasting-room">
+      <div class="container">
+        <div class="room-grid">
+          <div class="room-info-card">
+            <p class="section-kicker">Portland Tasting Bar</p>
+            <h2 class="room-info-title">Sit with the roaster. Taste three origins side by side.</h2>
+            <p class="room-info-copy">
+              Our ten-seat cedar bar sits directly beside the cupping table and Loring roaster. Every flight is brewed to order with remineralized soft water (65 ppm) and served in thin-rimmed porcelain.
+            </p>
+            <div class="room-details">
+              <div class="room-detail-row">
+                <span>Address</span>
+                <strong>1418 NE Glisan St, Portland, OR</strong>
+              </div>
+              <div class="room-detail-row">
+                <span>Tasting Hours</span>
+                <strong class="tabular">Wed to Sun · 07:30 to 16:00</strong>
+              </div>
+              <div class="room-detail-row">
+                <span>Public Cupping</span>
+                <strong class="tabular">Fridays at 11:00 (Free)</strong>
+              </div>
+            </div>
+            <button type="button" class="btn btn-accent" id="roomReserveBtn">Reserve a Tasting Seat</button>
+          </div>
+
+          <div class="flights-stack">
+            <article class="flight-card">
+              <div>
+                <h3 class="flight-title">Single-Origin Filter Flight</h3>
+                <p class="flight-desc">Three 120ml hand-poured filter coffees contrasting washed, honey, and natural processing from the same harvest week.</p>
+                <div class="flight-meta">35 MIN · INCLUDES TASTING CARD</div>
+              </div>
+              <div class="flight-right">
+                <span class="flight-price tabular">$18</span>
+                <button type="button" class="btn btn-secondary lot-add-btn" data-book-flight="Single-Origin Filter Flight">Book</button>
+              </div>
+            </article>
+
+            <article class="flight-card">
+              <div>
+                <h3 class="flight-title">Espresso &amp; Structure Study</h3>
+                <p class="flight-desc">One single-origin espresso pulled at 1:2.5 alongside a cortado and sparkling mineral palate cleanser.</p>
+                <div class="flight-meta">25 MIN · MODBAR AV + EK43</div>
+              </div>
+              <div class="flight-right">
+                <span class="flight-price tabular">$14</span>
+                <button type="button" class="btn btn-secondary lot-add-btn" data-book-flight="Espresso & Structure Study">Book</button>
+              </div>
+            </article>
+
+            <article class="flight-card">
+              <div>
+                <h3 class="flight-title">Roaster's Cupping Table</h3>
+                <p class="flight-desc">Guided blind cupping of six pre-release micro-lots with head roaster Clara Lindholm. Includes a 250g bag of your choice.</p>
+                <div class="flight-meta">60 MIN · MAX 6 GUESTS</div>
+              </div>
+              <div class="flight-right">
+                <span class="flight-price tabular">$36</span>
+                <button type="button" class="btn btn-secondary lot-add-btn" data-book-flight="Roaster's Cupping Table">Book</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="dispatch">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17C7.5 16.5 10.5 13 13 8.5C15 5 17.5 4.2 20 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="13" cy="8.5" r="2.2" fill="#E39B7E"/>
+              </svg>
+            </span>
+            <span class="brand-name">Kestrel Roasters</span>
+          </div>
+          <p class="footer-copy">
+            Independent specialty coffee roastery and tasting room. Direct-trade micro-lots roasted every Monday and Tuesday in Portland, Oregon.
+          </p>
+        </div>
+
+        <div>
+          <p class="section-kicker" style="margin-bottom: 4px;">Harvest Dispatch</p>
+          <p style="font-size: 14px; color: var(--ink-secondary); margin: 0;">
+            Receive one concise note when rare micro-lots leave the roaster. No filler.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
+            <input type="email" id="newsletterEmail" class="text-input" placeholder="you@domain.com" required />
+            <button type="submit" class="btn btn-primary" id="newsletterBtn">
+              <span class="btn-label">Subscribe</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Kestrel Roasters LLC · Portland, Oregon</span>
+        <span>Press <kbd class="mono" style="padding:1px 5px;border:1px solid var(--border-strong);border-radius:4px;">B</kbd> anywhere to toggle your tasting bag</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Tooltip -->
+  <div class="floating-tooltip" id="floatingTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Slide-Over / Bottom-Sheet Tasting Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer-panel" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-drag-bar" id="drawerDragBar" aria-hidden="true">
+      <span class="drawer-drag-pill"></span>
+    </div>
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title" id="drawerTitle">Tasting Bag</h2>
+        <div class="drawer-sub tabular" id="drawerSubtitle">0 bags selected</div>
+      </div>
+      <button type="button" class="icon-btn" id="closeBagBtn" aria-label="Close tasting bag">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="bagBody"></div>
+    <div class="drawer-foot" id="bagFoot">
+      <div class="summary-row">
+        <span>Shipping (USPS Priority)</span>
+        <span class="mono tabular" id="bagShipping">$0.00</span>
+      </div>
+      <div class="summary-row is-total">
+        <span>Subtotal</span>
+        <span class="mono tabular" id="bagSubtotal">$0.00</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutBtn" style="width: 100%;">
+        <span class="btn-label">Place Roast Order</span>
+      </button>
+      <button type="button" class="hold-clear-btn" id="holdClearBtn">
+        <span>Hold to clear bag</span>
+        <span class="hold-clear-fill" aria-hidden="true">Clearing bag...</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Centered Tasting Room Reservation Modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker" style="margin-bottom: 4px;">NE Glisan Tasting Bar</p>
+          <h2 class="modal-title" id="reserveModalTitle">Reserve a Tasting Seat</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close reservation dialog">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="reserveForm">
+        <div>
+          <label class="field-label" for="reserveFlight">Tasting Experience</label>
+          <select id="reserveFlight" class="modal-input">
+            <option value="Single-Origin Filter Flight">Single-Origin Filter Flight ($18)</option>
+            <option value="Espresso & Structure Study">Espresso &amp; Structure Study ($14)</option>
+            <option value="Roaster's Cupping Table">Roaster's Cupping Table ($36)</option>
+          </select>
+        </div>
+
+        <div class="field-grid-2">
+          <div>
+            <label class="field-label" for="reserveDate">Date</label>
+            <input type="date" id="reserveDate" class="modal-input" required />
+          </div>
+          <div>
+            <label class="field-label" for="reserveGuests">Guests</label>
+            <select id="reserveGuests" class="modal-input tabular">
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="reserveName">Your Name</label>
+          <input type="text" id="reserveName" class="modal-input" placeholder="Maya Chen" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="reserveSubmitBtn" style="width: 100%; margin-top: 4px;">
+          <span class="btn-label">Confirm Reservation</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sonner-style Toast Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Data Model */
+      const LOTS = [
+        {
+          id: "el-mirador",
+          code: "KR-048",
+          name: "Finca El Mirador",
+          origin: "Huila, Colombia",
+          producer: "Elkin Guzman · Pink Bourbon",
+          process: "Washed",
+          roast: "Light",
+          elevation: "1,920m",
+          elevationNote: "High-density volcanic loam in Acevedo produces crisp malic acidity and dense cell walls.",
+          processNote: "36-hour open-tank ceramic fermentation followed by 14-day parabolic solar drying.",
+          notes: "Blood orange, white peach, panela",
+          price250: 22,
+          price1000: 76,
+          daysAgo: 2,
+          tempC: 93,
+          grindUm: 630,
+          palette: ["#F4EAE1", "#A84B28", "#2D5A43"]
+        },
+        {
+          id: "worka-sakaro",
+          code: "KR-047",
+          name: "Worka Sakaro",
+          origin: "Gedeb, Ethiopia",
+          producer: "74110 & 74112 Landrace",
+          process: "Washed",
+          roast: "Light",
+          elevation: "2,150m",
+          elevationNote: "One of the highest washing stations in Yirgacheffe, slowing cherry maturation for floral aromatics.",
+          processNote: "72-hour underwater fermentation in mountain spring water, dried on raised African beds.",
+          notes: "Bergamot, jasmine tea, lemon verbena",
+          price250: 21,
+          price1000: 72,
+          daysAgo: 2,
+          tempC: 94,
+          grindUm: 610,
+          palette: ["#EEF1EC", "#2D5A43", "#8B6B4A"]
+        },
+        {
+          id: "santa-clara",
+          code: "KR-046",
+          name: "Finca Santa Clara",
+          origin: "Antigua, Guatemala",
+          producer: "Ricardo Zelaya · Gesha",
+          process: "Honey",
+          roast: "Light",
+          elevation: "1,680m",
+          elevationNote: "Pumice-rich soils below Volcan de Agua yield silky body and structured sweetness.",
+          processNote: "Yellow honey mucilage retained during slow shaded patio drying for 18 days.",
+          notes: "Honeycomb, apricot, toasted almond",
+          price250: 26,
+          price1000: 92,
+          daysAgo: 4,
+          tempC: 92,
+          grindUm: 650,
+          palette: ["#F6EFE2", "#B5782A", "#191614"]
+        },
+        {
+          id: "kagumoini-aa",
+          code: "KR-045",
+          name: "Kagumoini AA",
+          origin: "Nyeri, Kenya",
+          producer: "Kamacharia Coop · SL28 & SL34",
+          process: "Washed",
+          roast: "Light-Med",
+          elevation: "1,860m",
+          elevationNote: "Red Kikuyu soil on Mount Kenya slopes delivers unmistakable blackcurrant vibrancy.",
+          processNote: "Classic Kenyan double-fermentation with clean river soak before raised-bed drying.",
+          notes: "Blackcurrant, hibiscus, ruby grapefruit",
+          price250: 23,
+          price1000: 80,
+          daysAgo: 5,
+          tempC: 93,
+          grindUm: 640,
+          palette: ["#F2E9EC", "#8A3248", "#191614"]
+        },
+        {
+          id: "bensa-bombe",
+          code: "KR-044",
+          name: "Bensa Bombe",
+          origin: "Sidama, Ethiopia",
+          producer: "Daye Bensa · Heirloom",
+          process: "Natural",
+          roast: "Light-Med",
+          elevation: "2,210m",
+          elevationNote: "Cool nights above 2,200m preserve clean acidity even in whole-cherry natural drying.",
+          processNote: "Whole cherries turned every 3 hours on raised beds for 21 days until 11% moisture.",
+          notes: "Wild blueberry, cacao nib, ripe plum",
+          price250: 22,
+          price1000: 76,
+          daysAgo: 12,
+          harvestDate: "Aug 14, 2026",
+          tempC: 91,
+          grindUm: 670,
+          palette: ["#EFEAE6", "#5E3B56", "#A84B28"]
+        },
+        {
+          id: "huila-sugarcane",
+          code: "KR-043",
+          name: "Huila Sugarcane",
+          origin: "Pitalito, Colombia",
+          producer: "Smallholder Lot · Caturra",
+          process: "Decaf",
+          roast: "Medium",
+          elevation: "1,740m",
+          elevationNote: "Selected for sweetness first so the cup stays lively without caffeine.",
+          processNote: "Naturally fermented ethyl acetate from Colombian sugarcane removes caffeine gently.",
+          notes: "Caramelized pear, milk chocolate, pecan",
+          price250: 19,
+          price1000: 64,
+          daysAgo: 3,
+          tempC: 90,
+          grindUm: 680,
+          palette: ["#F2ECE4", "#7C5233", "#2D5A43"]
+        }
+      ];
+
+      const pluralRules = new Intl.PluralRules("en-US");
+      function pluralize(count, singular, plural) {
+        return `${count} ${pluralRules.select(count) === "one" ? singular : plural}`;
+      }
+
+      /* Smart Relative vs Absolute Date (> 7 days switches to absolute date) */
+      function formatRoastDate(lot) {
+        if (lot.daysAgo <= 7) {
+          return lot.daysAgo === 1 ? "Roasted yesterday" : `Roasted ${lot.daysAgo} days ago`;
+        }
+        return `Harvest ${lot.harvestDate || "Aug 14, 2026"}`;
+      }
+
+      /* Generate minimalist topographic SVG art for each lot */
+      function buildLotSvg(lot, idx) {
+        const [bg, primary, secondary] = lot.palette;
+        const shift = (idx % 3) * 18;
+        return `
+          <svg viewBox="0 0 380 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="380" height="176" fill="${bg}"/>
+            <path d="M-20 ${130 - shift * 0.4} C65 ${92 + shift}, 140 ${152 - shift}, 225 ${104 + shift * 0.5} C295 ${64}, 345 ${112}, 410 ${82}" stroke="${primary}" stroke-opacity="0.22" stroke-width="1.5"/>
+            <path d="M-20 ${152 - shift * 0.3} C75 ${116 + shift * 0.6}, 152 ${168 - shift * 0.5}, 240 ${126} C305 ${92}, 355 ${134}, 410 ${106}" stroke="${primary}" stroke-opacity="0.34" stroke-width="1.5"/>
+            <path d="M-20 ${106} C80 ${64 + shift}, 160 ${124 - shift * 0.6}, 250 ${76} C315 ${46}, 360 ${84}, 410 ${56}" stroke="${secondary}" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle cx="${268 - shift}" cy="${82 + shift * 0.4}" r="30" fill="${primary}" fill-opacity="0.1"/>
+            <circle cx="${268 - shift}" cy="${82 + shift * 0.4}" r="6" fill="${primary}"/>
+            <text x="16" y="158" fill="#191614" fill-opacity="0.45" font-family="monospace" font-size="10">${lot.elevation} · ${lot.process.toUpperCase()}</text>
+          </svg>
+        `;
+      }
+
+      /* State */
+      const state = {
+        activeFilter: "all",
+        lotWeights: Object.fromEntries(LOTS.map((l) => [l.id, "250g"])),
+        bag: [
+          { lotId: "el-mirador", weight: "250g", grind: "Whole Bean", qty: 1 }
+        ],
+        drawerOpen: false,
+        modalOpen: false,
+        popoverOpen: false,
+        toasts: [],
+        toastsExpanded: false
+      };
+
+      /* Render Coffee Lots */
+      const lotsGrid = document.getElementById("lotsGrid");
+      function renderLots() {
+        lotsGrid.innerHTML = LOTS.map((lot, idx) => {
+          const w = state.lotWeights[lot.id];
+          const price = w === "250g" ? lot.price250 : lot.price1000;
+          const hidden = state.activeFilter !== "all" && lot.process !== state.activeFilter;
+          return `
+            <article class="lot-card ${hidden ? "is-hidden" : ""}" data-lot-id="${lot.id}">
+              <div class="lot-visual" data-reveal-visual>
+                ${buildLotSvg(lot, idx)}
+                <span class="lot-code-pill">${lot.code}</span>
+                <span class="lot-roast-pill">${lot.roast}</span>
+              </div>
+              <div class="lot-body">
+                <div class="lot-origin">
+                  <span>${lot.origin}</span>
+                  <span>${formatRoastDate(lot)}</span>
+                </div>
+                <h3 class="lot-name">${lot.name}</h3>
+                <p class="lot-producer">${lot.producer}</p>
+                <div class="spec-row" data-tooltip-group>
+                  <span class="spec-chip" tabindex="0" data-tooltip="${lot.processNote}">${lot.process}</span>
+                  <span class="spec-chip tabular" tabindex="0" data-tooltip="${lot.elevationNote}">${lot.elevation}</span>
+                </div>
+                <p class="lot-notes"><strong>Cup profile:</strong> ${lot.notes}</p>
+                <div class="lot-controls">
+                  <div class="weight-toggle" role="group" aria-label="Select bag weight for ${lot.name}">
+                    <button type="button" class="weight-opt ${w === "250g" ? "is-active" : ""}" data-weight="250g" data-lot="${lot.id}">250g</button>
+                    <button type="button" class="weight-opt ${w === "1kg" ? "is-active" : ""}" data-weight="1kg" data-lot="${lot.id}">1kg</button>
+                  </div>
+                  <div class="lot-price-wrap">
+                    <span class="lot-price tabular" data-price-for="${lot.id}">$${price}</span>
+                    <button type="button" class="btn btn-primary lot-add-btn" data-add-lot="${lot.id}">
+                      <span class="btn-label">Add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        observeVisuals();
+      }
+
+      /* Scroll-Triggered Clip-Path Reveals */
+      let revealObserver;
+      function observeVisuals() {
+        const visuals = document.querySelectorAll("[data-reveal-visual]");
+        if (!("IntersectionObserver" in window)) {
+          visuals.forEach((v) => v.classList.add("is-revealed"));
+          return;
+        }
+        if (revealObserver) revealObserver.disconnect();
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+        );
+        visuals.forEach((v) => revealObserver.observe(v));
+      }
+
+      /* Clip-Path Segmented Filter Tabs */
+      const filterTrack = document.getElementById("filterTrack");
+      const filterOverlay = document.getElementById("filterOverlay");
+      const filterTabs = Array.from(filterTrack.querySelectorAll(".filter-tab"));
+
+      function updateFilterClip(activeBtn) {
+        const trackRect = filterTrack.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        const leftPct = ((btnRect.left - trackRect.left) / trackRect.width) * 100;
+        const rightPct = ((trackRect.right - btnRect.right) / trackRect.width) * 100;
+        filterOverlay.style.clipPath = `inset(0 ${Math.max(0, rightPct).toFixed(2)}% 0 ${Math.max(0, leftPct).toFixed(2)}% round 9999px)`;
+      }
+
+      filterTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeFilter = btn.dataset.filter;
+          filterTabs.forEach((t) => t.setAttribute("aria-selected", String(t === btn)));
+          updateFilterClip(btn);
+
+          document.querySelectorAll(".lot-card").forEach((card) => {
+            const lot = LOTS.find((l) => l.id === card.dataset.lotId);
+            const show = state.activeFilter === "all" || lot.process === state.activeFilter;
+            card.classList.toggle("is-hidden", !show);
+            if (show) {
+              const vis = card.querySelector("[data-reveal-visual]");
+              if (vis) vis.classList.add("is-revealed");
+            }
+          });
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        const active = filterTabs.find((t) => t.dataset.filter === state.activeFilter) || filterTabs[0];
+        updateFilterClip(active);
+      });
+
+      /* Instant Subsequent Tooltips */
+      const tooltipEl = document.getElementById("floatingTooltip");
+      let tooltipOpenTimer = null;
+      let tooltipCooldownTimer = null;
+      let tooltipWarm = false;
+
+      function positionTooltip(target) {
+        const rect = target.getBoundingClientRect();
+        const tipRect = tooltipEl.getBoundingClientRect();
+        const left = Math.min(
+          window.innerWidth - tipRect.width - 12,
+          Math.max(12, rect.left + rect.width / 2 - tipRect.width / 2)
+        );
+        const top = Math.max(12, rect.top - tipRect.height - 8);
+        tooltipEl.style.left = `${left}px`;
+        tooltipEl.style.top = `${top}px`;
+      }
+
+      function showTooltip(target) {
+        clearTimeout(tooltipOpenTimer);
+        clearTimeout(tooltipCooldownTimer);
+        const text = target.getAttribute("data-tooltip");
+        if (!text) return;
+
+        const reveal = (instant) => {
+          tooltipEl.textContent = text;
+          tooltipEl.setAttribute("data-instant", instant ? "true" : "false");
+          tooltipEl.setAttribute("aria-hidden", "false");
+          positionTooltip(target);
+          tooltipEl.classList.add("is-visible");
+          tooltipWarm = true;
+        };
+
+        if (tooltipWarm) {
+          reveal(true);
+        } else {
+          tooltipOpenTimer = setTimeout(() => reveal(false), 320);
+        }
+      }
+
+      function hideTooltip() {
+        clearTimeout(tooltipOpenTimer);
+        tooltipEl.classList.remove("is-visible");
+        tooltipEl.setAttribute("aria-hidden", "true");
+        tooltipCooldownTimer = setTimeout(() => {
+          tooltipWarm = false;
+        }, 420);
+      }
+
+      document.addEventListener("pointerenter", (e) => {
+        const chip = e.target.closest && e.target.closest("[data-tooltip]");
+        if (chip && e.pointerType === "mouse") showTooltip(chip);
+      }, true);
+
+      document.addEventListener("pointerleave", (e) => {
+        const chip = e.target.closest && e.target.closest("[data-tooltip]");
+        if (chip) hideTooltip();
+      }, true);
+
+      document.addEventListener("focusin", (e) => {
+        const chip = e.target.closest && e.target.closest("[data-tooltip]");
+        if (chip) showTooltip(chip);
+      });
+
+      document.addEventListener("focusout", (e) => {
+        const chip = e.target.closest && e.target.closest("[data-tooltip]");
+        if (chip) hideTooltip();
+      });
+
+      /* Blur-Masked Button Label Feedback */
+      function flashButtonLabel(button, nextText, restoreText) {
+        const label = button.querySelector(".btn-label");
+        if (!label) return;
+        label.classList.add("is-swapping");
+        setTimeout(() => {
+          label.textContent = nextText;
+          label.classList.remove("is-swapping");
+        }, 120);
+        setTimeout(() => {
+          label.classList.add("is-swapping");
+          setTimeout(() => {
+            label.textContent = restoreText;
+            label.classList.remove("is-swapping");
+          }, 120);
+        }, 1250);
+      }
+
+      /* Bag Operations */
+      function addToBag(lotId, weightOverride) {
+        const lot = LOTS.find((l) => l.id === lotId);
+        if (!lot) return;
+        const weight = weightOverride || state.lotWeights[lotId] || "250g";
+        const existing = state.bag.find((item) => item.lotId === lotId && item.weight === weight);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.bag.push({ lotId, weight, grind: "Whole Bean", qty: 1 });
+        }
+        renderBag();
+        showToast({
+          title: `Added ${lot.name}`,
+          desc: `${weight} · ${lot.process} · $${weight === "250g" ? lot.price250 : lot.price1000}`,
+          actionLabel: "View Bag",
+          onAction: () => setDrawerOpen(true)
+        });
+      }
+
+      lotsGrid.addEventListener("click", (e) => {
+        const weightBtn = e.target.closest(".weight-opt");
+        if (weightBtn) {
+          const lotId = weightBtn.dataset.lot;
+          const weight = weightBtn.dataset.weight;
+          state.lotWeights[lotId] = weight;
+          const card = weightBtn.closest(".lot-card");
+          card.querySelectorAll(".weight-opt").forEach((b) => b.classList.toggle("is-active", b === weightBtn));
+          const lot = LOTS.find((l) => l.id === lotId);
+          const priceEl = card.querySelector(`[data-price-for="${lotId}"]`);
+          if (priceEl) priceEl.textContent = `$${weight === "250g" ? lot.price250 : lot.price1000}`;
+          return;
+        }
+
+        const addBtn = e.target.closest("[data-add-lot]");
+        if (addBtn) {
+          const lotId = addBtn.dataset.addLot;
+          addToBag(lotId);
+          flashButtonLabel(addBtn, "Added ✓", "Add");
+        }
+      });
+
+      document.querySelectorAll("[data-quick-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToBag(btn.dataset.quickAdd, "250g");
+          flashButtonLabel(btn, "Added ✓", "Quick Add · $22");
+        });
+      });
+
+      /* Bag Rendering */
+      const headerBagCount = document.getElementById("headerBagCount");
+      const drawerSubtitle = document.getElementById("drawerSubtitle");
+      const bagBody = document.getElementById("bagBody");
+      const bagShipping = document.getElementById("bagShipping");
+      const bagSubtotal = document.getElementById("bagSubtotal");
+      const bagFoot = document.getElementById("bagFoot");
+
+      function renderBag() {
+        const totalBags = state.bag.reduce((sum, item) => sum + item.qty, 0);
+        headerBagCount.textContent = String(totalBags);
+        drawerSubtitle.textContent = `${pluralize(totalBags, "bag", "bags")} selected`;
+
+        if (state.bag.length === 0) {
+          bagBody.innerHTML = `
+            <div class="bag-empty">
+              <p style="font-weight: 500; color: var(--ink); margin: 0 0 6px;">Your tasting bag is empty</p>
+              <p style="font-size: 13.5px; margin: 0;">Explore our current single-origin lots roasted to order.</p>
+            </div>
+          `;
+          bagShipping.textContent = "$0.00";
+          bagSubtotal.textContent = "$0.00";
+          bagFoot.style.opacity = "0.55";
+          return;
+        }
+
+        bagFoot.style.opacity = "1";
+        let subtotal = 0;
+
+        bagBody.innerHTML = `<div class="bag-list">${state.bag.map((item, idx) => {
+          const lot = LOTS.find((l) => l.id === item.lotId);
+          const unit = item.weight === "250g" ? lot.price250 : lot.price1000;
+          subtotal += unit * item.qty;
+          return `
+            <div class="bag-item">
+              <div>
+                <p class="bag-item-name">${lot.name}</p>
+                <div class="bag-item-meta mono">${lot.code} · ${item.weight} · $${unit}</div>
+                <select class="grind-select" data-grind-idx="${idx}" aria-label="Grind setting for ${lot.name}">
+                  <option value="Whole Bean" ${item.grind === "Whole Bean" ? "selected" : ""}>Whole Bean</option>
+                  <option value="Pour Over" ${item.grind === "Pour Over" ? "selected" : ""}>Pour Over (640µm)</option>
+                  <option value="Espresso" ${item.grind === "Espresso" ? "selected" : ""}>Espresso (Fine)</option>
+                </select>
+              </div>
+              <div class="bag-item-right">
+                <span class="mono tabular" style="font-size: 14px; font-weight: 500;">$${unit * item.qty}</span>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-btn" data-qty-delta="-1" data-qty-idx="${idx}" aria-label="Decrease quantity">-</button>
+                  <span class="qty-val tabular">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-delta="1" data-qty-idx="${idx}" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}</div>`;
+
+        const shipping = subtotal >= 45 ? 0 : 6;
+        bagShipping.textContent = shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`;
+        bagSubtotal.textContent = `$${(subtotal + shipping).toFixed(2)}`;
+      }
+
+      bagBody.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qty-idx]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.qtyIdx);
+        const delta = Number(btn.dataset.qtyDelta);
+        state.bag[idx].qty += delta;
+        if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+        renderBag();
+      });
+
+      bagBody.addEventListener("change", (e) => {
+        const sel = e.target.closest("[data-grind-idx]");
+        if (!sel) return;
+        state.bag[Number(sel.dataset.grindIdx)].grind = sel.value;
+      });
+
+      /* Drawer Open / Close + Vaul-Style Drag-to-Dismiss */
+      const bagDrawer = document.getElementById("bagDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const drawerDragBar = document.getElementById("drawerDragBar");
+
+      function setDrawerOpen(open, instant = false) {
+        state.drawerOpen = open;
+        bagDrawer.classList.toggle("is-instant", instant);
+        bagDrawer.style.transform = "";
+        bagDrawer.classList.toggle("is-open", open);
+        bagDrawer.setAttribute("aria-hidden", String(!open));
+        drawerBackdrop.classList.toggle("is-open", open);
+        drawerBackdrop.setAttribute("aria-hidden", String(!open));
+        if (instant) {
+          requestAnimationFrame(() => bagDrawer.classList.remove("is-instant"));
+        }
+      }
+
+      document.getElementById("openBagBtn").addEventListener("click", () => setDrawerOpen(true));
+      document.getElementById("closeBagBtn").addEventListener("click", () => setDrawerOpen(false));
+      drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+
+      /* Pointer-capture drag with velocity momentum & boundary damping (mobile bottom sheet) */
+      let dragActive = false;
+      let dragStartY = 0;
+      let dragStartTime = 0;
+      let dragDeltaY = 0;
+
+      drawerDragBar.addEventListener("pointerdown", (e) => {
+        if (dragActive) return; /* Multi-touch protection */
+        dragActive = true;
+        dragStartY = e.clientY;
+        dragStartTime = performance.now();
+        dragDeltaY = 0;
+        drawerDragBar.setPointerCapture(e.pointerId);
+        bagDrawer.classList.add("is-dragging");
+      });
+
+      drawerDragBar.addEventListener("pointermove", (e) => {
+        if (!dragActive) return;
+        const raw = e.clientY - dragStartY;
+        /* Apply damping when dragging upward past boundary */
+        dragDeltaY = raw < 0 ? raw * 0.22 : raw;
+        bagDrawer.style.transform = `translateY(${dragDeltaY}px)`;
+      });
+
+      function finishDrawerDrag() {
+        if (!dragActive) return;
+        dragActive = false;
+        bagDrawer.classList.remove("is-dragging");
+        const elapsed = Math.max(1, performance.now() - dragStartTime);
+        const velocity = dragDeltaY / elapsed;
+        if (dragDeltaY > 110 || velocity > 0.11) {
+          setDrawerOpen(false);
+        } else {
+          bagDrawer.style.transform = "";
+        }
+      }
+
+      drawerDragBar.addEventListener("pointerup", finishDrawerDrag);
+      drawerDragBar.addEventListener("pointercancel", finishDrawerDrag);
+
+      /* Asymmetric Hold-to-Clear Button */
+      const holdClearBtn = document.getElementById("holdClearBtn");
+      let holdTimer = null;
+
+      function startHold() {
+        if (state.bag.length === 0) return;
+        holdClearBtn.classList.add("is-holding");
+        holdTimer = setTimeout(() => {
+          holdClearBtn.classList.remove("is-holding");
+          state.bag = [];
+          renderBag();
+          showToast({ title: "Tasting bag cleared", desc: "Ready for a fresh selection." });
+        }, 1400);
+      }
+
+      function cancelHold() {
+        clearTimeout(holdTimer);
+        holdClearBtn.classList.remove("is-holding");
+      }
+
+      holdClearBtn.addEventListener("pointerdown", startHold);
+      holdClearBtn.addEventListener("pointerup", cancelHold);
+      holdClearBtn.addEventListener("pointerleave", cancelHold);
+      holdClearBtn.addEventListener("pointercancel", cancelHold);
+
+      /* Place Order Button */
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      checkoutBtn.addEventListener("click", () => {
+        if (state.bag.length === 0) return;
+        const count = state.bag.reduce((s, i) => s + i.qty, 0);
+        flashButtonLabel(checkoutBtn, "Order Queued ✓", "Place Roast Order");
+        setTimeout(() => {
+          state.bag = [];
+          renderBag();
+          setDrawerOpen(false);
+          showToast({
+            title: "Roast order confirmed",
+            desc: `${pluralize(count, "bag", "bags")} scheduled for Monday's Loring batch.`
+          });
+        }, 550);
+      });
+
+      /* Origin-Aware Hours Popover */
+      const hoursTrigger = document.getElementById("hoursTrigger");
+      const hoursPopover = document.getElementById("hoursPopover");
+
+      function setPopoverOpen(open) {
+        state.popoverOpen = open;
+        hoursPopover.classList.toggle("is-open", open);
+        hoursTrigger.setAttribute("aria-expanded", String(open));
+      }
+
+      hoursTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setPopoverOpen(!state.popoverOpen);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (state.popoverOpen && !hoursPopover.contains(e.target) && e.target !== hoursTrigger) {
+          setPopoverOpen(false);
+        }
+      });
+
+      /* Mobile Nav Menu */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+      mobileMenuBtn.addEventListener("click", () => {
+        const open = !mobileNavDrawer.classList.contains("is-open");
+        mobileNavDrawer.classList.toggle("is-open", open);
+        mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileNavDrawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileNavDrawer.classList.remove("is-open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* Clip-Path Roast Comparison Slider */
+      const compareStage = document.getElementById("compareStage");
+      const compareTopLayer = document.getElementById("compareTopLayer");
+      const compareHandle = document.getElementById("compareHandle");
+      const comparePctLabel = document.getElementById("comparePctLabel");
+      const readoutLoss = document.getElementById("readoutLoss");
+      const readoutDtr = document.getElementById("readoutDtr");
+      const readoutAgtron = document.getElementById("readoutAgtron");
+
+      let compareDragging = false;
+      function setComparePercent(pct) {
+        const clamped = Math.min(92, Math.max(8, pct));
+        const rightInset = 100 - clamped;
+        compareTopLayer.style.clipPath = `inset(0 ${rightInset.toFixed(1)}% 0 0)`;
+        compareHandle.style.left = `${clamped.toFixed(1)}%`;
+        compareStage.setAttribute("aria-valuenow", String(Math.round(clamped)));
+        comparePctLabel.textContent = `${Math.round(clamped)}%`;
+
+        /* Interpolate roast telemetry for responsive feedback */
+        const progress = 1 - clamped / 100;
+        readoutLoss.textContent = `${(10.6 + progress * 3.8).toFixed(1)}%`;
+        readoutDtr.textContent = `${(11.8 + progress * 5.2).toFixed(1)}%`;
+        readoutAgtron.textContent = `${(78 - progress * 21).toFixed(1)}`;
+      }
+
+      function updateCompareFromPointer(clientX) {
+        const rect = compareStage.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setComparePercent(pct);
+      }
+
+      compareStage.addEventListener("pointerdown", (e) => {
+        if (compareDragging) return;
+        compareDragging = true;
+        compareStage.setPointerCapture(e.pointerId);
+        updateCompareFromPointer(e.clientX);
+      });
+
+      compareStage.addEventListener("pointermove", (e) => {
+        if (!compareDragging) return;
+        updateCompareFromPointer(e.clientX);
+      });
+
+      compareStage.addEventListener("pointerup", () => { compareDragging = false; });
+      compareStage.addEventListener("pointercancel", () => { compareDragging = false; });
+
+      compareStage.addEventListener("keydown", (e) => {
+        const current = Number(compareStage.getAttribute("aria-valuenow") || 54);
+        if (e.key === "ArrowLeft") { e.preventDefault(); setComparePercent(current - 4); }
+        if (e.key === "ArrowRight") { e.preventDefault(); setComparePercent(current + 4); }
+      });
+
+      /* Pour-Over Dial-In Calculator */
+      const dialLotSelect = document.getElementById("dialLotSelect");
+      const dialDoseRange = document.getElementById("dialDoseRange");
+      const dialRatioRange = document.getElementById("dialRatioRange");
+      const dialTempLabel = document.getElementById("dialTempLabel");
+      const dialDoseLabel = document.getElementById("dialDoseLabel");
+      const dialRatioLabel = document.getElementById("dialRatioLabel");
+      const recipeWater = document.getElementById("recipeWater");
+      const recipeGrind = document.getElementById("recipeGrind");
+      const pourStepsList = document.getElementById("pourStepsList");
+
+      dialLotSelect.innerHTML = LOTS.map((l) => `<option value="${l.id}">${l.name} (${l.process})</option>`).join("");
+
+      function updateDialRecipe() {
+        const lot = LOTS.find((l) => l.id === dialLotSelect.value) || LOTS[0];
+        const dose = Number(dialDoseRange.value);
+        const ratio = Number(dialRatioRange.value);
+        const totalWater = Math.round(dose * ratio);
+        const bloom = Math.round(dose * 2.5);
+        const secondPour = Math.round(totalWater * 0.62);
+
+        dialTempLabel.textContent = `${lot.tempC}°C`;
+        dialDoseLabel.textContent = `${dose}g`;
+        dialRatioLabel.textContent = `1 : ${ratio.toFixed(1)}`;
+        recipeWater.textContent = `${totalWater}g`;
+        recipeGrind.textContent = `${lot.grindUm} µm`;
+
+        pourStepsList.innerHTML = `
+          <li><span>1. Circular bloom &amp; gentle swirl</span><span class="pour-time tabular">0:00 · ${bloom}g</span></li>
+          <li><span>2. Steady center spiral pour</span><span class="pour-time tabular">0:45 · ${secondPour}g</span></li>
+          <li><span>3. Final drawdown pour</span><span class="pour-time tabular">1:35 · ${totalWater}g</span></li>
+          <li><span>Target total brew time</span><span class="pour-time tabular">2:45 - 3:00</span></li>
+        `;
+      }
+
+      dialLotSelect.addEventListener("change", updateDialRecipe);
+      dialDoseRange.addEventListener("input", updateDialRecipe);
+      dialRatioRange.addEventListener("input", updateDialRecipe);
+
+      /* Centered Reservation Modal */
+      const reserveModal = document.getElementById("reserveModal");
+      const reserveFlight = document.getElementById("reserveFlight");
+      const reserveDate = document.getElementById("reserveDate");
+      const reserveGuests = document.getElementById("reserveGuests");
+      const reserveForm = document.getElementById("reserveForm");
+      const reserveSubmitBtn = document.getElementById("reserveSubmitBtn");
+
+      const tomorrow = new Date(Date.now() + 86400000);
+      reserveDate.value = tomorrow.toISOString().split("T")[0];
+
+      function setModalOpen(open, instant = false) {
+        state.modalOpen = open;
+        reserveModal.classList.toggle("is-instant", instant);
+        reserveModal.classList.toggle("is-open", open);
+        reserveModal.setAttribute("aria-hidden", String(!open));
+        if (open) {
+          document.getElementById("reserveName").focus();
+        }
+        if (instant) {
+          requestAnimationFrame(() => reserveModal.classList.remove("is-instant"));
+        }
+      }
+
+      document.getElementById("heroReserveBtn").addEventListener("click", () => setModalOpen(true));
+      document.getElementById("roomReserveBtn").addEventListener("click", () => setModalOpen(true));
+      document.getElementById("closeModalBtn").addEventListener("click", () => setModalOpen(false));
+      reserveModal.addEventListener("click", (e) => {
+        if (e.target === reserveModal) setModalOpen(false);
+      });
+
+      document.querySelectorAll("[data-book-flight]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          reserveFlight.value = btn.dataset.bookFlight;
+          setModalOpen(true);
+        });
+      });
+
+      reserveForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const guests = Number(reserveGuests.value);
+        const flight = reserveFlight.value;
+        flashButtonLabel(reserveSubmitBtn, "Seat Reserved ✓", "Confirm Reservation");
+        setTimeout(() => {
+          setModalOpen(false);
+          reserveForm.reset();
+          reserveDate.value = tomorrow.toISOString().split("T")[0];
+          showToast({
+            title: "Tasting seat reserved",
+            desc: `${flight} for ${pluralize(guests, "guest", "guests")}.`
+          });
+        }, 480);
+      });
+
+      /* Newsletter Dispatch Form */
+      const newsletterForm = document.getElementById("newsletterForm");
+      const newsletterBtn = document.getElementById("newsletterBtn");
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("newsletterEmail");
+        flashButtonLabel(newsletterBtn, "Subscribed ✓", "Subscribe");
+        showToast({
+          title: "Subscribed to Harvest Dispatch",
+          desc: `We will send release notes to ${emailInput.value}.`
+        });
+        emailInput.value = "";
+      });
+
+      /* Sonner-Style Interruptible Toast Stack */
+      const toastRegion = document.getElementById("toastRegion");
+
+      function layoutToasts() {
+        const items = state.toasts;
+        items.forEach((t, idx) => {
+          const depth = items.length - 1 - idx;
+          if (state.toastsExpanded) {
+            t.el.style.transform = `translateY(${-depth * 74}px) scale(1)`;
+            t.el.style.opacity = "1";
+          } else {
+            const scale = Math.max(0.88, 1 - depth * 0.05);
+            const y = -depth * 12;
+            t.el.style.transform = `translateY(${y}px) scale(${scale})`;
+            t.el.style.opacity = depth > 2 ? "0" : "1";
+          }
+          t.el.style.zIndex = String(100 + idx);
+        });
+      }
+
+      function dismissToast(toastObj) {
+        clearTimeout(toastObj.timer);
+        const idx = state.toasts.indexOf(toastObj);
+        if (idx === -1) return;
+        state.toasts.splice(idx, 1);
+        toastObj.el.classList.add("is-exiting");
+        layoutToasts();
+        setTimeout(() => toastObj.el.remove(), 260);
+      }
+
+      function startToastTimer(toastObj) {
+        toastObj.startedAt = performance.now();
+        toastObj.timer = setTimeout(() => dismissToast(toastObj), toastObj.remaining);
+      }
+
+      function pauseAllToasts() {
+        state.toasts.forEach((t) => {
+          clearTimeout(t.timer);
+          t.remaining = Math.max(800, t.remaining - (performance.now() - t.startedAt));
+        });
+      }
+
+      function resumeAllToasts() {
+        state.toasts.forEach((t) => startToastTimer(t));
+      }
+
+      function showToast({ title, desc, actionLabel, onAction }) {
+        const el = document.createElement("div");
+        el.className = "toast-item";
+        el.innerHTML = `
+          <div>
+            <div class="toast-title">${title}</div>
+            ${desc ? `<div class="toast-desc">${desc}</div>` : ""}
+          </div>
+          ${actionLabel ? `<button type="button" class="toast-action">${actionLabel}</button>` : ""}
+        `;
+
+        const toastObj = { el, remaining: 4000, startedAt: performance.now(), timer: null };
+        if (actionLabel && onAction) {
+          el.querySelector(".toast-action").addEventListener("click", () => {
+            onAction();
+            dismissToast(toastObj);
+          });
+        }
+
+        toastRegion.appendChild(el);
+        state.toasts.push(toastObj);
+        if (state.toasts.length > 4) dismissToast(state.toasts[0]);
+        layoutToasts();
+        if (!state.toastsExpanded && document.visibilityState === "visible") {
+          startToastTimer(toastObj);
+        }
+      }
+
+      toastRegion.addEventListener("pointerenter", () => {
+        state.toastsExpanded = true;
+        pauseAllToasts();
+        layoutToasts();
+      });
+
+      toastRegion.addEventListener("pointerleave", () => {
+        state.toastsExpanded = false;
+        layoutToasts();
+        if (document.visibilityState === "visible") resumeAllToasts();
+      });
+
+      /* Pause toast timers when tab is hidden */
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          pauseAllToasts();
+        } else if (!state.toastsExpanded) {
+          resumeAllToasts();
+        }
+      });
+
+      /* Keyboard Shortcuts: instant with zero animation for high-frequency actions */
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement && document.activeElement.tagName;
+        const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+        if (e.key === "Escape") {
+          if (state.modalOpen) setModalOpen(false, true);
+          else if (state.drawerOpen) setDrawerOpen(false, true);
+          else if (state.popoverOpen) setPopoverOpen(false);
+          return;
+        }
+
+        if (!typing && (e.key === "b" || e.key === "B") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          setDrawerOpen(!state.drawerOpen, true);
+        }
+      });
+
+      /* Initial Render */
+      renderLots();
+      renderBag();
+      updateDialRecipe();
+      requestAnimationFrame(() => updateFilterClip(filterTabs[0]));
+    })();
+  </script>
+</body>
+</html>

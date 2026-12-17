@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kestrel Roasters | Specialty Coffee Roastery &amp; Tasting Room</title>
+  <meta name="description" content="Kestrel Roasters is an independent specialty coffee roastery and tasting room in Portland, Oregon, roasting seasonal single-origin coffees on a Loring S15.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F2EB;
+      --bg-alt: #EFE9DE;
+      --surface: #FCFBF8;
+      --ink: #1E1915;
+      --ink-muted: #5B5047;
+      --ink-faint: #84776B;
+      --accent: #B8522A;
+      --accent-hover: #99411E;
+      --accent-soft: #F3E2D8;
+      --sage: #445B49;
+      --sage-soft: #E5ECE6;
+      --dark-bg: #1A1512;
+      --dark-surface: #251E1A;
+      --dark-border: rgba(246, 242, 235, 0.14);
+      --dark-ink: #F5EFE6;
+      --dark-muted: #B6A99C;
+      --dark-accent: #DF7B4E;
+      --border: rgba(30, 25, 21, 0.12);
+      --border-strong: rgba(30, 25, 21, 0.24);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 10px rgba(30, 25, 21, 0.05);
+      --shadow-md: 0 12px 32px rgba(30, 25, 21, 0.09);
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(18px, 4vw, 40px);
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .section-pad {
+      padding-block: clamp(64px, 8vw, 112px);
+    }
+
+    /* Announcement Strip */
+    .announce-bar {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .announce-bar span {
+      color: var(--dark-accent);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 242, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .bag-btn:hover {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px clamp(18px, 4vw, 40px) 22px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      padding-block: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-block: clamp(44px, 6vw, 88px) clamp(56px, 7vw, 96px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.45rem, 5.2vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px;
+      max-width: 14ch;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proof-val {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .proof-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .hero-visual {
+      position: relative;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3vw, 30px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-artwork {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 8px 0 0;
+    }
+
+    .section-desc {
+      max-width: 44ch;
+      color: var(--ink-muted);
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .grind-global {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .grind-global select {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Coffee Grid */
+    .coffee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .coffee-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .coffee-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .coffee-label-art {
+      position: relative;
+      height: 176px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .coffee-label-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .lot-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.92);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .lot-roast {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(30, 25, 21, 0.84);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    .coffee-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .coffee-origin {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .coffee-name {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .coffee-notes {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+
+    .coffee-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-block: 12px;
+      margin-bottom: 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .spec-key {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .spec-val {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .profile-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .bar-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .coffee-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coffee-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .coffee-weight {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .empty-lots {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-muted);
+    }
+
+    /* Dark Interactive Brew Guide */
+    .brew-section {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-top: 1px solid var(--dark-border);
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .brew-section .mono-label {
+      color: var(--dark-accent);
+    }
+
+    .brew-section .section-desc {
+      color: var(--dark-muted);
+    }
+
+    .brew-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .brew-panel {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3vw, 32px);
+    }
+
+    .method-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .method-tab {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--dark-border);
+      background: transparent;
+      color: var(--dark-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+
+    .method-tab:hover {
+      color: var(--dark-ink);
+      border-color: rgba(246, 242, 235, 0.35);
+    }
+
+    .method-tab.active {
+      background: var(--dark-accent);
+      border-color: var(--dark-accent);
+      color: #1A1512;
+      font-weight: 600;
+    }
+
+    .slider-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .slider-head label {
+      font-size: 0.9rem;
+      color: var(--dark-muted);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      color: var(--dark-ink);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--dark-accent);
+      cursor: pointer;
+    }
+
+    .brew-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .metric-box {
+      background: rgba(246, 242, 235, 0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+    }
+
+    .metric-box .spec-key {
+      color: var(--dark-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--dark-ink);
+    }
+
+    .pour-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pour-step {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(246, 242, 235, 0.03);
+      border: 1px solid var(--dark-border);
+      font-size: 0.9rem;
+    }
+
+    .pour-time {
+      font-family: var(--font-mono);
+      color: var(--dark-accent);
+      font-size: 0.82rem;
+    }
+
+    .brew-schematic-card {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .schematic-stage {
+      background: #14100E;
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 250px;
+    }
+
+    .schematic-note {
+      font-size: 0.9rem;
+      color: var(--dark-muted);
+      margin: 0;
+    }
+
+    /* Roastery Philosophy */
+    .roastery-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .curve-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .curve-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .curve-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .pillar {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      padding-top: 3px;
+    }
+
+    .pillar h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+
+    .pillar p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Tasting Room & Cupping Reservation */
+    .tasting-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+    }
+
+    .tasting-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 56px);
+      align-items: start;
+    }
+
+    .hours-list {
+      margin: 24px 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .hours-list span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .flight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+
+    .flight-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+    }
+
+    .flight-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 34px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .booking-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin: 6px 0 8px;
+    }
+
+    .booking-card > p {
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    .form-feedback.success {
+      background: var(--sage-soft);
+      color: #263A2A;
+      border: 1px solid rgba(68, 91, 73, 0.25);
+    }
+
+    .form-feedback.error {
+      background: var(--accent-soft);
+      color: #6B2A10;
+      border: 1px solid rgba(184, 82, 42, 0.3);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding-block: 64px 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 0.7fr)) minmax(0, 1.1fr);
+      gap: 32px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .footer-copy {
+      color: var(--dark-muted);
+      font-size: 0.9rem;
+      max-width: 34ch;
+      margin: 14px 0 0;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dark-accent);
+      margin: 0 0 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--dark-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--dark-ink);
+    }
+
+    .dispatch-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dispatch-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      font-size: 0.88rem;
+    }
+
+    .dispatch-form button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--dark-accent);
+      color: #1A1512;
+      font-weight: 600;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .dispatch-msg {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--dark-accent);
+      min-height: 1.2em;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 0.8rem;
+      color: var(--dark-muted);
+    }
+
+    /* Slide-over Bag Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(26, 21, 18, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      width: min(420px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(26, 21, 18, 0.18);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .shipping-meter {
+      padding: 14px 22px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .meter-track {
+      margin-top: 8px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30, 25, 21, 0.12);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      transition: width 0.22s ease;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .bag-item-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0 0 3px;
+    }
+
+    .bag-item-meta {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .qty-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .bag-item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .remove-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+      text-decoration: underline;
+    }
+
+    .drawer-foot {
+      padding: 18px 22px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .subtotal-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .subtotal-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .checkout-note {
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      color: var(--sage);
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .brew-layout,
+      .roastery-grid,
+      .tasting-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .coffee-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .coffee-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brew-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-proof {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dispatch-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce-bar">
+    Next production roast: <span>Friday 06:00 PST</span> / Free US shipping on orders over $45
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kestrel Roasters Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#1E1915"/>
+          <path d="M9 24.5C12.5 16 18.5 11.5 27 10.5C23.5 14.5 21 18.5 19.5 24.5H15.5C16.5 20.5 18 17.5 20.2 15.2C16.8 16.5 14 19.8 12.2 24.5H9Z" fill="#F6F2EB"/>
+          <circle cx="24.5" cy="22.5" r="2.5" fill="#DF7B4E"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Kestrel</span>
+          <span class="brand-sub">Roasters</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#lots">Current Lots</a>
+        <a href="#brew">Brew Guide</a>
+        <a href="#roastery">Roastery</a>
+        <a href="#tasting-room">Tasting Room</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open tasting bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 7h12l1.5 13h-15L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#lots">Current Lots</a>
+      <a href="#brew">Brew Guide</a>
+      <a href="#roastery">Roastery</a>
+      <a href="#tasting-room">Tasting Room</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono-label">Portland, OR / Loring S15 Convection Roastery</span>
+          </div>
+          <h1>Small-lot coffees roasted for <em>clarity</em> and sweetness.</h1>
+          <p class="hero-copy">
+            We source seasonal single-origin harvests from smallholder cooperatives and family estates, roasting twice weekly in small batches so every cup reads cleanly from aroma to finish.
+          </p>
+          <div class="hero-actions">
+            <a href="#lots" class="btn btn-primary">Explore Current Lots</a>
+            <a href="#tasting-room" class="btn btn-secondary">Visit the Tasting Room</a>
+          </div>
+          <div class="hero-proof">
+            <div>
+              <span class="proof-val">24 Hours</span>
+              <span class="proof-label">Roasted and dispatched to order</span>
+            </div>
+            <div>
+              <span class="proof-val">100% Traceable</span>
+              <span class="proof-label">Farmgate pricing published yearly</span>
+            </div>
+            <div>
+              <span class="proof-val">87.5+ pts</span>
+              <span class="proof-label">SCA cupped every Tuesday morning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="hero-artwork" viewBox="0 0 520 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a Kestrel Roasters Ethiopia Worka Sakaro coffee bag over topographic contour lines">
+            <rect width="520" height="430" rx="14" fill="#211B17"/>
+            <!-- Topographic contour lines -->
+            <path d="M-20 82C65 55 120 120 205 94C290 68 355 25 540 62" stroke="#362C25" stroke-width="1.5"/>
+            <path d="M-20 135C80 100 145 162 245 130C345 98 410 74 540 105" stroke="#362C25" stroke-width="1.5"/>
+            <path d="M-20 295C95 258 175 330 278 292C381 254 445 270 540 245" stroke="#362C25" stroke-width="1.5"/>
+            <path d="M-20 350C90 322 190 385 305 344C420 303 475 322 540 302" stroke="#362C25" stroke-width="1.5"/>
+            <!-- Warm sun disc -->
+            <circle cx="385" cy="122" r="64" fill="#B8522A" fill-opacity="0.22"/>
+            <circle cx="385" cy="122" r="40" fill="#DF7B4E" fill-opacity="0.28"/>
+            <!-- Botanical coffee branch -->
+            <path d="M350 286C378 242 405 202 448 164" stroke="#7E9782" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="408" cy="186" rx="18" ry="8" transform="rotate(-38 408 186)" fill="#445B49"/>
+            <ellipse cx="436" cy="206" rx="16" ry="7" transform="rotate(14 436 206)" fill="#58735E"/>
+            <ellipse cx="382" cy="222" rx="17" ry="7.5" transform="rotate(-48 382 222)" fill="#445B49"/>
+            <circle cx="395" cy="242" r="7" fill="#B8522A"/>
+            <circle cx="409" cy="233" r="6" fill="#DF7B4E"/>
+            <circle cx="402" cy="252" r="5.5" fill="#99411E"/>
+            <!-- Coffee Bag Silhouette -->
+            <rect x="118" y="48" width="222" height="328" rx="14" fill="#F4EFE6"/>
+            <path d="M118 68C118 56.9543 126.954 48 138 48H320C331.046 48 340 56.9543 340 68V84H118V68Z" fill="#E6DEC9"/>
+            <line x1="118" y1="84" x2="340" y2="84" stroke="#1E1915" stroke-opacity="0.14"/>
+            <!-- Bag Degassing Valve -->
+            <circle cx="229" cy="112" r="9" stroke="#1E1915" stroke-opacity="0.25" stroke-width="1.5"/>
+            <circle cx="229" cy="112" r="3" fill="#1E1915" fill-opacity="0.25"/>
+            <!-- Printed Label -->
+            <rect x="142" y="138" width="174" height="206" rx="8" fill="#FCFBF8" stroke="#1E1915" stroke-opacity="0.14"/>
+            <rect x="142" y="138" width="174" height="44" rx="8" fill="#B8522A"/>
+            <rect x="142" y="172" width="174" height="10" fill="#B8522A"/>
+            <text x="158" y="165" fill="#FCFBF8" font-family="monospace" font-size="11" letter-spacing="1.8">LOT 042 / WASHED</text>
+            <text x="158" y="212" fill="#1E1915" font-family="Georgia, serif" font-size="21" font-weight="600">Worka Sakaro</text>
+            <text x="158" y="232" fill="#5B5047" font-family="monospace" font-size="10.5">GEDEB, ETHIOPIA</text>
+            <line x1="158" y1="248" x2="300" y2="248" stroke="#1E1915" stroke-opacity="0.12"/>
+            <text x="158" y="269" fill="#1E1915" font-family="sans-serif" font-size="11.5">White Peach, Jasmine,</text>
+            <text x="158" y="286" fill="#1E1915" font-family="sans-serif" font-size="11.5">Bergamot Tea</text>
+            <line x1="158" y1="302" x2="300" y2="302" stroke="#1E1915" stroke-opacity="0.12"/>
+            <text x="158" y="324" fill="#5B5047" font-family="monospace" font-size="10">2,150 MASL</text>
+            <text x="258" y="324" fill="#1E1915" font-family="monospace" font-size="10" font-weight="600">250G</text>
+          </svg>
+          <div class="hero-caption-bar">
+            <span>FEATURED RELEASE: WORKA SAKARO</span>
+            <span>LIGHT FILTER ROAST / $22</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Lots Catalog -->
+    <section class="section-pad" id="lots">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Seasonal Release Table</span>
+            <h2 class="section-title">Current Roasts</h2>
+          </div>
+          <p class="section-desc">
+            Every coffee is roasted in 12 kg batches and rested in nitrogen-flushed bags. Choose your grind preference once and add any lot to your tasting bag.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter coffees by process">
+            <button type="button" class="filter-chip active" data-filter="all">All Lots</button>
+            <button type="button" class="filter-chip" data-filter="Washed">Washed</button>
+            <button type="button" class="filter-chip" data-filter="Natural">Natural</button>
+            <button type="button" class="filter-chip" data-filter="Honey">Honey</button>
+            <button type="button" class="filter-chip" data-filter="Decaf">Decaf</button>
+          </div>
+          <div class="grind-global">
+            <label for="globalGrind">Grind:</label>
+            <select id="globalGrind">
+              <option value="Whole Bean">Whole Bean</option>
+              <option value="Pour Over">Pour Over (Medium-Fine)</option>
+              <option value="Espresso">Espresso (Fine)</option>
+              <option value="French Press">French Press (Coarse)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="coffee-grid" id="coffeeGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Brew Guide (Dark Contrast Section) -->
+    <section class="section-pad brew-section" id="brew">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Dial-In Bench</span>
+            <h2 class="section-title">Interactive Brew Guide</h2>
+          </div>
+          <p class="section-desc">
+            Calibrated for our light-to-medium roast profiles. Select your brewer and adjust your coffee dose to calculate exact water weight and pour timings.
+          </p>
+        </div>
+
+        <div class="brew-layout">
+          <div class="brew-panel">
+            <div class="method-tabs" role="tablist" aria-label="Brewing methods">
+              <button type="button" class="method-tab active" data-method="v60" role="tab" aria-selected="true">V60 Pour Over</button>
+              <button type="button" class="method-tab" data-method="kalita" role="tab" aria-selected="false">Kalita Wave</button>
+              <button type="button" class="method-tab" data-method="aeropress" role="tab" aria-selected="false">AeroPress</button>
+              <button type="button" class="method-tab" data-method="espresso" role="tab" aria-selected="false">Espresso</button>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="doseSlider">Coffee Dose</label>
+                <span class="slider-val" id="doseOutput">18g</span>
+              </div>
+              <input type="range" id="doseSlider" min="12" max="36" step="1" value="18">
+            </div>
+
+            <div class="brew-metrics">
+              <div class="metric-box">
+                <span class="spec-key">Water / Yield</span>
+                <span class="metric-num" id="metricWater">288g</span>
+              </div>
+              <div class="metric-box">
+                <span class="spec-key">Ratio</span>
+                <span class="metric-num" id="metricRatio">1:16</span>
+              </div>
+              <div class="metric-box">
+                <span class="spec-key">Water Temp</span>
+                <span class="metric-num" id="metricTemp">94°C</span>
+              </div>
+              <div class="metric-box">
+                <span class="spec-key">Total Time</span>
+                <span class="metric-num" id="metricTime">2:45</span>
+              </div>
+            </div>
+
+            <ol class="pour-steps" id="pourSteps"></ol>
+          </div>
+
+          <div class="brew-schematic-card">
+            <div class="curve-header">
+              <span class="mono-label" id="schematicLabel">V60 / 60° CONICAL DRIPPER</span>
+              <span class="mono-label" id="schematicGrind">MEDIUM-FINE</span>
+            </div>
+            <div class="schematic-stage" id="schematicStage" aria-hidden="true"></div>
+            <p class="schematic-note" id="schematicNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roastery Philosophy -->
+    <section class="section-pad" id="roastery">
+      <div class="container roastery-grid">
+        <div class="curve-card">
+          <div class="curve-header">
+            <h3 class="curve-title">Loring S15 Convection Profile</h3>
+            <span class="mono-label">DEV TIME: 13.8%</span>
+          </div>
+          <svg viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roast temperature curve showing charge, turning point, first crack, and drop temperature">
+            <rect width="460" height="280" rx="10" fill="#F6F2EB"/>
+            <!-- Grid lines -->
+            <line x1="48" y1="40" x2="430" y2="40" stroke="#1E1915" stroke-opacity="0.08"/>
+            <line x1="48" y1="95" x2="430" y2="95" stroke="#1E1915" stroke-opacity="0.08"/>
+            <line x1="48" y1="150" x2="430" y2="150" stroke="#1E1915" stroke-opacity="0.08"/>
+            <line x1="48" y1="205" x2="430" y2="205" stroke="#1E1915" stroke-opacity="0.08"/>
+            <line x1="48" y1="235" x2="430" y2="235" stroke="#1E1915" stroke-opacity="0.2"/>
+            <line x1="48" y1="26" x2="48" y2="235" stroke="#1E1915" stroke-opacity="0.2"/>
+            <!-- Axis Labels -->
+            <text x="12" y="44" fill="#84776B" font-family="monospace" font-size="10">210°C</text>
+            <text x="12" y="99" fill="#84776B" font-family="monospace" font-size="10">170°C</text>
+            <text x="12" y="154" fill="#84776B" font-family="monospace" font-size="10">130°C</text>
+            <text x="12" y="209" fill="#84776B" font-family="monospace" font-size="10">90°C</text>
+            <text x="48" y="256" fill="#84776B" font-family="monospace" font-size="10">0:00</text>
+            <text x="172" y="256" fill="#84776B" font-family="monospace" font-size="10">3:30</text>
+            <text x="292" y="256" fill="#84776B" font-family="monospace" font-size="10">7:00</text>
+            <text x="396" y="256" fill="#84776B" font-family="monospace" font-size="10">9:15</text>
+            <!-- Rate of Rise curve (subtle sage) -->
+            <path d="M56 218C95 162 128 118 168 122C235 130 315 164 414 196" stroke="#445B49" stroke-width="2" stroke-dasharray="4 4"/>
+            <!-- Bean Temp Curve (terracotta) -->
+            <path d="M56 122C74 176 90 198 112 192C168 176 248 112 344 68C376 54 398 48 414 44" stroke="#B8522A" stroke-width="3" stroke-linecap="round"/>
+            <!-- Markers -->
+            <circle cx="112" cy="192" r="4.5" fill="#1E1915"/>
+            <text x="102" y="216" fill="#1E1915" font-family="monospace" font-size="9.5">TP 1:18</text>
+            <circle cx="344" cy="68" r="5" fill="#B8522A"/>
+            <text x="302" y="54" fill="#B8522A" font-family="monospace" font-size="9.5" font-weight="600">1ST CRACK 7:55</text>
+            <circle cx="414" cy="44" r="5" fill="#1E1915"/>
+            <text x="368" y="30" fill="#1E1915" font-family="monospace" font-size="9.5">DROP 201°C</text>
+          </svg>
+          <div class="hero-caption-bar">
+            <span>SOLID: BEAN TEMP (BT)</span>
+            <span>DASHED: RATE OF RISE (ROR)</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="mono-label">How We Roast</span>
+          <h2 class="section-title">Heat transfer without roasty smoke.</h2>
+          <p class="section-desc" style="margin-top: 12px;">
+            Our recirculating convection roaster strips chaff and smoke from the airstream, keeping delicate florals and orchard fruit intact while reducing natural gas usage by 78%.
+          </p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3>Direct-Trade Harvests</h3>
+                <p>We buy multi-year commitments from washing stations in Gedeb, Huila, and Nyeri, paying an average of 3.4x the commodity C-price.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3>Color-Tracked Consistency</h3>
+                <p>Every batch is verified with an infrared spectrophotometer (Agtron 68 to 76 for filter lots) before it reaches the bagging line.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">03</span>
+              <div>
+                <h3>Cupped Every Morning</h3>
+                <p>Our quality table opens at 8:00 AM daily to taste production roasts blind at 24 hours and 7 days post-roast.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasting Room & Cupping Reservation -->
+    <section class="section-pad tasting-section" id="tasting-room">
+      <div class="container tasting-grid">
+        <div>
+          <span class="mono-label">Central Eastside / Portland</span>
+          <h2 class="section-title">The Tasting Room</h2>
+          <p class="section-desc" style="margin-top: 12px;">
+            Built directly beside the roaster at 418 SE Alder St. Drop in for hand-poured single origins, seasonal espresso flights, or join our open Friday cupping table.
+          </p>
+
+          <ul class="hours-list">
+            <li><span>Wednesday to Friday</span><span>07:30 - 15:00</span></li>
+            <li><span>Saturday &amp; Sunday</span><span>08:00 - 16:00</span></li>
+            <li><span>Public Cupping Table</span><span>Fridays at 10:00</span></li>
+            <li><span>Monday &amp; Tuesday</span><span>Production Roasting Only</span></li>
+          </ul>
+
+          <div class="flight-card">
+            <h3>Weekend Origin Flight ($14)</h3>
+            <p>One washed and one natural lot from the same harvest window, served side by side as filter pour-over and a single-origin espresso pull.</p>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <span class="mono-label">Free Community Table</span>
+          <h3>Reserve a Cupping Seat</h3>
+          <p>Limited to 10 guests per session. We taste five seasonal coffees side by side and walk through processing methods.</p>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bookSession">Session</label>
+                <select id="bookSession" required>
+                  <option value="Friday 10:00 AM Public Cupping">Friday 10:00 AM Cupping</option>
+                  <option value="Saturday 11:00 AM Tasting Flight">Saturday 11:00 AM Flight</option>
+                  <option value="Sunday 11:00 AM Tasting Flight">Sunday 11:00 AM Flight</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookGuests">Guests</label>
+                <select id="bookGuests" required>
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookName">Full Name</label>
+                <input type="text" id="bookName" placeholder="Maya Lin" required>
+              </div>
+              <div class="field">
+                <label for="bookEmail">Email</label>
+                <input type="email" id="bookEmail" placeholder="maya@example.com" required>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-accent" style="width: 100%;">Confirm Seat</button>
+              </div>
+            </div>
+            <div class="form-feedback" id="bookingFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="9" fill="#F6F2EB"/>
+              <path d="M9 24.5C12.5 16 18.5 11.5 27 10.5C23.5 14.5 21 18.5 19.5 24.5H15.5C16.5 20.5 18 17.5 20.2 15.2C16.8 16.5 14 19.8 12.2 24.5H9Z" fill="#1E1915"/>
+              <circle cx="24.5" cy="22.5" r="2.5" fill="#B8522A"/>
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name" style="color: var(--dark-ink);">Kestrel</span>
+              <span class="brand-sub" style="color: var(--dark-muted);">Roasters</span>
+            </span>
+          </a>
+          <p class="footer-copy">
+            Independent specialty coffee roastery and tasting room at 418 SE Alder St, Portland, OR 97214.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Roastery</h4>
+          <ul class="footer-links">
+            <li><a href="#lots">Current Lots</a></li>
+            <li><a href="#brew">Brew Guide</a></li>
+            <li><a href="#roastery">Sourcing &amp; Roasting</a></li>
+            <li><a href="#tasting-room">Tasting Room</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>hello@kestrelroasters.example</li>
+            <li>Wholesale: trade@kestrelroasters.example</li>
+            <li>(503) 555-0148</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Roast Dispatch</h4>
+          <p class="footer-copy" style="margin-top: 0;">One note every two weeks when fresh micro-lots land on the table.</p>
+          <form class="dispatch-form" id="dispatchForm" novalidate>
+            <input type="email" id="dispatchEmail" placeholder="you@domain.com" aria-label="Email address for Roast Dispatch" required>
+            <button type="submit">Join</button>
+          </form>
+          <div class="dispatch-msg" id="dispatchMsg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kestrel Roasters LLC. All rights reserved.</span>
+        <span>Roasted on a Loring S15 in Portland, Oregon.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Tasting Bag</h2>
+      <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <div id="shippingText">Add $45.00 more for free US shipping.</div>
+      <div class="meter-track">
+        <div class="meter-fill" id="shippingFill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="bagItems"></div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span class="subtotal-val" id="bagSubtotal">$0.00</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutBtn" style="width: 100%;">Reserve Roast Order</button>
+      <p class="checkout-note" id="checkoutNote" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const COFFEES = [
+        {
+          id: 'worka-sakaro',
+          lot: 'Lot 042',
+          name: 'Worka Sakaro',
+          origin: 'Gedeb, Ethiopia',
+          process: 'Washed',
+          roast: 'Light Filter',
+          elevation: '2,150 MASL',
+          varietal: 'Heirloom',
+          notes: 'White peach, jasmine blossom, bergamot tea',
+          price: 22,
+          acidity: 88,
+          sweetness: 84,
+          body: 54,
+          palette: ['#B8522A', '#DF7B4E', '#2A211C']
+        },
+        {
+          id: 'finca-el-paraiso',
+          lot: 'Lot 043',
+          name: 'El Mirador Pink Bourbon',
+          origin: 'Huila, Colombia',
+          process: 'Washed',
+          roast: 'Light Filter',
+          elevation: '1,850 MASL',
+          varietal: 'Pink Bourbon',
+          notes: 'Pink grapefruit, raw cane sugar, hibiscus',
+          price: 21,
+          acidity: 84,
+          sweetness: 90,
+          body: 64,
+          palette: ['#8F3B2E', '#D3826B', '#251D1A']
+        },
+        {
+          id: 'nyeri-karimikui',
+          lot: 'Lot 044',
+          name: 'Karimikui AA',
+          origin: 'Kirinyaga, Kenya',
+          process: 'Washed',
+          roast: 'Light Filter',
+          elevation: '1,900 MASL',
+          varietal: 'SL28 / SL34',
+          notes: 'Blackcurrant, blood orange, crisp rhubarb',
+          price: 23,
+          acidity: 94,
+          sweetness: 80,
+          body: 66,
+          palette: ['#445B49', '#7D9983', '#1E251F']
+        },
+        {
+          id: 'tarrazu-la-lia',
+          lot: 'Lot 045',
+          name: 'La Lia Red Honey',
+          origin: 'Tarrazu, Costa Rica',
+          process: 'Honey',
+          roast: 'Medium',
+          elevation: '1,780 MASL',
+          varietal: 'Catuai',
+          notes: 'Apricot jam, toasted almond, brown butter',
+          price: 20,
+          acidity: 68,
+          sweetness: 92,
+          body: 78,
+          palette: ['#B37A32', '#DFB06A', '#2B2216']
+        },
+        {
+          id: 'bensa-bombe',
+          lot: 'Lot 046',
+          name: 'Bombe Mountain',
+          origin: 'Sidama, Ethiopia',
+          process: 'Natural',
+          roast: 'Light Filter',
+          elevation: '2,200 MASL',
+          varietal: '74158',
+          notes: 'Wild blueberry, cacao nib, candied violet',
+          price: 24,
+          acidity: 78,
+          sweetness: 95,
+          body: 74,
+          palette: ['#60465E', '#A882A4', '#231A22']
+        },
+        {
+          id: 'cauca-ea-decaf',
+          lot: 'Lot 047',
+          name: 'Popayan Sugar Cane',
+          origin: 'Cauca, Colombia',
+          process: 'Decaf',
+          roast: 'Medium',
+          elevation: '1,750 MASL',
+          varietal: 'Castillo / Caturra',
+          notes: 'Milk chocolate, roasted hazelnut, sweet clementine',
+          price: 19,
+          acidity: 60,
+          sweetness: 86,
+          body: 82,
+          palette: ['#5C4B3B', '#A38B73', '#231E19']
+        }
+      ];
+
+      const BREW_METHODS = {
+        v60: {
+          label: 'V60 / 60° CONICAL DRIPPER',
+          grind: 'MEDIUM-FINE',
+          ratio: 16,
+          temp: '94°C',
+          time: '2:45',
+          min: 12,
+          max: 36,
+          defaultDose: 18,
+          note: 'Use a steady gooseneck pour in concentric circles. Give the brewer one gentle swirl after the final pour to flatten the coffee bed.',
+          steps: (dose, water) => [
+            { t: '0:00', text: `Bloom with ${Math.round(dose * 2.5)}g of water and swirl gently to saturate all grounds.` },
+            { t: '0:40', text: `Pour steadily in spirals up to ${Math.round(water * 0.6)}g, keeping water level consistent.` },
+            { t: '1:25', text: `Finish pouring to ${water}g total weight. Aim for complete drawdown by 2:45.` }
+          ],
+          svg: `
+            <svg width="220" height="200" viewBox="0 0 220 200" fill="none">
+              <path d="M52 38H168L124 114H96L52 38Z" stroke="#F5EFE6" stroke-width="2"/>
+              <path d="M168 48C184 48 188 74 170 84" stroke="#F5EFE6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="76" y1="114" x2="144" y2="114" stroke="#DF7B4E" stroke-width="2.5"/>
+              <path d="M72 114L62 174C61 180 66 184 72 184H148C154 184 159 180 158 174L148 114" stroke="#F5EFE6" stroke-opacity="0.6" stroke-width="2"/>
+              <path d="M110 18V32" stroke="#DF7B4E" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M110 118V162" stroke="#DF7B4E" stroke-width="2" stroke-dasharray="3 4"/>
+              <path d="M70 156H150L154 176H66L70 156Z" fill="#DF7B4E" fill-opacity="0.25"/>
+            </svg>`
+        },
+        kalita: {
+          label: 'KALITA WAVE / FLAT BOTTOM',
+          grind: 'MEDIUM',
+          ratio: 15.5,
+          temp: '93°C',
+          time: '3:00',
+          min: 14,
+          max: 36,
+          defaultDose: 20,
+          note: 'Flat-bottom brewers emphasize sweetness and round body. Pulse-pouring keeps thermal stability high for washed Latin American lots.',
+          steps: (dose, water) => [
+            { t: '0:00', text: `Wet the flat bed with ${Math.round(dose * 2.5)}g of water for a 40-second bloom.` },
+            { t: '0:40', text: `Add two even pulses to reach ${Math.round(water * 0.65)}g by 1:30.` },
+            { t: '1:40', text: `Final center pour to ${water}g total. Drawdown completes around 3:00.` }
+          ],
+          svg: `
+            <svg width="220" height="200" viewBox="0 0 220 200" fill="none">
+              <path d="M58 44H162L146 110H74L58 44Z" stroke="#F5EFE6" stroke-width="2"/>
+              <line x1="74" y1="92" x2="146" y2="92" stroke="#DF7B4E" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="66" y1="110" x2="154" y2="110" stroke="#DF7B4E" stroke-width="2.5"/>
+              <rect x="74" y="110" width="72" height="72" rx="10" stroke="#F5EFE6" stroke-opacity="0.6" stroke-width="2"/>
+              <rect x="78" y="148" width="64" height="30" rx="6" fill="#DF7B4E" fill-opacity="0.25"/>
+              <circle cx="96" cy="116" r="2" fill="#DF7B4E"/>
+              <circle cx="110" cy="116" r="2" fill="#DF7B4E"/>
+              <circle cx="124" cy="116" r="2" fill="#DF7B4E"/>
+            </svg>`
+        },
+        aeropress: {
+          label: 'AEROPRESS / STANDARD IMMERSION',
+          grind: 'MEDIUM-FINE',
+          ratio: 14,
+          temp: '92°C',
+          time: '2:10',
+          min: 12,
+          max: 24,
+          defaultDose: 15,
+          note: 'Standard upright orientation with a single rinsed paper filter yields a syrupy, clean cup with zero grit.',
+          steps: (dose, water) => [
+            { t: '0:00', text: `Add ${dose}g coffee and pour all ${water}g of water within 15 seconds.` },
+            { t: '0:20', text: 'Stir 3 times back-to-front and insert the plunger 1 cm to create a vacuum seal.' },
+            { t: '1:40', text: 'Press gently and steadily for 30 seconds, stopping right at the hiss.' }
+          ],
+          svg: `
+            <svg width="220" height="200" viewBox="0 0 220 200" fill="none">
+              <rect x="82" y="28" width="56" height="44" rx="4" stroke="#DF7B4E" stroke-width="2"/>
+              <rect x="74" y="64" width="72" height="82" rx="4" stroke="#F5EFE6" stroke-width="2"/>
+              <line x1="62" y1="146" x2="158" y2="146" stroke="#DF7B4E" stroke-width="3"/>
+              <rect x="80" y="146" width="60" height="38" rx="6" stroke="#F5EFE6" stroke-opacity="0.6" stroke-width="2"/>
+              <path d="M110 14V24" stroke="#DF7B4E" stroke-width="2"/>
+              <path d="M104 20L110 26L116 20" stroke="#DF7B4E" stroke-width="2" stroke-linecap="round"/>
+            </svg>`
+        },
+        espresso: {
+          label: 'ESPRESSO / 9-BAR EXTRACTION',
+          grind: 'FINE',
+          ratio: 2.2,
+          temp: '93°C',
+          time: '0:30',
+          min: 16,
+          max: 22,
+          defaultDose: 19,
+          note: 'Our light-to-medium lots shine at a 1:2.2 ratio. Pre-infuse for 5 seconds at line pressure to prevent channeling.',
+          steps: (dose, water) => [
+            { t: '0:00', text: `Distribute and tamp ${dose}g level in a 58mm precision basket.` },
+            { t: '0:05', text: 'First drops appear after a 5-second gentle pre-infusion.' },
+            { t: '0:30', text: `Cut the shot at ${water}g liquid yield for balanced sweetness and crisp acidity.` }
+          ],
+          svg: `
+            <svg width="220" height="200" viewBox="0 0 220 200" fill="none">
+              <rect x="68" y="34" width="84" height="32" rx="4" stroke="#F5EFE6" stroke-width="2"/>
+              <path d="M78 66H142L134 94H86L78 66Z" stroke="#DF7B4E" stroke-width="2"/>
+              <line x1="142" y1="78" x2="192" y2="78" stroke="#F5EFE6" stroke-width="4" stroke-linecap="round"/>
+              <path d="M110 98V130" stroke="#DF7B4E" stroke-width="3" stroke-linecap="round"/>
+              <path d="M78 134H142L134 176H86L78 134Z" stroke="#F5EFE6" stroke-opacity="0.7" stroke-width="2"/>
+              <path d="M142 144C154 144 156 162 138 166" stroke="#F5EFE6" stroke-opacity="0.7" stroke-width="2"/>
+              <path d="M84 154H136L132 174H88L84 154Z" fill="#DF7B4E" fill-opacity="0.32"/>
+            </svg>`
+        }
+      };
+
+      let activeFilter = 'all';
+      let activeMethod = 'v60';
+      let bag = [];
+      let toastTimer = null;
+
+      const coffeeGrid = document.getElementById('coffeeGrid');
+      const filterBtns = document.querySelectorAll('.filter-chip');
+      const globalGrind = document.getElementById('globalGrind');
+      const bagCount = document.getElementById('bagCount');
+      const bagDrawer = document.getElementById('bagDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const bagItemsEl = document.getElementById('bagItems');
+      const bagSubtotalEl = document.getElementById('bagSubtotal');
+      const shippingText = document.getElementById('shippingText');
+      const shippingFill = document.getElementById('shippingFill');
+      const checkoutNote = document.getElementById('checkoutNote');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function createCoffeeArtSVG(c) {
+        const [p1, p2, p3] = c.palette;
+        return `
+          <svg viewBox="0 0 360 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="360" height="176" fill="${p3}"/>
+            <circle cx="292" cy="44" r="78" fill="${p1}" fill-opacity="0.34"/>
+            <circle cx="72" cy="158" r="96" fill="${p2}" fill-opacity="0.22"/>
+            <path d="M-10 124C72 90 144 152 224 112C296 76 326 98 370 86" stroke="${p2}" stroke-opacity="0.55" stroke-width="1.5"/>
+            <path d="M-10 148C86 118 168 176 254 132C312 102 338 122 370 112" stroke="#F6F2EB" stroke-opacity="0.18" stroke-width="1.2"/>
+            <rect x="24" y="114" width="76" height="38" rx="4" fill="#F6F2EB" fill-opacity="0.1" stroke="#F6F2EB" stroke-opacity="0.25"/>
+            <text x="34" y="137" fill="#F6F2EB" font-family="monospace" font-size="11" letter-spacing="1.2">${c.lot.toUpperCase()}</text>
+          </svg>`;
+      }
+
+      function renderCoffees() {
+        const list = activeFilter === 'all'
+          ? COFFEES
+          : COFFEES.filter(c => c.process === activeFilter);
+
+        coffeeGrid.innerHTML = '';
+
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-lots';
+          empty.textContent = 'No lots match this process filter right now.';
+          coffeeGrid.appendChild(empty);
+          return;
+        }
+
+        list.forEach(c => {
+          const card = document.createElement('article');
+          card.className = 'coffee-card';
+          card.innerHTML = `
+            <div class="coffee-label-art">
+              ${createCoffeeArtSVG(c)}
+              <span class="lot-badge">${c.process}</span>
+              <span class="lot-roast">${c.roast}</span>
+            </div>
+            <div class="coffee-body">
+              <div class="coffee-origin">${c.origin}</div>
+              <h3 class="coffee-name">${c.name}</h3>
+              <p class="coffee-notes">${c.notes}</p>
+              <div class="coffee-specs">
+                <div>
+                  <span class="spec-key">Elevation</span>
+                  <span class="spec-val">${c.elevation}</span>
+                </div>
+                <div>
+                  <span class="spec-key">Varietal</span>
+                  <span class="spec-val">${c.varietal}</span>
+                </div>
+              </div>
+              <div class="profile-bars" aria-label="Flavor profile">
+                <div class="profile-row">
+                  <span>Acidity</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${c.acidity}%"></div></div>
+                </div>
+                <div class="profile-row">
+                  <span>Sweetness</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${c.sweetness}%"></div></div>
+                </div>
+                <div class="profile-row">
+                  <span>Body</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${c.body}%"></div></div>
+                </div>
+              </div>
+              <div class="coffee-foot">
+                <div>
+                  <span class="coffee-price">$${c.price}.00</span>
+                  <span class="coffee-weight">250g bag</span>
+                </div>
+                <button type="button" class="add-btn" data-add="${c.id}">Add to Bag</button>
+              </div>
+            </div>`;
+          coffeeGrid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          renderCoffees();
+        });
+      });
+
+      coffeeGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        const coffee = COFFEES.find(c => c.id === btn.dataset.add);
+        if (!coffee) return;
+        const grind = globalGrind.value;
+        const existing = bag.find(item => item.id === coffee.id && item.grind === grind);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({ id: coffee.id, name: coffee.name, price: coffee.price, grind, qty: 1 });
+        }
+        checkoutNote.textContent = '';
+        renderBag();
+        showToast(`Added ${coffee.name} (${grind}) to bag`);
+      });
+
+      function renderBag() {
+        const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+        bagCount.textContent = String(totalQty);
+        bagSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+        const freeThreshold = 45;
+        const pct = Math.min(100, (subtotal / freeThreshold) * 100);
+        shippingFill.style.width = `${pct}%`;
+        if (subtotal >= freeThreshold) {
+          shippingText.textContent = 'Unlocked: Free US USPS Priority shipping.';
+        } else {
+          shippingText.textContent = `Add $${(freeThreshold - subtotal).toFixed(2)} more for free US shipping.`;
+        }
+
+        bagItemsEl.innerHTML = '';
+        if (!bag.length) {
+          const empty = document.createElement('p');
+          empty.style.color = 'var(--ink-muted)';
+          empty.style.fontSize = '0.92rem';
+          empty.textContent = 'Your tasting bag is empty. Add a seasonal lot from the release table.';
+          bagItemsEl.appendChild(empty);
+          return;
+        }
+
+        bag.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'bag-item';
+          row.innerHTML = `
+            <div>
+              <h3 class="bag-item-title">${item.name}</h3>
+              <p class="bag-item-meta">250g / ${item.grind}</p>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-dec="${index}" aria-label="Decrease quantity">-</button>
+                <span class="qty-num">${item.qty}</span>
+                <button type="button" class="qty-btn" data-inc="${index}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="bag-item-right">
+              <span class="coffee-price">$${(item.price * item.qty).toFixed(2)}</span>
+              <button type="button" class="remove-link" data-rem="${index}">Remove</button>
+            </div>`;
+          bagItemsEl.appendChild(row);
+        });
+      }
+
+      bagItemsEl.addEventListener('click', e => {
+        const dec = e.target.closest('[data-dec]');
+        const inc = e.target.closest('[data-inc]');
+        const rem = e.target.closest('[data-rem]');
+        if (dec) {
+          const idx = Number(dec.dataset.dec);
+          if (bag[idx].qty > 1) bag[idx].qty -= 1;
+          else bag.splice(idx, 1);
+          renderBag();
+        } else if (inc) {
+          const idx = Number(inc.dataset.inc);
+          bag[idx].qty += 1;
+          renderBag();
+        } else if (rem) {
+          bag.splice(Number(rem.dataset.rem), 1);
+          renderBag();
+        }
+      });
+
+      function openBag() {
+        bagDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+        drawerBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeBag() {
+        bagDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+        drawerBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('openBagBtn').addEventListener('click', openBag);
+      document.getElementById('closeBagBtn').addEventListener('click', closeBag);
+      drawerBackdrop.addEventListener('click', closeBag);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && bagDrawer.classList.contains('open')) closeBag();
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (!bag.length) {
+          checkoutNote.textContent = 'Add at least one coffee lot before reserving.';
+          return;
+        }
+        const bags = bag.reduce((s, i) => s + i.qty, 0);
+        checkoutNote.textContent = `Order queued for Friday's roast (${bags} bag${bags > 1 ? 's' : ''}). Demo checkout complete.`;
+        bag = [];
+        renderBag();
+      });
+
+      /* Mobile Navigation */
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* Interactive Brew Guide */
+      const methodTabs = document.querySelectorAll('.method-tab');
+      const doseSlider = document.getElementById('doseSlider');
+      const doseOutput = document.getElementById('doseOutput');
+      const metricWater = document.getElementById('metricWater');
+      const metricRatio = document.getElementById('metricRatio');
+      const metricTemp = document.getElementById('metricTemp');
+      const metricTime = document.getElementById('metricTime');
+      const pourSteps = document.getElementById('pourSteps');
+      const schematicLabel = document.getElementById('schematicLabel');
+      const schematicGrind = document.getElementById('schematicGrind');
+      const schematicStage = document.getElementById('schematicStage');
+      const schematicNote = document.getElementById('schematicNote');
+
+      function updateBrewGuide(resetDose) {
+        const m = BREW_METHODS[activeMethod];
+        doseSlider.min = m.min;
+        doseSlider.max = m.max;
+        if (resetDose) doseSlider.value = m.defaultDose;
+
+        const dose = Number(doseSlider.value);
+        const water = Math.round(dose * m.ratio);
+
+        doseOutput.textContent = `${dose}g`;
+        metricWater.textContent = `${water}g`;
+        metricRatio.textContent = `1:${m.ratio}`;
+        metricTemp.textContent = m.temp;
+        metricTime.textContent = m.time;
+
+        schematicLabel.textContent = m.label;
+        schematicGrind.textContent = m.grind;
+        schematicStage.innerHTML = m.svg;
+        schematicNote.textContent = m.note;
+
+        pourSteps.innerHTML = '';
+        m.steps(dose, water).forEach(step => {
+          const li = document.createElement('li');
+          li.className = 'pour-step';
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'pour-time';
+          timeSpan.textContent = step.t;
+          const descSpan = document.createElement('span');
+          descSpan.textContent = step.text;
+          li.appendChild(timeSpan);
+          li.appendChild(descSpan);
+          pourSteps.appendChild(li);
+        });
+      }
+
+      methodTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          methodTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          activeMethod = tab.dataset.method;
+          updateBrewGuide(true);
+        });
+      });
+
+      doseSlider.addEventListener('input', () => updateBrewGuide(false));
+
+      /* Cupping Reservation Form */
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingFeedback = document.getElementById('bookingFeedback');
+      bookingForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('bookName').value.trim();
+        const email = document.getElementById('bookEmail').value.trim();
+        const session = document.getElementById('bookSession').value;
+        const guests = document.getElementById('bookGuests').value;
+
+        if (!name || !email || !email.includes('@')) {
+          bookingFeedback.className = 'form-feedback show error';
+          bookingFeedback.textContent = 'Please enter your name and a valid email address.';
+          return;
+        }
+        bookingFeedback.className = 'form-feedback show success';
+        bookingFeedback.textContent = `Confirmed for ${name} (${guests} guest${guests === '1' ? '' : 's'}): ${session}. Confirmation details prepared for ${email}.`;
+        bookingForm.reset();
+      });
+
+      /* Footer Roast Dispatch */
+      const dispatchForm = document.getElementById('dispatchForm');
+      const dispatchMsg = document.getElementById('dispatchMsg');
+      dispatchForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('dispatchEmail').value.trim();
+        if (!email || !email.includes('@')) {
+          dispatchMsg.textContent = 'Enter a valid email to join the dispatch.';
+          return;
+        }
+        dispatchMsg.textContent = `Subscribed ${email} to the bi-weekly Roast Dispatch.`;
+        dispatchForm.reset();
+      });
+
+      renderCoffees();
+      renderBag();
+      updateBrewGuide(true);
+    })();
+  </script>
+</body>
+</html>
